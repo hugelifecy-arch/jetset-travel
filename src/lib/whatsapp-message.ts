@@ -52,6 +52,18 @@ const PAGE_TOPICS: Record<string, WhatsAppTopic> = {
   "schengen-cyprus-2026": "schengen",
   "labour-vfr-flights-cyprus": "labour-vfr",
   "seasonal-staff-travel-cyprus": "seasonal-staff",
+  // Service landing pages: the floating button uses the nearest topic.
+  "business-class-flights-cyprus": "flights",
+  "private-jet-charter-cyprus": "jet-yacht",
+  "group-flight-bookings-cyprus": "flights",
+  "corporate-travel-management-limassol": "corporate",
+  "luxury-honeymoons-cyprus": "luxury",
+  "luxury-cruises-from-cyprus": "cruise",
+  "maldives-holidays-from-cyprus": "luxury",
+  "seychelles-holidays-from-cyprus": "luxury",
+  "switzerland-luxury-ski-holidays": "luxury",
+  "vip-airport-services-larnaca": "vip",
+  "vip-airport-services-paphos": "vip",
   quote: "quote",
   contact: "contact",
 };

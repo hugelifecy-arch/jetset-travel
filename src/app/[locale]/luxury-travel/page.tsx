@@ -17,6 +17,7 @@ import {
   Hotel,
 } from "lucide-react";
 import ServicesCrossLinks from "@/components/sections/ServicesCrossLinks";
+import LandingPageLinks from "@/components/sections/LandingPageLinks";
 import RelatedArticles from "@/components/sections/RelatedArticles";
 import ServiceSchema from "@/components/seo/ServiceSchema";
 import FAQSection from "@/components/sections/FAQSection";
@@ -472,6 +473,12 @@ export default async function LuxuryTravelPage({
       />
 
       {/* Cross-links */}
+      <LandingPageLinks
+        locale={locale}
+        slugs={["luxury-honeymoons-cyprus", "maldives-holidays-from-cyprus", "seychelles-holidays-from-cyprus", "switzerland-luxury-ski-holidays"]}
+        title={locale === "ru" ? "Что мы планируем чаще всего" : "Luxury trips we plan most often"}
+        background="light"
+      />
       <RelatedArticles locale={locale} tags={["luxury", "cyprus", "cruise"]} />
       <ServicesCrossLinks locale={locale} include={["hotels", "cruises", "corporate"]} />
 

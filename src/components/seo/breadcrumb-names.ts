@@ -20,6 +20,19 @@ export const PATH_DISPLAY_NAMES: Record<string, Record<string, string>> = {
     "schengen-cyprus-2026": "Is Cyprus in Schengen?",
     "labour-vfr-flights-cyprus": "Labour & VFR Flights",
     "seasonal-staff-travel-cyprus": "Seasonal Staff Flights",
+    // Service landing pages: must equal `name` in src/lib/landing-pages
+    // (tests/landing-pages.test.js checks it).
+    "business-class-flights-cyprus": "Business Class Flights",
+    "private-jet-charter-cyprus": "Private Jet Charter",
+    "group-flight-bookings-cyprus": "Group Flight Bookings",
+    "corporate-travel-management-limassol": "Corporate Travel in Limassol",
+    "luxury-honeymoons-cyprus": "Luxury Honeymoons",
+    "luxury-cruises-from-cyprus": "Luxury Cruises",
+    "maldives-holidays-from-cyprus": "Maldives Holidays",
+    "seychelles-holidays-from-cyprus": "Seychelles Holidays",
+    "switzerland-luxury-ski-holidays": "Switzerland Ski Holidays",
+    "vip-airport-services-larnaca": "VIP Airport Services Larnaca",
+    "vip-airport-services-paphos": "VIP Airport Services Paphos",
   },
   ru: {
     about: "О нас",
@@ -45,6 +58,19 @@ export const PATH_DISPLAY_NAMES: Record<string, Record<string, string>> = {
     "schengen-cyprus-2026": "Кипр в Шенгене?",
     "labour-vfr-flights-cyprus": "Тарифы Labour и VFR",
     "seasonal-staff-travel-cyprus": "Перелёты сезонного персонала",
+    // Service landing pages: must equal `name` in src/lib/landing-pages
+    // (tests/landing-pages.test.js checks it).
+    "business-class-flights-cyprus": "Перелёты бизнес-классом",
+    "private-jet-charter-cyprus": "Аренда частного самолёта",
+    "group-flight-bookings-cyprus": "Групповые авиабилеты",
+    "corporate-travel-management-limassol": "Командировки для компаний Лимассола",
+    "luxury-honeymoons-cyprus": "Свадебные путешествия",
+    "luxury-cruises-from-cyprus": "Круизы класса люкс",
+    "maldives-holidays-from-cyprus": "Отдых на Мальдивах",
+    "seychelles-holidays-from-cyprus": "Отдых на Сейшелах",
+    "switzerland-luxury-ski-holidays": "Горнолыжный отдых в Швейцарии",
+    "vip-airport-services-larnaca": "VIP-обслуживание в аэропорту Ларнаки",
+    "vip-airport-services-paphos": "VIP-обслуживание в аэропорту Пафоса",
   },
 };
 

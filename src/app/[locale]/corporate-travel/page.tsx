@@ -4,6 +4,7 @@ import { pageLastModified } from "@/lib/page-dates";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import CorporateTravelContent from "./CorporateTravelContent";
 import ServicesCrossLinks from "@/components/sections/ServicesCrossLinks";
+import LandingPageLinks from "@/components/sections/LandingPageLinks";
 import RelatedArticles from "@/components/sections/RelatedArticles";
 import ServiceSchema from "@/components/seo/ServiceSchema";
 import JsonLd from "@/components/seo/JsonLd";
@@ -73,6 +74,12 @@ export default async function CorporateTravelPage({
   return (
     <>
       <CorporateTravelContent />
+      <LandingPageLinks
+        locale={locale}
+        slugs={["corporate-travel-management-limassol", "group-flight-bookings-cyprus", "business-class-flights-cyprus"]}
+        title={locale === "ru" ? "Корпоративные поездки подробнее" : "Corporate travel in detail"}
+        background="light"
+      />
       <RelatedArticles locale={locale} tags={["corporate", "business", "limassol"]} />
       <ServicesCrossLinks locale={locale} include={["visa", "hotels", "luxury"]} />
       <ServiceSchema

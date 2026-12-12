@@ -20,13 +20,13 @@ export type LastModified = string | Record<Locale, string>;
 
 export const PAGE_LAST_MODIFIED: Readonly<Record<string, LastModified>> = {
   "": "2026-11-01",
-  "/corporate-travel": "2026-11-01",
-  "/luxury-travel": "2026-11-01",
-  "/vip-services": "2026-10-26",
+  "/corporate-travel": "2026-12-12",
+  "/luxury-travel": "2026-12-12",
+  "/vip-services": "2026-12-12",
   "/visa-services": "2026-10-26",
-  "/services": "2026-11-01",
+  "/services": "2026-12-12",
   "/hotel-reservations": "2026-11-01",
-  "/cruises": "2026-10-23",
+  "/cruises": "2026-12-12",
   "/about": "2026-10-23",
   "/contact": "2026-10-26",
   "/quote": "2026-10-26",
@@ -40,8 +40,20 @@ export const PAGE_LAST_MODIFIED: Readonly<Record<string, LastModified>> = {
   "/seasonal-staff-travel-cyprus": "2026-10-31",
   "/paphos-travel-agency": "2026-11-01",
   "/turisticheskoe-agentstvo-pafos": "2026-11-01",
-  "/flight-tickets-cyprus": "2026-10-31",
-  "/aviabilety-kipr": "2026-10-31",
+  "/flight-tickets-cyprus": "2026-12-12",
+  "/aviabilety-kipr": "2026-12-12",
+  // Service landing pages (src/lib/landing-pages), added 12 Dec 2026.
+  "/business-class-flights-cyprus": "2026-12-12",
+  "/private-jet-charter-cyprus": "2026-12-12",
+  "/group-flight-bookings-cyprus": "2026-12-12",
+  "/corporate-travel-management-limassol": "2026-12-12",
+  "/luxury-honeymoons-cyprus": "2026-12-12",
+  "/luxury-cruises-from-cyprus": "2026-12-12",
+  "/maldives-holidays-from-cyprus": "2026-12-12",
+  "/seychelles-holidays-from-cyprus": "2026-12-12",
+  "/switzerland-luxury-ski-holidays": "2026-12-12",
+  "/vip-airport-services-larnaca": "2026-12-12",
+  "/vip-airport-services-paphos": "2026-12-12",
 };
 
 /** The page's last content change in `locale`. Throws for an unknown path. */

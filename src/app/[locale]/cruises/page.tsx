@@ -4,6 +4,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import { pageLastModified } from "@/lib/page-dates";
 import CruisesContent from "./CruisesContent";
 import ServicesCrossLinks from "@/components/sections/ServicesCrossLinks";
+import LandingPageLinks from "@/components/sections/LandingPageLinks";
 import RelatedArticles from "@/components/sections/RelatedArticles";
 import FeaturedBlogPost from "@/components/sections/FeaturedBlogPost";
 import ServiceSchema from "@/components/seo/ServiceSchema";
@@ -49,6 +50,12 @@ export default async function CruisesPage({
         locale={locale}
         enSlug="cruises-from-limassol-2026"
         ruSlug="luchshie-kruizy-iz-limassola-2026"
+      />
+      <LandingPageLinks
+        locale={locale}
+        slugs={["luxury-cruises-from-cyprus", "luxury-honeymoons-cyprus"]}
+        title={locale === "ru" ? "Ищете круиз класса люкс?" : "Looking for a luxury line?"}
+        background="light"
       />
       <RelatedArticles locale={locale} tags={["cruise", "cruises", "limassol", "luxury"]} />
       <ServicesCrossLinks locale={locale} include={["luxury", "hotels"]} />
