@@ -9,7 +9,7 @@ Two new EN posts from the playbook's priority-topic queue:
 - `larnaca-vs-paphos-airport-2026` — primary keyword "Larnaca vs Paphos airport"
 - `travel-insurance-cyprus-visitors-guide` — primary keyword "travel insurance for Cyprus"
 
-**Russian translations pending.** Both posts shipped EN-only (self-referential canonical + x-default per the untranslated-post handling). Per the playbook, RU versions need a native-speaker pass before publishing — once translated, add the RU file and set `translationSlug` on both sides so hreflang pairs up.
+~~Russian translations pending~~ **Done:** both posts have Russian versions (`larnaka-ili-pafos-aeroport-2026`, `strakhovka-dlya-poezdki-na-kipr-2026`) paired through `translationSlug`.
 
 **Facts to sanity-check before requesting indexing:**
 

@@ -32,6 +32,11 @@ export const BLOG_SLUG_PAIRS_EN_TO_RU: Record<string, string> = {
   "schengen-visa-guide-cyprus-residents": "shengenskaya-viza-dlya-zhitelej-kipra",
   "travel-agency-paphos-guide": "kak-vybrat-turagenstvo-pafos",
   "travel-insurance-cyprus-visitors-guide": "strakhovka-dlya-poezdki-na-kipr-2026",
+  "honeymoon-destinations-from-cyprus": "svadebnoe-puteshestvie-s-kipra-kuda-poekhat",
+  "switzerland-ski-holidays-from-cyprus": "gornolyzhnyj-otdykh-shvejcariya-s-kipra",
+  "seychelles-from-cyprus-guide": "sejshely-s-kipra-gid",
+  "maldives-from-cyprus-guide": "maldivy-s-kipra-gid",
+  "group-flights-from-cyprus-guide": "gruppovye-aviabilety-s-kipra-gid",
   "vip-airport-service-larnaca-paphos": "vip-obsluzhivanie-aeroport-larnaka-pafos",
   "winter-staff-flights-cyprus-2026-2027": "aviabilety-domoj-s-kipra-zima-2026-2027",
 };

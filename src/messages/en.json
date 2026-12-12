@@ -17,7 +17,11 @@
     "blog": "Blog",
     "privateClients": "Private Clients",
     "vip": "VIP Services",
-    "labourVfr": "Labour & VFR Fares"
+    "labourVfr": "Labour & VFR Fares",
+    "businessClass": "Business Class Flights",
+    "groupFlights": "Group Flights",
+    "privateJet": "Private Jet Charter",
+    "corporateLimassol": "Corporate Travel: Limassol"
   },
   "hero": {
     "title": "Cyprus Travel Agency —",
@@ -270,7 +274,11 @@
     "privateClients": "Private Clients",
     "vipServices": "VIP Services",
     "labourVfrFlights": "Labour & VFR Flights",
-    "seasonalStaffFlights": "Seasonal Staff Flights"
+    "seasonalStaffFlights": "Seasonal Staff Flights",
+    "businessClassFlights": "Business Class Flights",
+    "groupFlights": "Group Flight Bookings",
+    "privateJetCharter": "Private Jet Charter",
+    "corporateLimassol": "Corporate Travel in Limassol"
   },
   "forms": {
     "invalidPhone": "Please enter a valid phone number",
