@@ -442,3 +442,26 @@ Run these after deploying changes:
 - Languages: EN, RU (with x-default)
 - Blog posts: 6
 - Service pages: 7 (flights, hotels, cruises, visa, luxury, corporate, paphos)
+
+---
+
+## Git and merge workflow (Claude Code and Codex)
+
+`main` is protected: direct pushes are rejected, and a pull request plus a
+passing `CI / Lint, test, build` check are required. `main` deploys to
+production at www.jetset-travel.com through Vercel, so whatever merges goes live.
+
+Land work this way, without waiting for a manual merge:
+
+1. Branch from `main`: `git switch -c <short-topic-name>`.
+2. Commit, then push the branch.
+3. Open a PR with `gh pr create`, filling in
+   `.github/PULL_REQUEST_TEMPLATE.md`. Tick only the test-plan boxes that
+   were actually run.
+4. Turn on auto-merge straight away: `gh pr merge --auto --merge`.
+   The PR then merges itself once CI goes green. Do not ask for a manual
+   merge, and do not merge past a failing or still-pending required check.
+5. If CI fails, fix it on the same branch instead of working around the gate.
+
+Never force-push to `main`, never add a bypass entry to the
+`main branch protection` ruleset, and never disable a required status check.
