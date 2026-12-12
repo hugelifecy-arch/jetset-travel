@@ -7,7 +7,7 @@ dateModified: "2026-12-12"
 author: "Nontari Kalaitsidis"
 slug: "group-flights-from-cyprus-guide"
 translationSlug: "gruppovye-aviabilety-s-kipra-gid"
-image: "/images/blog/corporate-travel-cyprus-2026.jpg"
+image: "/images/blog/group-flights-from-cyprus-guide.jpg"
 category: "corporate-travel"
 tags:
   - "group"

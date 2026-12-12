@@ -7,7 +7,7 @@ dateModified: "2026-12-12"
 author: "Maro Kokkinou"
 slug: "maldives-from-cyprus-guide"
 translationSlug: "maldivy-s-kipra-gid"
-image: "/images/blog/luxury-travel-cyprus-2026.jpg"
+image: "/images/blog/maldives-from-cyprus-guide.jpg"
 category: "luxury"
 tags:
   - "maldives"

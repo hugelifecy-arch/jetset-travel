@@ -21,7 +21,14 @@
     "businessClass": "Бизнес-класс",
     "groupFlights": "Групповые авиабилеты",
     "privateJet": "Частный самолёт",
-    "corporateLimassol": "Командировки: Лимассол"
+    "corporateLimassol": "Командировки: Лимассол",
+    "honeymoons": "Свадебные путешествия",
+    "maldives": "Отдых на Мальдивах",
+    "seychelles": "Отдых на Сейшелах",
+    "swissSki": "Горные лыжи в Швейцарии",
+    "vipLarnaca": "VIP в аэропорту Ларнаки",
+    "vipPaphos": "VIP в аэропорту Пафоса",
+    "luxuryCruises": "Круизы класса люкс"
   },
   "hero": {
     "title": "Турагентство на Кипре —",
@@ -278,7 +285,14 @@
     "businessClassFlights": "Перелёты бизнес-классом",
     "groupFlights": "Групповые авиабилеты",
     "privateJetCharter": "Аренда частного самолёта",
-    "corporateLimassol": "Командировки для компаний Лимассола"
+    "corporateLimassol": "Командировки для компаний Лимассола",
+    "honeymoons": "Свадебные путешествия",
+    "maldives": "Отдых на Мальдивах",
+    "seychelles": "Отдых на Сейшелах",
+    "swissSki": "Горные лыжи в Швейцарии",
+    "vipLarnaca": "VIP в аэропорту Ларнаки",
+    "vipPaphos": "VIP в аэропорту Пафоса",
+    "luxuryCruises": "Круизы класса люкс"
   },
   "forms": {
     "invalidPhone": "Пожалуйста, введите корректный номер телефона",

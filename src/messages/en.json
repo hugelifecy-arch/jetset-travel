@@ -21,7 +21,14 @@
     "businessClass": "Business Class Flights",
     "groupFlights": "Group Flights",
     "privateJet": "Private Jet Charter",
-    "corporateLimassol": "Corporate Travel: Limassol"
+    "corporateLimassol": "Corporate Travel: Limassol",
+    "honeymoons": "Luxury Honeymoons",
+    "maldives": "Maldives Holidays",
+    "seychelles": "Seychelles Holidays",
+    "swissSki": "Switzerland Ski Holidays",
+    "vipLarnaca": "VIP at Larnaca Airport",
+    "vipPaphos": "VIP at Paphos Airport",
+    "luxuryCruises": "Luxury Cruises"
   },
   "hero": {
     "title": "Cyprus Travel Agency —",
@@ -278,7 +285,14 @@
     "businessClassFlights": "Business Class Flights",
     "groupFlights": "Group Flight Bookings",
     "privateJetCharter": "Private Jet Charter",
-    "corporateLimassol": "Corporate Travel in Limassol"
+    "corporateLimassol": "Corporate Travel in Limassol",
+    "honeymoons": "Luxury Honeymoons",
+    "maldives": "Maldives Holidays",
+    "seychelles": "Seychelles Holidays",
+    "swissSki": "Switzerland Ski Holidays",
+    "vipLarnaca": "VIP at Larnaca Airport",
+    "vipPaphos": "VIP at Paphos Airport",
+    "luxuryCruises": "Luxury Cruises"
   },
   "forms": {
     "invalidPhone": "Please enter a valid phone number",
