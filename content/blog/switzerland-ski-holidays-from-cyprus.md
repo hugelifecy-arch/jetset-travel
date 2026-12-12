@@ -7,7 +7,7 @@ dateModified: "2026-12-12"
 author: "Maro Kokkinou"
 slug: "switzerland-ski-holidays-from-cyprus"
 translationSlug: "gornolyzhnyj-otdykh-shvejcariya-s-kipra"
-image: "/images/blog/luxury-travel-cyprus-2026.jpg"
+image: "/images/blog/switzerland-ski-holidays-from-cyprus.jpg"
 category: "luxury"
 tags:
   - "ski"

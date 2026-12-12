@@ -7,7 +7,7 @@ dateModified: "2026-12-12"
 author: "Maro Kokkinou"
 slug: "honeymoon-destinations-from-cyprus"
 translationSlug: "svadebnoe-puteshestvie-s-kipra-kuda-poekhat"
-image: "/images/blog/luxury-mediterranean-2026.jpg"
+image: "/images/blog/honeymoon-destinations-from-cyprus.jpg"
 category: "luxury"
 tags:
   - "honeymoon"

@@ -7,7 +7,7 @@ dateModified: "2026-12-12"
 author: "Maro Kokkinou"
 slug: "seychelles-from-cyprus-guide"
 translationSlug: "sejshely-s-kipra-gid"
-image: "/images/blog/luxury-mediterranean-2026.jpg"
+image: "/images/blog/seychelles-from-cyprus-guide.jpg"
 category: "luxury"
 tags:
   - "seychelles"
