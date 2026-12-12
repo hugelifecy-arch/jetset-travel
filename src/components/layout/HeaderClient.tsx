@@ -17,13 +17,20 @@ const serviceLinks = [
   { href: "/corporate-travel", key: "corporate" },
   { href: "/corporate-travel-management-limassol", key: "corporateLimassol" },
   { href: "/luxury-travel", key: "luxury" },
+  { href: "/luxury-honeymoons-cyprus", key: "honeymoons" },
+  { href: "/maldives-holidays-from-cyprus", key: "maldives" },
+  { href: "/seychelles-holidays-from-cyprus", key: "seychelles" },
+  { href: "/switzerland-luxury-ski-holidays", key: "swissSki" },
   { href: "/vip-services", key: "vip" },
+  { href: "/vip-airport-services-larnaca", key: "vipLarnaca" },
+  { href: "/vip-airport-services-paphos", key: "vipPaphos" },
   { href: { en: "/flight-tickets-cyprus", ru: "/aviabilety-kipr" }, key: "flights" },
   { href: "/labour-vfr-flights-cyprus", key: "labourVfr" },
   { href: "/business-class-flights-cyprus", key: "businessClass" },
   { href: "/group-flight-bookings-cyprus", key: "groupFlights" },
   { href: "/private-jet-charter-cyprus", key: "privateJet" },
   { href: "/cruises", key: "cruises" },
+  { href: "/luxury-cruises-from-cyprus", key: "luxuryCruises" },
   { href: "/visa-services", key: "visas" },
   { href: "/hotel-reservations", key: "hotels" },
   { href: "/services", key: "allServices" },
@@ -248,7 +255,7 @@ export default function HeaderClient() {
               </button>
 
               {servicesOpen && (
-                <div className="absolute left-0 top-full mt-1 grid w-[30rem] grid-cols-2 rounded-lg bg-brand-navy border border-white/10 shadow-xl py-2">
+                <div className="absolute left-0 top-full mt-1 grid w-[45rem] grid-flow-col grid-rows-7 rounded-lg bg-brand-navy border border-white/10 shadow-xl py-2">
                   {serviceLinks.map((link) => (
                     <Link
                       key={link.key}
