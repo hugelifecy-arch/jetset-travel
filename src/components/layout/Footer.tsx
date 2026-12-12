@@ -14,6 +14,7 @@ export default function Footer() {
     { href: `/${locale}/about`, label: t("aboutUs") },
     { href: `/${locale}/services`, label: t("ourServices") },
     { href: `/${locale}/corporate-travel`, label: t("corporateTravel") },
+    { href: `/${locale}/corporate-travel-management-limassol`, label: t("corporateLimassol") },
     { href: `/${locale}/seasonal-staff-travel-cyprus`, label: t("seasonalStaffFlights") },
     { href: `/${locale}/faq`, label: t("faq") },
     { href: `/${locale}/blog`, label: t("blog") },
@@ -28,6 +29,9 @@ export default function Footer() {
   const serviceLinks = [
     { href: `/${locale}/${flightsSlug}`, label: t("flightBooking") },
     { href: `/${locale}/labour-vfr-flights-cyprus`, label: t("labourVfrFlights") },
+    { href: `/${locale}/business-class-flights-cyprus`, label: t("businessClassFlights") },
+    { href: `/${locale}/group-flight-bookings-cyprus`, label: t("groupFlights") },
+    { href: `/${locale}/private-jet-charter-cyprus`, label: t("privateJetCharter") },
     { href: `/${locale}/hotel-reservations`, label: t("hotelReservations") },
     { href: `/${locale}/cruises`, label: t("cruises") },
     { href: `/${locale}/visa-services`, label: t("visaAssistance") },

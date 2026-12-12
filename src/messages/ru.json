@@ -17,7 +17,11 @@
     "blog": "Блог",
     "privateClients": "Частным клиентам",
     "vip": "VIP-услуги",
-    "labourVfr": "Тарифы Labour и VFR"
+    "labourVfr": "Тарифы Labour и VFR",
+    "businessClass": "Бизнес-класс",
+    "groupFlights": "Групповые авиабилеты",
+    "privateJet": "Частный самолёт",
+    "corporateLimassol": "Командировки: Лимассол"
   },
   "hero": {
     "title": "Турагентство на Кипре —",
@@ -270,7 +274,11 @@
     "privateClients": "Частным клиентам",
     "vipServices": "VIP-услуги",
     "labourVfrFlights": "Тарифы Labour и VFR",
-    "seasonalStaffFlights": "Перелёты сезонного персонала"
+    "seasonalStaffFlights": "Перелёты сезонного персонала",
+    "businessClassFlights": "Перелёты бизнес-классом",
+    "groupFlights": "Групповые авиабилеты",
+    "privateJetCharter": "Аренда частного самолёта",
+    "corporateLimassol": "Командировки для компаний Лимассола"
   },
   "forms": {
     "invalidPhone": "Пожалуйста, введите корректный номер телефона",

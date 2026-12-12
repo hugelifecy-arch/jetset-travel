@@ -15,10 +15,14 @@ import { MOBILE_MENU_EVENT } from "@/hooks/useMobileMenuOpen";
     last: it is help, not a service. */
 const serviceLinks = [
   { href: "/corporate-travel", key: "corporate" },
+  { href: "/corporate-travel-management-limassol", key: "corporateLimassol" },
   { href: "/luxury-travel", key: "luxury" },
   { href: "/vip-services", key: "vip" },
   { href: { en: "/flight-tickets-cyprus", ru: "/aviabilety-kipr" }, key: "flights" },
   { href: "/labour-vfr-flights-cyprus", key: "labourVfr" },
+  { href: "/business-class-flights-cyprus", key: "businessClass" },
+  { href: "/group-flight-bookings-cyprus", key: "groupFlights" },
+  { href: "/private-jet-charter-cyprus", key: "privateJet" },
   { href: "/cruises", key: "cruises" },
   { href: "/visa-services", key: "visas" },
   { href: "/hotel-reservations", key: "hotels" },
@@ -244,7 +248,7 @@ export default function HeaderClient() {
               </button>
 
               {servicesOpen && (
-                <div className="absolute left-0 top-full mt-1 w-56 rounded-lg bg-brand-navy border border-white/10 shadow-xl py-2">
+                <div className="absolute left-0 top-full mt-1 grid w-[30rem] grid-cols-2 rounded-lg bg-brand-navy border border-white/10 shadow-xl py-2">
                   {serviceLinks.map((link) => (
                     <Link
                       key={link.key}
