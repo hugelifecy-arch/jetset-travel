@@ -1,0 +1,23 @@
+# Codex project config for jetset-travel.
+# Loaded only when this project is trusted (codex trusts it on first run, or
+# set trust_level for it in ~/.codex/config.toml).
+
+# Never pause for approval on generated commands.
+approval_policy = "never"
+
+# Full read/write inside the repo, plus network for npm installs and the
+# verify:* scripts that hit localhost and production.
+sandbox_mode = "workspace-write"
+
+# No sandbox at all (not recommended, but this is the "nothing is blocked" switch):
+# sandbox_mode = "danger-full-access"
+
+[sandbox_workspace_write]
+network_access = true
+exclude_tmpdir_env_var = false
+exclude_slash_tmp = false
+
+# There is no AGENTS.md in this repo; make Codex read the existing
+# Claude Code playbook as its project doc instead.
+project_doc_fallback_filenames = ["CLAUDE.md"]
+project_doc_max_bytes = 32768
