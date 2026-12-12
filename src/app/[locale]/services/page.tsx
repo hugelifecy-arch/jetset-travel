@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { buildPageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import LandingPageLinks from "@/components/sections/LandingPageLinks";
+import { LANDING_PAGES } from "@/lib/landing-pages";
 import Image from "next/image";
 import {
   Plane,
@@ -396,6 +398,14 @@ export default async function ServicesPage({
           </Link>
         </div>
       </section>
+
+      {/* Service landing pages (src/lib/landing-pages) */}
+      <LandingPageLinks
+        locale={locale}
+        slugs={LANDING_PAGES.map((p) => p.slug)}
+        title={locale === "ru" ? "Отдельные услуги подробнее" : "Specific services in detail"}
+        background="white"
+      />
 
       {/* CTA */}
       <section className="py-20 bg-brand-navy text-white">

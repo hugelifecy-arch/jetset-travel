@@ -15,6 +15,7 @@ import {
 import CTABanner from "@/components/sections/CTABanner";
 import { pageLastModified } from "@/lib/page-dates";
 import ServicesCrossLinks from "@/components/sections/ServicesCrossLinks";
+import LandingPageLinks from "@/components/sections/LandingPageLinks";
 import ServiceSchema from "@/components/seo/ServiceSchema";
 import FAQSection from "@/components/sections/FAQSection";
 
@@ -349,6 +350,12 @@ export default async function FlightPageContent({
       <FAQSection title={t("faqTitle")} items={faqItems} background="light" />
 
       {/* CTA Banner */}
+      <LandingPageLinks
+        locale={locale}
+        slugs={["business-class-flights-cyprus", "group-flight-bookings-cyprus", "private-jet-charter-cyprus"]}
+        title={locale === "ru" ? "Другие варианты перелёта" : "More ways to fly"}
+        background="white"
+      />
       <CTABanner />
 
       {/* Cross-links */}

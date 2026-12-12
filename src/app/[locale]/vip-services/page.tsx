@@ -20,6 +20,7 @@ import ServiceSchema from "@/components/seo/ServiceSchema";
 import FAQSection from "@/components/sections/FAQSection";
 import RelatedArticles from "@/components/sections/RelatedArticles";
 import ServicesCrossLinks from "@/components/sections/ServicesCrossLinks";
+import LandingPageLinks from "@/components/sections/LandingPageLinks";
 import VipAirportForm from "@/components/forms/VipAirportForm";
 
 /*
@@ -269,6 +270,12 @@ export default async function VipServicesPage({
         items={[1, 2, 3, 4, 5].map((n) => ({ question: t(`faq${n}Q`), answer: t(`faq${n}A`) }))}
       />
 
+      <LandingPageLinks
+        locale={locale}
+        slugs={["vip-airport-services-larnaca", "vip-airport-services-paphos", "private-jet-charter-cyprus"]}
+        title={locale === "ru" ? "VIP-услуги подробнее" : "VIP services in detail"}
+        background="light"
+      />
       <RelatedArticles locale={locale} tags={["vip", "luxury", "private-jet"]} />
       <ServicesCrossLinks locale={locale} include={["luxury", "cruises", "hotels"]} />
 
