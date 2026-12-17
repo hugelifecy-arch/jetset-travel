@@ -1,7 +1,8 @@
 # JetSet Travel — full website audit and improvements
 
 **Date:** 17 December 2026 · **Site:** www.jetset-travel.com ·
-**Branch:** `claude/elegant-planck-pjfja2` · **Pull request:** see section 20
+**Branch:** `claude/elegant-planck-pjfja2` ·
+**Pull request:** [hugelifecy-arch/jetset-travel#312](https://github.com/hugelifecy-arch/jetset-travel/pull/312) (draft)
 
 This is the executive report. The detail is in the numbered files next to it:
 
@@ -438,7 +439,7 @@ measured in a lab.
 
 - Branch: `claude/elegant-planck-pjfja2`
 - Pull request (draft, not merged, auto-merge off):
-  PR_LINK_PLACEHOLDER
+  https://github.com/hugelifecy-arch/jetset-travel/pull/312
 
 ---
 
