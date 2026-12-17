@@ -152,4 +152,6 @@ link from the blog index.
 - IndexNow: the integration was reviewed and nothing was submitted during
   the audit. After the pull request was merged and deployed, and with the
   owner's approval, the six changed URLs were submitted on 17 December 2026
-  (HTTP 200 OK). They are listed in `05-ai-search-and-structured-data.md`.
+  (HTTP 200 OK). A second submission the same day covered the six pages
+  changed by the removal of the rating markup (HTTP 200 OK). Both lists are
+  in `05-ai-search-and-structured-data.md`.

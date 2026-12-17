@@ -131,7 +131,8 @@ of markup on the site that conflicts with a published Google guideline.
 
 **Update, 17 December 2026.** The owner decided to remove it.
 `aggregateRating` was taken out of the JSON-LD on the home, about and contact
-pages in both languages. No `review` array was being published, so there was
+pages in both languages (pull request 315, merged and deployed the same day;
+the six pages were then submitted to IndexNow, see section 7). No `review` array was being published, so there was
 nothing else to remove. The rating is still shown to visitors as text with a
 link to the Google profile, and a new test
 (`tests/seo-no-self-serving-rating.test.js`) fails if the markup returns.
@@ -182,6 +183,18 @@ deployed and the owner approved it, with `node scripts/indexnow.mjs`:
 
 IndexNow answered HTTP 200 OK. That confirms receipt; each search engine
 decides when to crawl the pages again.
+
+**Second submission, 17 December 2026**, after the rating markup was removed
+(pull request 315 merged and deployed) and the owner approved it:
+
+- `/en`
+- `/ru`
+- `/en/about`
+- `/ru/about`
+- `/en/contact`
+- `/ru/contact`
+
+IndexNow again answered HTTP 200 OK.
 
 ## Could not verify
 
