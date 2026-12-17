@@ -35,7 +35,7 @@ export const PAGE_LAST_MODIFIED: Readonly<Record<string, LastModified>> = {
   "/private": "2026-10-26",
   "/privacy": "2026-10-23",
   "/terms": "2026-10-23",
-  "/schengen-cyprus-2026": "2026-11-01",
+  "/schengen-cyprus-2026": "2026-12-17",
   "/labour-vfr-flights-cyprus": "2026-10-31",
   "/seasonal-staff-travel-cyprus": "2026-10-31",
   "/paphos-travel-agency": "2026-11-01",
