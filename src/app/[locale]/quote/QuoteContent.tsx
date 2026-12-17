@@ -105,23 +105,24 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="bg-brand-navy text-white py-20 lg:py-28">
+      {/* Hero. Compact on phones: this is a task page, and with the full-size
+          hero the trip-type choice started below the first screen. */}
+      <section className="bg-brand-navy text-white py-10 sm:py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-brand-gold font-semibold text-sm uppercase tracking-wider mb-4">
+          <p className="text-brand-gold font-semibold text-sm uppercase tracking-wider mb-3 sm:mb-4">
             {t("heroLabel")}
           </p>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-4 sm:mb-6">
             {t("heroTitle")}
           </h1>
-          <p className="text-lg text-white/70 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-white/70 max-w-2xl mx-auto">
             {t("heroSubtitle")}
           </p>
         </div>
       </section>
 
       {/* Form Area */}
-      <section className="py-20 bg-white">
+      <section className="py-10 sm:py-20 bg-white">
         <div
           ref={viewRef}
           className={`scroll-mt-24 mx-auto px-4 sm:px-6 lg:px-8 ${
@@ -133,7 +134,7 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
           ) : !active ? (
             /* Step 1: Choose Branch */
             <div>
-              <div className="text-center mb-12">
+              <div className="text-center mb-8 sm:mb-12">
                 <h2
                   ref={selectionHeadingRef}
                   tabIndex={-1}
