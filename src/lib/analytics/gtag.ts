@@ -126,3 +126,16 @@ export function trackContactClick(
 ): void {
   pushEvent(event, params);
 }
+
+/**
+ * Visitor switched site language from the header or the mobile menu.
+ * Carries the two language codes and where the link sat; nothing else.
+ */
+export function trackLanguageSwitch(
+  from_language: string,
+  to_language: string,
+  placement: "header" | "mobile_menu",
+): void {
+  if (from_language === to_language) return;
+  pushEvent("language_switch", { from_language, to_language, placement });
+}
