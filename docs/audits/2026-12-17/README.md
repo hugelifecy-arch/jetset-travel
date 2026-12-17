@@ -614,7 +614,9 @@ P0 = fix now, P1 = this month, P2 = within 90 days, P3 = later.
 ### Next 6 months
 
 - Greek pilot (six native-written pages) if Search Console shows Greek
-  queries.
+  queries. First sign on 17 December 2026: the home address is shown near
+  the top for a few Greek-language searches, in small numbers
+  ([09-measurement-plan.md](09-measurement-plan.md)).
 - Tighten the content security policy on a preview deployment.
 - Local partnerships and mentions: chambers of commerce, business
   associations, hotel and venue partners.
