@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import localFont from "next/font/local";
+import { preload } from "react-dom";
 import { NextIntlClientProvider } from "next-intl";
 import HeaderClient from "@/components/layout/HeaderClient";
 import Breadcrumbs from "@/components/layout/Breadcrumbs";
@@ -75,45 +76,19 @@ const playfairItalic = localFont({
   preload: false,
 });
 
-/* Cyrillic coverage for /ru. The latin-subset files above contain zero
-   Cyrillic glyphs, so Russian pages used to render entirely in system
-   fallback fonts. Playfair Display ships an official Cyrillic subset;
-   DM Sans has no Cyrillic at all, so Inter (its closest Cyrillic-capable
-   cousin) backs the body stack — per-glyph fallback means Latin text still
-   renders in DM Sans/Playfair and only Cyrillic falls through.
-   `preload: false`: browsers download a font only when rendered text needs
-   one of its glyphs, so EN visitors never fetch these files. */
-const playfairCyrillic = localFont({
-  src: [
-    {
-      path: "../../fonts/playfair-display-cyrillic-wght-normal.woff2",
-      style: "normal",
-    },
-    {
-      path: "../../fonts/playfair-display-cyrillic-wght-italic.woff2",
-      style: "italic",
-    },
-  ],
-  variable: "--font-playfair-cyrillic",
-  display: "swap",
-  preload: false,
-});
+/* Cyrillic coverage for /ru is NOT built here. The latin-subset files above
+   contain no Cyrillic glyphs, and next/font appends a metric-adjusted
+   `local(Arial)` fallback to each of them; Arial has Cyrillic, so any Cyrillic
+   face listed after these swallowed Russian text on every device that ships
+   Arial. The Inter / Playfair Display Cyrillic subsets are plain @font-face
+   rules in globals.css (unicode-range, font-display: optional) served from
+   /public/fonts, and the two upright files are preloaded for /ru only (below).
+   Guarded by tests/fonts-cyrillic.test.js. */
 
-const interCyrillic = localFont({
-  src: [
-    {
-      path: "../../fonts/inter-cyrillic-wght-normal.woff2",
-      style: "normal",
-    },
-    {
-      path: "../../fonts/inter-cyrillic-wght-italic.woff2",
-      style: "italic",
-    },
-  ],
-  variable: "--font-inter-cyrillic",
-  display: "swap",
-  preload: false,
-});
+const CYRILLIC_FONT_PRELOADS = [
+  "/fonts/inter-cyrillic-wght-normal.woff2",
+  "/fonts/playfair-display-cyrillic-wght-normal.woff2",
+];
 
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "ru" }];
@@ -195,6 +170,15 @@ export default async function LocaleLayout({
   // request config. Guarded by tests/client-messages.test.js.
   const clientMessages = pickClientMessages(messages);
 
+  // Russian pages: fetch the upright Cyrillic faces with the HTML so they are
+  // ready for first paint. Italics load on demand. react-dom's preload() emits
+  // one <link rel="preload"> each (a literal <link> in <head> was duplicated).
+  if (locale === "ru") {
+    for (const href of CYRILLIC_FONT_PRELOADS) {
+      preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+    }
+  }
+
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
@@ -234,7 +218,7 @@ export default async function LocaleLayout({
         <link rel="ai-policy" href="/ai.txt" />
       </head>
       <body
-        className={`${dmSans.variable} ${dmSansItalic.variable} ${playfair.variable} ${playfairItalic.variable} ${interCyrillic.variable} ${playfairCyrillic.variable} antialiased`}
+        className={`${dmSans.variable} ${dmSansItalic.variable} ${playfair.variable} ${playfairItalic.variable} antialiased`}
       >
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <a

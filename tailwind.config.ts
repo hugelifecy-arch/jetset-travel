@@ -15,17 +15,18 @@ const config: Config = {
         "brand-dark": "#0F1A2E",
       },
       fontFamily: {
-        // Cyrillic subsets follow the brand faces; per-glyph fallback routes
-        // only Cyrillic text to them (DM Sans has no Cyrillic).
+        // Cyrillic subsets come FIRST: they are unicode-range scoped in
+        // globals.css, so Latin text skips them, and Russian text reaches
+        // them before next/font's local(Arial) fallbacks.
         sans: [
+          '"Inter Cyrillic"',
           "var(--font-dm-sans)",
-          "var(--font-inter-cyrillic)",
           "DM Sans",
           "sans-serif",
         ],
         display: [
+          '"Playfair Display Cyrillic"',
           "var(--font-playfair)",
-          "var(--font-playfair-cyrillic)",
           "Playfair Display",
           "serif",
         ],
