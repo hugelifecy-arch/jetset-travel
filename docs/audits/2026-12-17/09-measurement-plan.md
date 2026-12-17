@@ -101,9 +101,47 @@ What this means:
   clicks were not in `data/do-not-disturb.json`. They were added on
   17 December 2026 (46 addresses now).
 
-Still open: Bing Webmaster Tools and GA4; which indexed addresses are not
-in the sitemap (116 are indexed, the sitemap lists 112); which address is
-"Crawled - currently not indexed".
+Still open: GA4; which indexed addresses are not in the sitemap (116 are
+indexed, the sitemap lists 112); which address is "Crawled - currently not
+indexed".
+
+## Bing Webmaster Tools read, 17 December 2026
+
+Read the same way and on the same day: a read-only report from the owner's
+browser, nothing changed or submitted. The property is `jetset-travel.com`.
+Click, impression and position figures are again left out of this
+repository.
+
+| Check | Result |
+|---|---|
+| Sitemap | `sitemap.xml`: status Success, 112 addresses discovered, last crawled 15 December 2026 |
+| Crawl summary | 88 indexed, 0 errors, 0 warnings, 1 excluded (89 addresses known) |
+| Crawl errors | None: 0 dead links, 0 server errors (Bing counts 403 here), 0 blocked by robots.txt, 0 `noindex` |
+| URL Inspection, `/en` | Indexed; page fetch successful; crawl and indexing allowed; last crawl attempt 17 December 2026. Markup found: `TravelAgency`, `WebSite` and OpenGraph, with no errors or warnings |
+| IndexNow | The 12 addresses submitted on 17 December 2026 (two submissions of six) are shown as received |
+
+What this means:
+
+- **Bing reaches the site normally.** No address is blocked or failing,
+  which settles the Bing half of finding S11 in
+  [08-security-privacy.md](08-security-privacy.md).
+- **Bing already sees the page without the rating markup.** Its copy of
+  `/en` was crawled on the day of the removal and lists only `TravelAgency`
+  and `WebSite`.
+- **Bing indexes 88 addresses; the sitemap lists 112.** The 24 that are
+  missing were not identified.
+- **Bing sends far less traffic than Google** (figures with the owner). Its
+  index still matters because Copilot draws on it.
+- **IndexNow has been over-used.** Bing's report shows 273 submissions
+  between 24 October and 12 December 2026 for a site of 112 addresses, of
+  which it crawled 98. Submit only addresses whose content changed, as was
+  done on 17 December. `npm run indexnow` with no arguments submits the
+  whole sitemap, so name the changed paths instead.
+
+Still open on Bing: which 24 sitemap addresses are not indexed; the one
+excluded address; and why Bing's inspection shows an empty canonical field
+for `/en` (Bing flags no issue, and Google reads the page's canonical tag
+correctly).
 
 ## Set-up steps for the owner (accounts; none done in this audit)
 

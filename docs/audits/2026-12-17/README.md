@@ -404,11 +404,11 @@ measured in a lab.
 
 1. Give access to (or set up) Google Search Console, GA4 and Bing Webmaster
    Tools. Nothing about rankings or indexing can be verified without them.
-   **Partly done:** Search Console was read on 17 December 2026. The owner
-   ran a read-only report in their own browser and passed the results on;
-   this session still has no direct access. Findings:
-   [09-measurement-plan.md](09-measurement-plan.md). Bing Webmaster Tools
-   and GA4 are still to come.
+   **Partly done:** Search Console and Bing Webmaster Tools were read on
+   17 December 2026. The owner ran read-only reports in their own browser
+   and passed the results on; this session still has no direct access.
+   Findings: [09-measurement-plan.md](09-measurement-plan.md). GA4 is still
+   to come.
 2. Decide whether the GitHub repository should stay public. **Decided:** it
    stays public. The owner left the choice to this audit on 17 December
    2026, on the condition that nothing breaks. Switching to private would
@@ -567,7 +567,9 @@ P0 = fix now, P1 = this month, P2 = within 90 days, P3 = later.
   URLs submitted to IndexNow. Rating markup removed and its six pages
   submitted to IndexNow as well.
 - Verify the site in Search Console and Bing Webmaster Tools; submit the
-  sitemap; share access.
+  sitemap; share access. **Done:** both are verified with the sitemap
+  submitted and read in full (confirmed 17 December 2026). Access is by the
+  owner passing on read-only reports.
 - Decide the public phone number and business name.
 - Test two pages with URL Inspection once Search Console access exists.
 - Decide repository visibility. **Done:** it stays public.
