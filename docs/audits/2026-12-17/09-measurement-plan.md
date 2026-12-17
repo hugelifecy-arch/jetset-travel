@@ -139,12 +139,44 @@ What this means:
 - **In Cyprus the brand searches rank at the top.** The lower worldwide
   averages in the first read came from other countries.
 
-Still open: GA4. Also the home address: `https://www.jetset-travel.com/`
-answers with a redirect to `/en` by design and Google lists it under
-"Page with redirect", yet the performance report still credits some
-results to it, and fewer in the latest 28 days than in the 28 before. The
-same comparison for `/en` and for the whole site will show whether that
-credit is moving to `/en` or is a real fall.
+### Third read: the latest 28 days against the 28 before
+
+Also read-only, same day. It compares 18 November to 15 December 2026
+with 21 October to 17 November, for the whole site and for `/`, `/en` and
+`/ru`. Both periods end before this audit's changes went live.
+
+- **The home address is not handing its results to `/en`.**
+  `https://www.jetset-travel.com/` answers with a redirect to `/en` by
+  design and Google lists it under "Page with redirect", yet the
+  performance report still credits results to it. Both `/` and `/en` have
+  slightly fewer clicks in the later period, so nothing is moving from one
+  to the other. Most of the home address's lost impressions come from one
+  very broad search ("travel agency") that it was shown for briefly; that
+  is not a loss worth chasing.
+- **The site as a whole had fewer clicks in the later period** while
+  impressions held steady and the average position slipped. This happened
+  before the audit, so the audit did not cause it.
+- **Most of that fall is on the two Schengen hub pages**
+  (`/en/schengen-cyprus-2026` and `/ru/schengen-cyprus-2026`).
+- **A possible cause, not yet tested.** On 1 November 2026 (commit
+  `7da7a8d`) the hub's search title and description were rewritten in both
+  languages, from the question "Is Cyprus in Schengen?" to "When will
+  Cyprus join Schengen?", and the two business-travel posts were retitled.
+  The fall follows that change. It could equally be fading news interest
+  in the subject. The two can be told apart: if impressions held while
+  position or click rate fell from early November, the wording is the
+  likely cause; if impressions fell, demand did.
+- **Greek searches reach the home address.** It is shown near the top for
+  Greek-language searches for travel agencies in Cyprus, although the site
+  has no Greek pages. The numbers are small, but this is the first
+  evidence for the Greek pilot this audit proposes for the next six
+  months.
+
+Still open: GA4. Also the Schengen question above, which needs a
+week-by-week read of those pages across 1 November and their searches in
+both periods. Do not change the hub's title or description again until
+that read is in: it is a protected ranking page, and the evidence should
+come first.
 
 ## Bing Webmaster Tools read, 17 December 2026
 
