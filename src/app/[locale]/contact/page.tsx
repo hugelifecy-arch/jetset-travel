@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { buildPageMetadata, CANONICAL_ORIGIN, REVIEW_AGGREGATE } from "@/lib/seo";
+import { buildPageMetadata, CANONICAL_ORIGIN } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import ContactContent from "./ContactContent";
 
@@ -101,16 +101,6 @@ export default async function ContactPage({
         },
       ],
       openingHoursSpecification: OFFICE_HOURS,
-      // Phase 6 Step 50: aggregateRating on /contact so the page becomes
-      // eligible for Review-snippet rich results on its own URL. Sourced
-      // from the same Google Business Profile total as LocalBusinessSchema.
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: REVIEW_AGGREGATE.ratingValue,
-        reviewCount: REVIEW_AGGREGATE.reviewCount,
-        bestRating: "5",
-        worstRating: "1",
-      },
     },
   };
 

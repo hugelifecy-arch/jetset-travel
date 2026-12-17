@@ -1,5 +1,4 @@
 import { getLocale } from "next-intl/server";
-import { REVIEW_AGGREGATE } from "@/lib/seo";
 import JsonLd from "./JsonLd";
 
 interface ReviewData {
@@ -95,13 +94,6 @@ export default async function LocalBusinessSchema({
         closes: "13:00",
       },
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: REVIEW_AGGREGATE.ratingValue,
-      reviewCount: REVIEW_AGGREGATE.reviewCount,
-      bestRating: "5",
-      worstRating: "1",
-    },
     ...(reviews && reviews.length > 0
       ? {
           /* No third-party `publisher` attribution: Google's review-snippet
