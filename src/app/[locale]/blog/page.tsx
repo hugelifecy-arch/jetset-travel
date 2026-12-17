@@ -6,6 +6,7 @@ import { getPublishedPosts } from "@/lib/blog";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import BlogFilters, { BlogFiltersView } from "@/components/blog/BlogFilters";
+import BlogTopicIndex from "@/components/blog/BlogTopicIndex";
 import JsonLd from "@/components/seo/JsonLd";
 
 export async function generateMetadata({
@@ -67,6 +68,10 @@ export default async function BlogPage({
           </Suspense>
         </div>
       </section>
+
+      {/* Every post as a server-rendered link. The grid above pages in the
+          browser, so without this the HTML links only the newest twelve. */}
+      <BlogTopicIndex locale={locale} posts={posts} />
 
       {/* Blog Schema */}
       <JsonLd

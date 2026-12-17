@@ -1144,7 +1144,9 @@
     "newsletterSuccess": "Thank you for subscribing!",
     "newsletterGdpr": "We respect your privacy. Unsubscribe at any time.",
     "tocTitle": "Contents",
-    "tocNavLabel": "Table of contents"
+    "tocNavLabel": "Table of contents",
+    "indexTitle": "All guides by topic",
+    "indexOther": "More guides"
   },
   "blogTopicCta": {
     "eyebrow": "How we can help",

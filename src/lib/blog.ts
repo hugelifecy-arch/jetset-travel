@@ -114,6 +114,29 @@ export function getAllCategories(): BlogCategory[] {
   return [...BLOG_CATEGORIES];
 }
 
+/**
+ * Posts grouped by category, in the order of the blog filter chips, keeping
+ * the incoming order inside each group. Every post is returned exactly once:
+ * one whose category is not a known topic lands in a final "all" group rather
+ * than being dropped, because the blog index relies on this list to link
+ * every post in server-rendered HTML (tests/blog-index-links.test.js).
+ */
+export function groupPostsByCategory<
+  T extends { frontmatter: { category: string } },
+>(posts: readonly T[]): { category: BlogCategory; posts: T[] }[] {
+  const topics = BLOG_CATEGORIES.filter((c) => c !== "all");
+  const groups = topics.map((category) => ({
+    category: category as BlogCategory,
+    posts: posts.filter((p) => p.frontmatter.category === category),
+  }));
+  const known = new Set<string>(topics);
+  groups.push({
+    category: "all",
+    posts: posts.filter((p) => !known.has(p.frontmatter.category)),
+  });
+  return groups.filter((g) => g.posts.length > 0);
+}
+
 export function getPostTranslationSlug(slug: string): { en?: string; ru?: string } {
   const post = getPostBySlug(slug);
   if (!post) return {};
