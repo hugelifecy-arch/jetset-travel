@@ -572,6 +572,8 @@ P0 = fix now, P1 = this month, P2 = within 90 days, P3 = later.
   owner passing on read-only reports.
 - Decide the public phone number and business name.
 - Test two pages with URL Inspection once Search Console access exists.
+  **Done:** `/en` and `/ru` passed the live test on 17 December 2026
+  (section 19, item 3).
 - Decide repository visibility. **Done:** it stays public.
 - Unpublish the GitHub Pages site for the repository (section 19, item 24).
 

@@ -87,7 +87,7 @@ What this means:
   press "Validate fix" again.
 - **The `noindex` pages are expected.** The Russian privacy and terms pages
   are deliberately `noindex` until they are translated. The third address
-  was not identified.
+  is `/llms.txt` (see the follow-up read below).
 - **Rating markup.** Google's stored copy of `/en` was crawled at 03:07 on
   17 December, before the markup was removed, and still listed one valid
   review-snippet item. The live test after the removal found none. The
@@ -101,9 +101,50 @@ What this means:
   clicks were not in `data/do-not-disturb.json`. They were added on
   17 December 2026 (46 addresses now).
 
-Still open: GA4; which indexed addresses are not in the sitemap (116 are
-indexed, the sitemap lists 112); which address is "Crawled - currently not
-indexed".
+### Follow-up read, same day
+
+A second read-only pass answered the questions the first one left open.
+Again nothing was changed, submitted or validated.
+
+| Question | Answer |
+|---|---|
+| Which rich results did Google show? | The search appearance list for the three months has one row, "Translated results". There is no review-snippet row |
+| Which four indexed addresses are not in the sitemap? | `/en/hotel-booking-cyprus`, `/en/corporate-travel-cyprus`, `/ru/corporate-travel-cyprus`, `/ru/luxury-travel-cyprus` |
+| Which address is "Crawled - currently not indexed"? | `/ru/hotel-booking-cyprus` |
+| What is the third `noindex` address? | `/llms.txt` |
+| What is under "Page with redirect"? | Of the 20 most recently crawled: 18 are trailing-slash or `http` forms of live pages, one is a Russian blog slug under `/en/blog/`, one is `/en/luxury-travel-cyprus` |
+
+What this means:
+
+- **The rating markup never earned stars.** Google recorded no
+  review-snippet appearance in three months of results, so removing the
+  markup on 17 December cost nothing in search.
+- **The four extra indexed addresses are the "-cyprus" duplicates** that
+  were merged into the main service pages on 1 November 2026
+  (`src/lib/redirects.ts`). Google last crawled each of them before that
+  date, so its index still holds the old copies. Each one now answers with
+  a single permanent redirect to the main page, and Google will fold them
+  in when it next crawls them. This explains 116 indexed against 112 in
+  the sitemap. The same applies to `/ru/hotel-booking-cyprus`, last
+  crawled in August. Nothing to fix; the redirects must stay.
+- **`/llms.txt` is `noindex` on purpose.** `next.config.ts` sends
+  `X-Robots-Tag: noindex` for `ai.txt`, `llms.txt`, `llms-full.txt` and
+  `humans.txt`: they are files for machines, not search results.
+- **Every listed redirect was checked against the site's own logic.** The
+  25 addresses above (the 20 redirects, the four old duplicates and the
+  one crawled-not-indexed address) were run through `canonicalize()`.
+  Twenty-four go to a live sitemap page in one hop. The twenty-fifth,
+  `http://www.jetset-travel.com/`, is upgraded to `https` by the host
+  before the site's code runs, which was not tested live from here.
+- **In Cyprus the brand searches rank at the top.** The lower worldwide
+  averages in the first read came from other countries.
+
+Still open: GA4. Also the home address: `https://www.jetset-travel.com/`
+answers with a redirect to `/en` by design and Google lists it under
+"Page with redirect", yet the performance report still credits some
+results to it, and fewer in the latest 28 days than in the 28 before. The
+same comparison for `/en` and for the whole site will show whether that
+credit is moving to `/en` or is a real fall.
 
 ## Bing Webmaster Tools read, 17 December 2026
 
