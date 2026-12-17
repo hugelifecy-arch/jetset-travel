@@ -36,9 +36,12 @@ export default function MobileActionBar() {
   if (footerVisible || menuOpen) return null;
 
   return (
+    // Lifted above the cookie banner with `translate`, not `bottom`: moving a
+    // fixed bar by its offset is a layout shift on every animation frame
+    // (it showed in Lighthouse CLS); a translate is not.
     <div
-      className="fixed inset-x-0 z-50 md:hidden transition-[bottom] duration-300 ease-in-out"
-      style={{ bottom: `${cookieOffset}px` }}
+      className="fixed inset-x-0 bottom-0 z-50 md:hidden transition-[translate] duration-300 ease-in-out motion-reduce:transition-none"
+      style={{ translate: `0 -${cookieOffset}px` }}
     >
       <div className="flex bg-brand-navy/90 backdrop-blur-sm border-t border-white/10">
         <a

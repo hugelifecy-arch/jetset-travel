@@ -9,6 +9,7 @@ import { Menu, X, Globe, Phone, ChevronDown } from "lucide-react";
 import { resolveAlternateUrls } from "@/lib/i18n-route-resolver";
 import { useCookieBannerOffset } from "@/hooks/useCookieBannerOffset";
 import { MOBILE_MENU_EVENT } from "@/hooks/useMobileMenuOpen";
+import { trackLanguageSwitch } from "@/lib/analytics/gtag";
 
 /** Service sub-links for the "Services" dropdown. Flights has a different
     slug per locale (see LOCALE_ALTERNATES in lib/canonical.ts). FAQ stays
@@ -316,6 +317,7 @@ export default function HeaderClient() {
                   aria-current={locale === "en" ? "page" : undefined}
                   aria-label="EN – English"
                   title="English"
+                  onClick={() => trackLanguageSwitch(locale, "en", "header")}
                 >
                   EN
                 </Link>
@@ -333,6 +335,7 @@ export default function HeaderClient() {
                   aria-current={locale === "ru" ? "page" : undefined}
                   aria-label="RU – Русский"
                   title="Русский"
+                  onClick={() => trackLanguageSwitch(locale, "ru", "header")}
                 >
                   RU
                 </Link>
@@ -456,7 +459,10 @@ export default function HeaderClient() {
                     aria-current={locale === "en" ? "page" : undefined}
                     aria-label="English"
                     title="English"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => {
+                      trackLanguageSwitch(locale, "en", "mobile_menu");
+                      setMobileOpen(false);
+                    }}
                   >
                     EN
                   </Link>
@@ -473,7 +479,10 @@ export default function HeaderClient() {
                     aria-current={locale === "ru" ? "page" : undefined}
                     aria-label="Русский"
                     title="Русский"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => {
+                      trackLanguageSwitch(locale, "ru", "mobile_menu");
+                      setMobileOpen(false);
+                    }}
                   >
                     RU
                   </Link>

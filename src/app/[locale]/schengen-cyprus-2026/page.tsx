@@ -9,7 +9,7 @@ import CTABanner from "@/components/sections/CTABanner";
 import ServicesCrossLinks from "@/components/sections/ServicesCrossLinks";
 
 /**
- * Cyprus + Schengen topic hub (Phase 7 — Step 56). Status facts re-verified 26 Oct 2026.
+ * Cyprus + Schengen topic hub (Phase 7 — Step 56). Status facts re-verified 17 Dec 2026.
  *
  * Pillar page for the Schengen-accession cluster surfaced by GSC: the
  * +143% impressions surge on /en/blog/schengen-visa-guide-cyprus-residents,
@@ -150,7 +150,7 @@ export default async function SchengenCyprus2026Hub({
         },
       ];
 
-  /* Verified 26 Oct 2026 against the sources listed under "Short answer".
+  /* Verified 17 Dec 2026 against the sources listed under "Short answer".
      Update STATUS_DATE and these entries together when the status changes. */
   const milestones = isRu
     ? [
@@ -159,24 +159,32 @@ export default async function SchengenCyprus2026Hub({
           what: "Кипр начинает использовать Шенгенскую информационную систему (SIS) — один из технических шагов к вступлению.",
         },
         {
-          when: "Октябрь 2025",
-          what: "В 29 странах Шенгена запускается система въезда/выезда ЕС (EES). Кипр её не использует: паспорта по-прежнему штампуются вручную.",
+          when: "Октябрь 2025 – апрель 2026",
+          what: "Система въезда/выезда ЕС (EES) запущена в октябре 2025 года и с 10 апреля 2026 года полностью работает в 29 европейских странах. Кипр её не использует: паспорта по-прежнему штампуются вручную.",
         },
         {
           when: "10 октября 2026",
           what: "Заместитель министра по вопросам миграции: Кипр рассчитывает полностью вступить в Шенген в течение 2027 года; оставшиеся шесть мер планируется завершить к началу ноября 2026.",
         },
         {
-          when: "Дата не назначена",
-          what: "Запуск ETIAS — электронного разрешения на въезд для безвизовых путешественников в 30 европейских стран, включая Кипр (20 евро). В июле 2026 года ЕС перестал называть срок «IV квартал 2026»; по данным прессы, запуск ожидается в 2027 году. Точную дату ЕС объявит заранее.",
+          when: "1 декабря 2026",
+          what: "Еврокомиссия заключает, что Кипр принял все меры, необходимые для полноправного членства в Шенгене, и передаёт вопрос на решение Совета ЕС.",
         },
         {
-          when: "Далее",
-          what: "Кипр уведомляет Еврокомиссию о технической готовности; решение принимает Совет ЕС единогласно. Дата не назначена; главный спорный вопрос — контроль на линии разграничения (Зелёной линии).",
+          when: "3 декабря 2026",
+          what: "Министры внутренних дел стран ЕС обсуждают вопрос о Кипре, не принимая решения. По словам заместителя министра по вопросам миграции, странам ЕС нужно время; МВД Германии заявляет, что два вопроса ещё предстоит решить.",
         },
         {
-          when: "2027 (ожидается)",
-          what: "Полноправное членство в Шенгене: проверки на рейсах между Кипром и странами Шенгена отменяются с даты, указанной в решении Совета.",
+          when: "2027 (планируется)",
+          what: "Запуск ETIAS — электронного разрешения на въезд для безвизовых путешественников в 30 европейских стран, включая Кипр (20 евро). Система пока не работает. 4 декабря 2026 года агентство ЕС eu-LISA сообщило, что работа ведётся с расчётом на запуск в 2027 году при выполнении необходимых условий. Точную дату ЕС объявит за несколько месяцев.",
+        },
+        {
+          when: "Март 2027 (не ранее)",
+          what: "Следующее заседание Совета ЕС по вопросам юстиции и внутренних дел — самый ранний срок для официального обсуждения решения. Совет принимает его единогласно, после консультации с Европейским парламентом. Оценка Еврокомиссии охватывает контроль на линии разграничения (Зелёной линии) и на пунктах пропуска британских баз; часть стран ЕС ещё изучает её.",
+        },
+        {
+          when: "2027 (цель, не подтверждено)",
+          what: "Полноправное членство в Шенгене: проверки на рейсах между Кипром и странами Шенгена отменяются с даты, указанной в решении Совета. В качестве цели называют 1 июля 2027 года; дата не подтверждена.",
         },
       ]
     : [
@@ -185,44 +193,68 @@ export default async function SchengenCyprus2026Hub({
           what: "Cyprus starts using the Schengen Information System (SIS), one of the technical steps towards accession.",
         },
         {
-          when: "October 2025",
-          what: "The EU Entry/Exit System (EES) starts in the 29 Schengen countries. Cyprus does not use it: passports are still stamped by hand.",
+          when: "October 2025 – April 2026",
+          what: "The EU Entry/Exit System (EES) starts in October 2025 and has been fully operational since 10 April 2026 in 29 European countries. Cyprus does not use it: passports are still stamped by hand.",
         },
         {
           when: "10 October 2026",
           what: "Deputy Migration Minister: Cyprus expects to join Schengen in full during 2027, after completing six remaining actions by early November 2026.",
         },
         {
-          when: "No date set",
-          what: "ETIAS travel authorisation for visa-exempt visitors to 30 European countries, Cyprus included (EUR 20). In July 2026 the EU stopped giving a Q4 2026 start; press reports expect 2027. The EU will announce the exact date in advance.",
+          when: "1 December 2026",
+          what: "The European Commission concludes that Cyprus has taken all the measures needed for full Schengen membership and passes the decision to the EU Council.",
         },
         {
-          when: "Next",
-          what: "Cyprus notifies the European Commission that it is technically ready; the EU Council then decides by unanimity. No date has been set; the main open issue is checks at the Green Line.",
+          when: "3 December 2026",
+          what: "EU home affairs ministers discuss Cyprus without taking a decision. The Deputy Migration Minister says member states need time; Germany's interior ministry says two points still need to be addressed.",
         },
         {
-          when: "2027 (expected)",
-          what: "Full Schengen membership: checks on flights between Cyprus and Schengen countries end from the date set in the Council decision.",
+          when: "2027 (planned)",
+          what: "ETIAS travel authorisation for visa-exempt visitors to 30 European countries, Cyprus included (EUR 20). It is not yet in operation. The EU's IT agency eu-LISA said on 4 December 2026 that work continues towards a start in 2027, subject to preconditions being met. The EU will announce the exact date several months in advance.",
+        },
+        {
+          when: "March 2027 (earliest)",
+          what: "The next Justice and Home Affairs Council, the earliest point for formal discussion of the decision. The Council must decide unanimously, after consulting the European Parliament. The Commission's assessment covers checks at the Green Line and at the British base area crossings; some member states are still reviewing it.",
+        },
+        {
+          when: "2027 (target, not confirmed)",
+          what: "Full Schengen membership: checks on flights between Cyprus and Schengen countries end from the date set in the Council decision. 1 July 2027 has been named as a target; it is not confirmed.",
         },
       ];
 
-  const STATUS_DATE = isRu ? "26 октября 2026" : "26 October 2026";
+  const STATUS_DATE = isRu ? "17 декабря 2026" : "17 December 2026";
   const sources = [
+    {
+      href: "https://home-affairs.ec.europa.eu/news/commission-concludes-cyprus-ready-fully-integrate-schengen-area-2026-12-01_en",
+      label: isRu ? "Еврокомиссия, 01.12.2026 — заключение о готовности Кипра" : "European Commission, 1 Dec 2026 — Cyprus is ready for Schengen",
+    },
+    {
+      href: "https://cyprus-mail.com/2026/12/03/eu-states-need-time-before-schengen-decision-on-cyprus-ioannides-says",
+      label: isRu ? "Cyprus Mail, 03.12.2026 — обсуждение в Совете ЕС" : "Cyprus Mail, 3 Dec 2026 — Council discussion",
+    },
+    {
+      href: "https://cyprus-mail.com/2026/12/05/cyprus-and-schengen-where-things-stand-and-what-happens-next",
+      label: isRu ? "Cyprus Mail, 05.12.2026 — что дальше" : "Cyprus Mail, 5 Dec 2026 — what happens next",
+    },
+    {
+      href: "https://cyprus-mail.com/2026/12/15/poland-has-no-serious-concerns-about-cyprus-schengen-accession",
+      label: isRu ? "Cyprus Mail, 15.12.2026 — следующее заседание Совета в марте" : "Cyprus Mail, 15 Dec 2026 — next Council meeting in March",
+    },
     {
       href: "https://cyprus-mail.com/2026/10/10/cyprus-to-be-fully-integrated-into-schengen-area-by-next-year",
       label: isRu ? "Cyprus Mail, 10.10.2026 — заявление заместителя министра" : "Cyprus Mail, 10 Oct 2026 — Deputy Minister's statement",
     },
     {
-      href: "https://travel-europe.europa.eu/ees/what-is-the-ees",
-      label: isRu ? "ЕС: страны, использующие EES" : "EU: countries using the EES",
+      href: "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/entry-exit-system_en",
+      label: isRu ? "Еврокомиссия: система EES" : "European Commission: the EES",
     },
     {
-      href: "https://travel-europe.europa.eu/etias/about-etias/who-should-apply",
-      label: isRu ? "ЕС: кому нужен ETIAS" : "EU: who needs ETIAS",
+      href: "https://home-affairs.ec.europa.eu/policies/schengen/smart-borders/european-travel-information-authorisation-system_en",
+      label: isRu ? "Еврокомиссия: ETIAS" : "European Commission: ETIAS",
     },
     {
-      href: "https://www.afar.com/magazine/europe-delays-etias-travel-authorization-until-2027",
-      label: isRu ? "AFAR, 13.07.2026 — запуск ETIAS перенесён (по данным FT)" : "AFAR, 13 Jul 2026 — ETIAS start delayed (FT report)",
+      href: "https://www.eulisa.europa.eu/news-and-events/news/eu-lisa-briefs-eu-home-affairs-ministers-it-systems-and-upcoming-operational",
+      label: isRu ? "eu-LISA, 04.12.2026 — сроки запуска ETIAS" : "eu-LISA, 4 Dec 2026 — ETIAS timing",
     },
     {
       href: "https://cyprusinuk.com/visa-information/",
@@ -284,8 +316,8 @@ export default async function SchengenCyprus2026Hub({
             </h2>
             <p className="mt-3 text-brand-navy/80 leading-relaxed">
               {isRu
-                ? "Кипр — член ЕС, но пока не входит в Шенгенскую зону; вне её остаются только Кипр и Ирландия. 10 октября 2026 года заместитель министра по вопросам миграции Николас Иоаннидис заявил, что Кипр рассчитывает полностью вступить в Шенген в течение 2027 года. Дата решения Совета ЕС, для которого нужно единогласное согласие стран ЕС, уже входящих в Шенген, не назначена."
-                : "Cyprus is an EU member but not yet part of the Schengen Area; it and Ireland are the only EU countries outside it. On 10 October 2026 Deputy Migration Minister Nicholas Ioannides said Cyprus expects to join Schengen in full during 2027. No date has been set for the EU Council decision, which needs the unanimous agreement of the EU countries already in Schengen."}
+                ? "Кипр — член ЕС, но пока не входит в Шенгенскую зону; вне её остаются только Кипр и Ирландия. 1 декабря 2026 года Еврокомиссия заключила, что Кипр выполнил условия для полноправного членства в Шенгене. Окончательное решение принимает Совет ЕС — единогласно и после консультации с Европейским парламентом. 3 декабря 2026 года министры обсудили вопрос, но решения не приняли; следующее заседание Совета по вопросам юстиции и внутренних дел состоится в марте 2027 года. В качестве целевой даты называют 1 июля 2027 года — её публично поддержала Греция, — но это не обязательство стран ЕС, и дата вступления не подтверждена."
+                : "Cyprus is an EU member but not yet part of the Schengen Area; it and Ireland are the only EU countries outside it. On 1 December 2026 the European Commission concluded that Cyprus has met the conditions for full Schengen membership. The final decision lies with the EU Council, which must decide unanimously after consulting the European Parliament. Ministers discussed Cyprus on 3 December 2026 without taking a decision, and the Justice and Home Affairs Council next meets in March 2027. 1 July 2027 has emerged as a target date, publicly backed by Greece, but it is not a commitment by the member states and no accession date is confirmed."}
             </p>
             <h3 className="mt-6 font-semibold text-brand-navy">
               {isRu ? "Что это значит сегодня" : "What this means today"}
@@ -298,7 +330,7 @@ export default async function SchengenCyprus2026Hub({
                     "С действующей двукратной или многократной шенгенской визой можно въехать на Кипр без кипрской визы — до 90 дней в любые 180 дней (кроме граждан Турции и Азербайджана).",
                     "Система EES на Кипре не используется: паспорта штампуются вручную.",
                     "Кипрский вид на жительство не заменяет шенгенскую визу: если вашему гражданству нужна виза в Шенген, она нужна и сейчас.",
-                    "ETIAS (дата запуска пока не назначена, 20 евро) будет распространяться и на Кипр. Владельцам кипрского ВНЖ из безвизовых стран (включая граждан Великобритании, живущих на Кипре по Соглашению о выходе) ETIAS понадобится для поездок в другие страны, но не для возвращения на Кипр.",
+                    "ETIAS (пока не работает; запуск планируется в 2027 году, 20 евро) будет распространяться и на Кипр. Владельцам кипрского ВНЖ из безвизовых стран (включая граждан Великобритании, живущих на Кипре по Соглашению о выходе) ETIAS понадобится для поездок в другие страны, но не для возвращения на Кипр.",
                   ]
                 : [
                     "Flights between Cyprus and Schengen countries still have passport checks.",
@@ -306,7 +338,7 @@ export default async function SchengenCyprus2026Hub({
                     "With a valid double- or multiple-entry Schengen visa you can enter Cyprus without a Cyprus visa, for up to 90 days in any 180 (not for citizens of Turkey and Azerbaijan).",
                     "The EES is not used in Cyprus: passports are stamped by hand.",
                     "A Cyprus residence permit does not replace a Schengen visa: if your nationality needs one for Schengen, you still need it today.",
-                    "ETIAS (start date not yet set, EUR 20) will also cover Cyprus. Visa-exempt holders of a Cyprus residence permit, UK nationals living here under the Withdrawal Agreement included, will need ETIAS for trips to other European countries, but not to return to Cyprus.",
+                    "ETIAS (not yet in operation; start planned for 2027, EUR 20) will also cover Cyprus. Visa-exempt holders of a Cyprus residence permit, UK nationals living here under the Withdrawal Agreement included, will need ETIAS for trips to other European countries, but not to return to Cyprus.",
                   ]
               ).map((item) => (
                 <li key={item}>{item}</li>

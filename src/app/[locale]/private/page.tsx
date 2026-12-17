@@ -47,7 +47,7 @@ export async function generateMetadata({
     description:
       locale === "ru"
         ? "Конфиденциальное управление поездками для частных клиентов, семей и семейных офисов на Кипре. Частная авиация, яхты, VIP-услуги. Пафос, по всему Кипру."
-        : "Discreet, principal-led travel management for private clients, families and family offices in Cyprus. Private aviation, yacht charter, VIP airport services, consolidated billing. Paphos, serving all of Cyprus.",
+        : "Discreet travel management for private clients, families and family offices in Cyprus: private aviation, yacht charter, VIP airport services, consolidated billing.",
   });
 }
 

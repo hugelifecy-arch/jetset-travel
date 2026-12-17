@@ -122,13 +122,13 @@ const STATIC_PAGE_METADATA = [
     page: "/en/private",
     title: "Private & Family Office Travel Services in Cyprus | JetSet Travel",
     description:
-      "Discreet, principal-led travel management for private clients, families and family offices in Cyprus. Private aviation, yacht charter, VIP airport services, consolidated billing. Limassol & Paphos.",
+      "Discreet travel management for private clients, families and family offices in Cyprus: private aviation, yacht charter, VIP airport services, consolidated billing.",
   },
   {
     page: "/ru/private",
     title: "Тревел-услуги для частных клиентов и семейных офисов на Кипре",
     description:
-      "Конфиденциальное управление поездками для частных клиентов, семей и семейных офисов на Кипре. Частная авиация, яхты, VIP-услуги. Лимассол и Пафос.",
+      "Конфиденциальное управление поездками для частных клиентов, семей и семейных офисов на Кипре. Частная авиация, яхты, VIP-услуги. Пафос, по всему Кипру.",
   },
   {
     page: "/en/schengen-cyprus-2026",

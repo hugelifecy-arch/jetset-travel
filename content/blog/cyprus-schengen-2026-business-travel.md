@@ -2,7 +2,7 @@
 title: "Cyprus Joining Schengen: What It Means for Business Travel"
 description: "How Cyprus joining Schengen affects company travel: the 90/180-day count for rotating staff, visas for non-EU employees and the policy steps to take now."
 date: "2026-03-02"
-dateModified: "2026-11-01"
+dateModified: "2026-12-17"
 author: "Nontari Kalaitsidis"
 slug: "cyprus-schengen-2026-business-travel"
 translationSlug: "kipr-v-shengene-2026-delovye-poezdki"
@@ -22,7 +22,7 @@ At JetSet Travel, we follow Cyprus's Schengen accession closely because it will 
 
 ## Where Things Stand for Business Travellers
 
-As of 26 October 2026, Cyprus is **not yet** in the Schengen Area, so flights between Larnaca or Paphos and Schengen countries still have passport checks and today's rules apply to every business trip. [On 10 October 2026](https://cyprus-mail.com/2026/10/10/cyprus-to-be-fully-integrated-into-schengen-area-by-next-year) the Deputy Migration Minister said Cyprus expects to join in full during 2027, but the decision rests with the Council of the EU, which decides by unanimity and has not set a date. For the full timeline and the latest status, see our [guide to when Cyprus will join Schengen](/en/schengen-cyprus-2026); this article covers what accession means for companies and the people they send on business trips.
+As of 17 December 2026, Cyprus is **not yet** in the Schengen Area, so flights between Larnaca or Paphos and Schengen countries still have passport checks and today's rules apply to every business trip. [On 1 December 2026](https://home-affairs.ec.europa.eu/news/commission-concludes-cyprus-ready-fully-integrate-schengen-area-2026-12-01_en) the European Commission concluded that Cyprus has met the conditions for full membership, but the decision rests with the Council of the EU, which decides by unanimity and has not set a date; ministers discussed Cyprus on 3 December without taking a decision. For the full timeline and the latest status, see our [guide to when Cyprus will join Schengen](/en/schengen-cyprus-2026); this article covers what accession means for companies and the people they send on business trips.
 
 ## What Is the Schengen Area?
 
@@ -91,7 +91,7 @@ While the visa process becomes more streamlined, non-EU nationals will still be 
 
 The EU's [Entry/Exit System (EES)](https://travel-europe.europa.eu/ees/what-is-the-ees) started in October 2025 and has been fully operational since 10 April 2026 in 29 European countries, but **not in Cyprus** (or Ireland). At Larnaca and Paphos, passports are still stamped by hand. Non-EU staff based in Cyprus are still registered in the EES when they enter a Schengen country: according to the [European Commission](https://www.cbn.com.cy/article/132149/commission-which-traveller-categories-are-exempt-from-the-entry-exit-system), holders of residence permits and long-stay visas issued by Cyprus are not exempt.
 
-[ETIAS](https://travel-europe.europa.eu/etias/about-etias/who-should-apply) is a pre-travel authorisation (not a visa) for visa-exempt non-EU travellers, such as citizens of the United States, Canada, Australia and the United Kingdom. It will cost €20 and will apply to 30 European countries, **including Cyprus**. **No start date has been set:** the EU's ETIAS website says the system is not yet in operation and no longer gives its earlier "last quarter of 2026" target, and the Financial Times reported in July 2026 that the launch is expected in 2027. The EU says it will announce the start date several months in advance. One point matters for many Cyprus-based teams: according to the EU's ETIAS website, holders of a Cyprus residence permit (including UK nationals with a Withdrawal Agreement residence document issued by Cyprus) will need ETIAS to visit the other ETIAS countries if their nationality is visa-exempt. They will not need it to travel to Cyprus itself. Holders of residence permits from the other ETIAS countries are exempt.
+[ETIAS](https://travel-europe.europa.eu/etias/about-etias/who-should-apply) is a pre-travel authorisation (not a visa) for visa-exempt non-EU travellers, such as citizens of the United States, Canada, Australia and the United Kingdom. It will cost €20 and will apply to 30 European countries, **including Cyprus**. **No start date has been set:** the EU says the system is not yet in operation, and its IT agency eu-LISA [said on 4 December 2026](https://www.eulisa.europa.eu/news-and-events/news/eu-lisa-briefs-eu-home-affairs-ministers-it-systems-and-upcoming-operational) that work continues towards a start in 2027, subject to preconditions being met. The EU says it will announce the start date several months in advance. One point matters for many Cyprus-based teams: according to the EU's ETIAS website, holders of a Cyprus residence permit (including UK nationals with a Withdrawal Agreement residence document issued by Cyprus) will need ETIAS to visit the other ETIAS countries if their nationality is visa-exempt. They will not need it to travel to Cyprus itself. Holders of residence permits from the other ETIAS countries are exempt.
 
 ## How to Prepare Your Corporate Travel Programme
 

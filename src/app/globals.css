@@ -18,30 +18,72 @@
   }
 }
 
-/* Cyrillic fallbacks sit AFTER the brand faces: per-glyph fallback keeps
-   Latin text in DM Sans / Playfair and routes only Cyrillic to the
-   Inter / Playfair-Cyrillic subsets (DM Sans has no Cyrillic). */
+/* Cyrillic subsets for /ru. Latin faces come from next/font (locale layout).
+   - unicode-range: the browser fetches a file only when the page has
+     Cyrillic text, and never asks these faces for Latin glyphs.
+   - font-display: optional: a font that arrives after first paint is kept
+     for the next page instead of reflowing this one (no layout shift).
+   - Listed FIRST in every stack below. next/font gives each Latin face a
+     `local(Arial)` fallback, and Arial has Cyrillic: with the Latin face
+     first, Russian text rendered in Arial wherever Arial is installed and
+     these files were never used. Guarded by tests/fonts-cyrillic.test.js. */
+@font-face {
+  font-family: "Inter Cyrillic";
+  src: url("/fonts/inter-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: optional;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Inter Cyrillic";
+  src: url("/fonts/inter-cyrillic-wght-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: optional;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Playfair Display Cyrillic";
+  src: url("/fonts/playfair-display-cyrillic-wght-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: optional;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Playfair Display Cyrillic";
+  src: url("/fonts/playfair-display-cyrillic-wght-italic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: optional;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
 body {
   background-color: #ffffff;
   color: var(--color-brand-navy);
-  font-family: var(--font-dm-sans), var(--font-inter-cyrillic), "DM Sans", sans-serif;
+  font-family: "Inter Cyrillic", var(--font-dm-sans), "DM Sans", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-playfair), var(--font-playfair-cyrillic), "Playfair Display", serif;
+  font-family: "Playfair Display Cyrillic", var(--font-playfair), "Playfair Display", serif;
 }
 
 /* Italic Latin faces are their own (non-preloaded) families; see the font
-   setup in the locale layout. Cyrillic italics stay in the Cyrillic stacks. */
+   setup in the locale layout. */
 em, i, cite, .italic {
-  font-family: var(--font-dm-sans-italic), var(--font-inter-cyrillic), "DM Sans", sans-serif;
+  font-family: "Inter Cyrillic", var(--font-dm-sans-italic), "DM Sans", sans-serif;
 }
 
 :is(h1, h2, h3, h4, .font-display) :is(em, i, cite, .italic),
 :is(h1, h2, h3, h4, .font-display).italic {
-  font-family: var(--font-playfair-italic), var(--font-playfair-cyrillic), "Playfair Display", serif;
+  font-family: "Playfair Display Cyrillic", var(--font-playfair-italic), "Playfair Display", serif;
 }
 
 /* Visitors who already chose cookie settings: hide the server-rendered banner

@@ -8,17 +8,36 @@ const COMMON_DISALLOW = ["/api/", "/_next/data/"];
 // AI search / LLM crawlers — kept as an explicit opt-in list (functionally
 // covered by the `*` wildcard, but the explicit allow is a public signal
 // that the site welcomes AI-assisted search and citation).
+// Tokens checked against each vendor's own documentation on 17 Dec 2026.
+// Search-index and user-initiated fetchers are separate tokens from the
+// training crawlers, so each is named (tests/seo-robots.test.js).
 const AI_CRAWLERS = [
+  // OpenAI: training / ChatGPT search index / user-initiated fetch
   "GPTBot",
+  "OAI-SearchBot",
   "ChatGPT-User",
+  // Anthropic: training / search index / user-initiated fetch
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  // Perplexity: search index / user-initiated fetch
+  "PerplexityBot",
+  "Perplexity-User",
+  // Google Gemini and Apple Intelligence controls (not crawlers themselves)
+  "Google-Extended",
+  "Applebot-Extended",
+  // Amazon, Meta AI search, DuckDuckGo answers, Mistral search
+  "Amazonbot",
+  "Amzn-SearchBot",
+  "meta-webindexer",
+  "DuckAssistBot",
+  "MistralAI-Index",
+  "MistralAI-User",
+  // Common Crawl
+  "CCBot",
+  // Older tokens some tools still send; harmless to keep.
   "Claude-Web",
   "anthropic-ai",
-  "ClaudeBot",
-  "Amazonbot",
-  "CCBot",
-  "Google-Extended",
-  "PerplexityBot",
-  "Applebot-Extended",
   "cohere-ai",
 ];
 
