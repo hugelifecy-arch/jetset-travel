@@ -149,6 +149,7 @@ link from the blog index.
   `/schengen-cyprus-2026` and the two articles.
 - No SEO protection test was disabled or loosened. One test's data was
   corrected to match the pages (T7).
-- IndexNow: the integration was reviewed; **nothing was submitted**. The URLs
-  to submit after deployment are listed in
-  `05-ai-search-and-structured-data.md`.
+- IndexNow: the integration was reviewed and nothing was submitted during
+  the audit. After the pull request was merged and deployed, and with the
+  owner's approval, the six changed URLs were submitted on 17 December 2026
+  (HTTP 200 OK). They are listed in `05-ai-search-and-structured-data.md`.

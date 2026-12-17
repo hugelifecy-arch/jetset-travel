@@ -2,7 +2,7 @@
 
 **Date:** 17 December 2026 · **Site:** www.jetset-travel.com ·
 **Branch:** `claude/elegant-planck-pjfja2` ·
-**Pull request:** [hugelifecy-arch/jetset-travel#312](https://github.com/hugelifecy-arch/jetset-travel/pull/312) (draft)
+**Pull request:** [hugelifecy-arch/jetset-travel#312](https://github.com/hugelifecy-arch/jetset-travel/pull/312) (merged 17 December 2026)
 
 This is the executive report. The detail is in the numbered files next to it:
 
@@ -26,9 +26,15 @@ This is the executive report. The detail is in the numbered files next to it:
 - **Recommended**: worth doing later; not started.
 - **Unable to verify**: the data or access needed was not available.
 
-Nothing was merged, deployed, submitted to search engines or changed in any
-external account. The changes exist only on the branch and its draft pull
-request.
+During the audit nothing was merged, deployed, submitted to search engines
+or changed in any external account.
+
+**Update, 17 December 2026.** The owner merged pull request 312, which
+deployed the changes to production, and then approved the IndexNow
+submission. The six changed URLs were submitted to IndexNow the same day
+and accepted (HTTP 200 OK). The only other external side effect was a
+temporary share link that the Vercel connector may have created to read
+the protected preview deployment; such links expire after 23 hours.
 
 ---
 
@@ -424,21 +430,23 @@ measured in a lab.
     (above), and FAQ rich results (ended 7 May 2026).
 19. **Merge policy.** `CLAUDE.md` says to turn on auto-merge; your brief
     says not to merge without authorisation. Auto-merge was **not** enabled.
-    The pull request is a draft and waits for you.
+    The pull request was opened as a draft; the owner merged it on
+    17 December 2026.
 20. **Branch name.** The brief suggested `audit/jetset-360-optimization`;
     this session was only permitted to push to
     `claude/elegant-planck-pjfja2`, so that branch was used.
 21. Training crawlers: all AI crawlers are currently allowed. If you prefer
     to block model training while staying visible in AI search, see
     [05-ai-search-and-structured-data.md](05-ai-search-and-structured-data.md).
-22. After the pull request is merged and deployed: approve the IndexNow
-    submission of the changed URLs (listed in the same file). Nothing was
-    submitted.
+22. IndexNow submission of the changed URLs (listed in the same file).
+    **Done:** approved by the owner after the merge and deployment; the six
+    URLs were submitted on 17 December 2026 and accepted (HTTP 200 OK).
 
 ## 20. Branch and pull request
 
 - Branch: `claude/elegant-planck-pjfja2`
-- Pull request (draft, not merged, auto-merge off):
+- Pull request (opened as a draft with auto-merge off; merged by the owner
+  on 17 December 2026):
   https://github.com/hugelifecy-arch/jetset-travel/pull/312
 
 ---
@@ -484,13 +492,12 @@ P0 = fix now, P1 = this month, P2 = within 90 days, P3 = later.
 
 ### Next 7 days
 
-- Review the draft pull request; merge when satisfied (this deploys to
-  production).
+- Done 17 December 2026: pull request merged and deployed; the six changed
+  URLs submitted to IndexNow.
 - Verify the site in Search Console and Bing Webmaster Tools; submit the
   sitemap; share access.
 - Decide the public phone number and business name.
-- After deployment: approve the IndexNow submission; test two pages with
-  URL Inspection.
+- Test two pages with URL Inspection once Search Console access exists.
 - Decide repository visibility.
 
 ### Next 30 days

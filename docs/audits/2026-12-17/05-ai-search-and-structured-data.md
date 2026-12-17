@@ -154,9 +154,20 @@ updated so nobody builds on them.
 
 The repo has an IndexNow integration (`npm run indexnow`). It reaches Bing,
 Yandex, Seznam, Naver, Yep and Amazonbot; Google does not take part.
-**Nothing was submitted** in this audit. After this PR is deployed, submit
-the changed URLs once: `/en/blog`, `/ru/blog`, `/en/schengen-cyprus-2026`,
-`/ru/schengen-cyprus-2026` and the two Schengen business posts.
+Nothing was submitted during the audit itself.
+
+**Submitted on 17 December 2026**, after pull request 312 was merged and
+deployed and the owner approved it, with `node scripts/indexnow.mjs`:
+
+- `/en/blog`
+- `/ru/blog`
+- `/en/schengen-cyprus-2026`
+- `/ru/schengen-cyprus-2026`
+- `/en/blog/cyprus-schengen-2026-business-travel`
+- `/ru/blog/kipr-v-shengene-2026-delovye-poezdki`
+
+IndexNow answered HTTP 200 OK. That confirms receipt; each search engine
+decides when to crawl the pages again.
 
 ## Could not verify
 
