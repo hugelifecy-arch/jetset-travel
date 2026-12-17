@@ -1,6 +1,6 @@
 {
   "$schema": "./do-not-disturb.schema.json",
-  "description": "Phase 3 — protected slugs. Every URL listed here is currently ranking in Google (see docs/seo/phase-3-performance-report.md). Do NOT rename, delete, or alter these route paths. If page content needs editing, edit the content but keep the URL identical. The companion CI script `scripts/check-do-not-disturb.mjs` asserts each URL responds 200 (or 301-to-200) — runs as part of `npm run check:do-not-disturb`.",
+  "description": "Phase 3 — protected slugs. Every URL listed here is currently ranking in Google (see docs/seo/phase-3-performance-report.md). Do NOT rename, delete, or alter these route paths. If page content needs editing, edit the content but keep the URL identical. The companion CI script `scripts/check-do-not-disturb.mjs` asserts each URL responds 200 (or 301-to-200) — runs as part of `npm run check:do-not-disturb`. Extended on 17 December 2026 with the last block of URLs: pages that Search Console listed among the site's top 25 pages by clicks for 16 September to 15 December 2026 and that were not yet protected.",
   "origin": "https://www.jetset-travel.com",
   "canonicalForm": "no-trailing-slash",
   "urls": [
@@ -39,6 +39,21 @@
     "/ru/blog/luchshee-vremya-dlya-poseshcheniya-kipra",
     "/ru/blog/villy-mikonos-santorini-krit-s-kipra",
 
-    "/ru/about"
+    "/ru/about",
+
+    "/en/schengen-cyprus-2026",
+    "/ru/schengen-cyprus-2026",
+    "/ru/visa-services",
+    "/en/services",
+    "/en/private",
+    "/ru/turisticheskoe-agentstvo-pafos",
+    "/en/blog/luxury-cruises-from-cyprus-2027",
+    "/en/blog/travel-insurance-cyprus-visitors-guide",
+    "/en/blog/larnaca-vs-paphos-airport-2026",
+    "/en/blog/vip-airport-service-larnaca-paphos",
+    "/ru/blog/shengenskaya-viza-dlya-zhitelej-kipra",
+    "/ru/blog/strakhovka-dlya-poezdki-na-kipr-2026",
+    "/ru/blog/digital-nomady-kipr-gid",
+    "/ru/blog/lyuks-kruizy-s-kipra-2027"
   ]
 }

@@ -404,6 +404,11 @@ measured in a lab.
 
 1. Give access to (or set up) Google Search Console, GA4 and Bing Webmaster
    Tools. Nothing about rankings or indexing can be verified without them.
+   **Partly done:** Search Console was read on 17 December 2026. The owner
+   ran a read-only report in their own browser and passed the results on;
+   this session still has no direct access. Findings:
+   [09-measurement-plan.md](09-measurement-plan.md). Bing Webmaster Tools
+   and GA4 are still to come.
 2. Decide whether the GitHub repository should stay public. **Decided:** it
    stays public. The owner left the choice to this audit on 17 December
    2026, on the condition that nothing breaks. Switching to private would
@@ -416,7 +421,10 @@ measured in a lab.
    [08-security-privacy.md](08-security-privacy.md), finding S1.
 3. The live site refused this audit's requests (403). After deployment,
    confirm in Search Console's URL Inspection that Google fetches pages
-   normally.
+   normally. **Confirmed 17 December 2026:** live URL Inspection tests of
+   `/en` and `/ru` returned page fetch successful, crawl allowed and
+   indexing allowed. The refusal this audit's environment received does not
+   apply to Googlebot.
 
 **Business facts**
 
