@@ -201,8 +201,8 @@ What this means:
 - **Bing already sees the page without the rating markup.** Its copy of
   `/en` was crawled on the day of the removal and lists only `TravelAgency`
   and `WebSite`.
-- **Bing indexes 88 addresses; the sitemap lists 112.** The 24 that are
-  missing were not identified.
+- **Bing indexes 70 of the sitemap's 112 pages.** Site Explorer's count of
+  88 includes 18 redirects (see the follow-up read below).
 - **Bing sends far less traffic than Google** (figures with the owner). Its
   index still matters because Copilot draws on it.
 - **IndexNow has been over-used.** Bing's report shows 273 submissions
@@ -211,10 +211,46 @@ What this means:
   done on 17 December. `npm run indexnow` with no arguments submits the
   whole sitemap, so name the changed paths instead.
 
-Still open on Bing: which 24 sitemap addresses are not indexed; the one
-excluded address; and why Bing's inspection shows an empty canonical field
-for `/en` (Bing flags no issue, and Google reads the page's canonical tag
-correctly).
+### Follow-up read: which pages Bing has indexed
+
+A second read-only pass listed every address in Bing's Site Explorer. The
+list was compared with the site's own sitemap (`src/app/sitemap.ts`).
+
+| Group | Count | What it is |
+|---|---|---|
+| Live pages indexed | 70 | All 70 are in the sitemap |
+| Labelled "Indexed" but redirecting | 18 | The home address, the merged "-cyprus" duplicates, wrong-language blog slugs and similar. Bing stored some of them with code 308, from before 1 November, when these redirects became 301 |
+| Excluded | 1 | `/images/jetset-logo.svg`, an image file, not a page |
+| Sitemap pages not indexed | 42 | 32 new pages and 10 older Russian pages (below) |
+
+- **32 of the 42 are five days old.** The eleven landing pages and five
+  blog guides published on 12 December 2026, in both languages. Bing last
+  read the sitemap on 15 December. Google has already indexed them.
+  Nothing to do but wait.
+- **10 older Russian pages are not in Bing's index:** `/ru/corporate-travel`,
+  `/ru/hotel-reservations`, `/ru/luxury-travel`, `/ru/vip-services`,
+  `/ru/aviabilety-kipr`, `/ru/faq`, `/ru/quote`, `/ru/blog`,
+  `/ru/blog/korporativnye-komandirovki-kipr-gid` and
+  `/ru/blog/lyuks-puteshestviya-s-kipra-2026-gid`. Their English
+  counterparts are indexed. Nothing in the site holds them back: they are
+  in the sitemap, are not `noindex`, and `robots.txt` blocks only `/api/`
+  and `/_next/data/`. Bing's reason is not visible from Site Explorer.
+- **The redirects were checked against the site's own logic.** Fifteen of
+  the 18 go to a live sitemap page in one hop through `canonicalize()`.
+  Of the other three, the `http` home address is upgraded by the host
+  first; `/en/quote?type=luxury` is a live page whose canonical tag points
+  to `/en/quote`; and `/ru/blog/korporativnye-komandirovki-kipr-gid` is a
+  live page on the `www` host (Site Explorer omits the host prefix, so
+  Bing's entry is probably the address without `www`).
+- **The excluded address needs no action.** Bing files the logo image
+  under "guidelines issues" because it is not a web page.
+
+Still open on Bing: why the 10 older Russian pages are not indexed (Bing's
+URL Inspection of two or three of them would say); and why Bing's
+inspection shows an empty canonical field for `/en` (Bing flags no issue,
+and Google reads the page's canonical tag correctly). Do not submit the 42
+pages to IndexNow: their content has not changed, and IndexNow has already
+been over-used on this site.
 
 ## Set-up steps for the owner (accounts; none done in this audit)
 
