@@ -27,7 +27,7 @@
 | Content | 25 articles per language as Markdown in `content/blog/` |
 | Tests | 1,313 `node --test` checks at baseline, including SEO protection tests |
 | CI | Lint, tests, build, mocked form test, `npm audit` (production dependencies, high severity) |
-| Ranking protection | `data/do-not-disturb.json` lists 32 URLs; a script checks they still exist |
+| Ranking protection | `data/do-not-disturb.json` lists 32 URLs; a script checks they still exist. Extended to 46 on 17 December 2026 after Search Console showed 14 of the top pages by clicks were not on the list |
 
 The codebase is in good order: one way of doing metadata, canonicals,
 hreflang and JSON-LD, each covered by tests. No dead routes, no duplicate

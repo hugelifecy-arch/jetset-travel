@@ -59,6 +59,52 @@ not double-count either one, but adding the two together would.
 confirmation), and `enquiry_start` once per form per page view. No other
 duplicates were found.
 
+## Search Console read, 17 December 2026
+
+The owner ran a read-only report in Search Console (domain property
+`jetset-travel.com`) in their own browser and passed the results on.
+Nothing was changed, submitted or requested for indexing. Click, impression
+and position figures are kept out of this repository because it is public;
+the owner holds them.
+
+| Check | Result |
+|---|---|
+| Sitemap | `sitemap.xml` is the only one submitted: status Success, 112 pages discovered (the site has 112), last read 12 December 2026 |
+| Indexed pages | 116 |
+| Not indexed | 77: 68 "Page with redirect", 5 "Alternate page with proper canonical tag", 3 "Excluded by 'noindex' tag", 1 "Crawled - currently not indexed" |
+| URL Inspection, `/en` and `/ru` | Both are on Google. Live test: page fetch successful, crawl allowed, indexing allowed. Google's chosen canonical is the inspected address |
+| Manual actions and security issues | None |
+
+What this means:
+
+- **Google reaches the site normally.** That answers the question left by
+  the 403 responses this audit's environment received (finding S11 in
+  [08-security-privacy.md](08-security-privacy.md)).
+- **"Page with redirect" is not a fault.** The site answers old addresses
+  with one permanent redirect, and Google lists every such address under
+  this heading. "Validation failed" only means those addresses still
+  redirect, which is intended. There is nothing to fix and no reason to
+  press "Validate fix" again.
+- **The `noindex` pages are expected.** The Russian privacy and terms pages
+  are deliberately `noindex` until they are translated. The third address
+  was not identified.
+- **Rating markup.** Google's stored copy of `/en` was crawled at 03:07 on
+  17 December, before the markup was removed, and still listed one valid
+  review-snippet item. The live test after the removal found none. The
+  Review snippets report will therefore fall to zero in the coming weeks;
+  that is the expected result of the removal. "Valid" means Google could
+  parse the markup. It does not show whether stars were displayed.
+- **The performance report covers 16 September to 15 December 2026**, so it
+  ends before this audit's changes went live on 17 December. Treat it as
+  the "before" baseline and compare the same report four weeks later.
+- **Ranking protection extended.** Fourteen of the 25 pages with the most
+  clicks were not in `data/do-not-disturb.json`. They were added on
+  17 December 2026 (46 addresses now).
+
+Still open: Bing Webmaster Tools and GA4; which indexed addresses are not
+in the sitemap (116 are indexed, the sitemap lists 112); which address is
+"Crawled - currently not indexed".
+
 ## Set-up steps for the owner (accounts; none done in this audit)
 
 1. **Search Console**: verify `https://www.jetset-travel.com` as a Domain
