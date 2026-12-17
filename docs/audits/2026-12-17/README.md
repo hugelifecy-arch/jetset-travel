@@ -36,6 +36,14 @@ and accepted (HTTP 200 OK). The only other external side effect was a
 temporary share link that the Vercel connector may have created to read
 the protected preview deployment; such links expire after 23 hours.
 
+**Later the same day**, at the owner's request: the `CLAUDE.md` playbook was
+corrected (pull request 314), the rating markup was removed from the home,
+about and contact pages (pull request 315), and those six pages were
+submitted to IndexNow and accepted (HTTP 200 OK). Both pull requests were
+merged on the owner's instruction and deployed. Reading the production
+deployment to confirm the removal may have created another temporary share
+link.
+
 ---
 
 ## 1. Executive summary
@@ -426,8 +434,8 @@ measured in a lab.
     star snippets. The markup was left as it is because the project
     playbook (`CLAUDE.md`, task 10) asked for it. **Done:** the owner chose
     to remove it on 17 December 2026. It was taken off the home, about and
-    contact pages; the rating is still shown to visitors as text with a link
-    to the Google profile.
+    contact pages (pull request 315, merged and deployed); the rating is
+    still shown to visitors as text with a link to the Google profile.
 18. **Update `CLAUDE.md`.** Three playbook items were out of date: the
     sitelinks search box (removed by Google in November 2024), task 10
     (above), and FAQ rich results (ended 7 May 2026). **Done:** corrected on
@@ -445,7 +453,9 @@ measured in a lab.
     [05-ai-search-and-structured-data.md](05-ai-search-and-structured-data.md).
 22. IndexNow submission of the changed URLs (listed in the same file).
     **Done:** approved by the owner after the merge and deployment; the six
-    URLs were submitted on 17 December 2026 and accepted (HTTP 200 OK).
+    URLs were submitted on 17 December 2026 and accepted (HTTP 200 OK). A
+    second submission the same day covered the six pages changed by item 17
+    (HTTP 200 OK).
 
 ## 20. Branch and pull request
 
@@ -453,6 +463,9 @@ measured in a lab.
 - Pull request (opened as a draft with auto-merge off; merged by the owner
   on 17 December 2026):
   https://github.com/hugelifecy-arch/jetset-travel/pull/312
+- Follow-up pull requests, each opened as a draft and merged on the owner's
+  instruction on 17 December 2026: 313 (report update), 314 (`CLAUDE.md`
+  corrections), 315 (rating markup removed).
 
 ---
 
@@ -498,7 +511,8 @@ P0 = fix now, P1 = this month, P2 = within 90 days, P3 = later.
 ### Next 7 days
 
 - Done 17 December 2026: pull request merged and deployed; the six changed
-  URLs submitted to IndexNow.
+  URLs submitted to IndexNow. Rating markup removed and its six pages
+  submitted to IndexNow as well.
 - Verify the site in Search Console and Bing Webmaster Tools; submit the
   sitemap; share access.
 - Decide the public phone number and business name.
