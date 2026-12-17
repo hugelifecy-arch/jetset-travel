@@ -44,6 +44,13 @@ merged on the owner's instruction and deployed. Reading the production
 deployment to confirm the removal may have created another temporary share
 link.
 
+**Repository visibility, 17 December 2026.** The owner left this choice to
+the audit, on the condition that nothing breaks. The repository stays
+public (section 19, item 2). The full commit history was scanned for
+committed secrets and none were found. That check also turned up two new
+items for the owner: the licence file and GitHub Pages (section 19, items
+23 and 24). No GitHub setting was changed.
+
 ---
 
 ## 1. Executive summary
@@ -207,8 +214,9 @@ available. Full table in section 17.
 Good: strong transport and framing headers, validated and rate-limited
 forms with honeypot and reCAPTCHA, analytics only after consent, no personal
 data in analytics, no known vulnerabilities in dependencies, no secrets in
-the repository. The mocked form test passes all 74 checks; no real enquiry
-was sent.
+the repository or its commit history (all 765 commits scanned on
+17 December 2026). The mocked form test passes all 74 checks; no real
+enquiry was sent.
 
 Needs a decision (detail in [08-security-privacy.md](08-security-privacy.md)):
 
@@ -262,6 +270,8 @@ per-cruise-line pages; self-service tools.
 | 19 | Cookie banner plus action bar cover about 35% of a phone screen on first visit | Measured |
 | 20 | Repository is public | GitHub API |
 | 21 | A WhatsApp click on four buttons sends two differently named events | Code |
+| 22 | GitHub Pages publishes the repository's documents, this audit included, as web pages | Three addresses fetched |
+| 23 | The licence file (MIT) lets anyone reuse the site's code and text | Repository file |
 
 ## 12. Problems successfully fixed
 
@@ -393,7 +403,16 @@ measured in a lab.
 
 1. Give access to (or set up) Google Search Console, GA4 and Bing Webmaster
    Tools. Nothing about rankings or indexing can be verified without them.
-2. Decide whether the GitHub repository should stay public.
+2. Decide whether the GitHub repository should stay public. **Decided:** it
+   stays public. The owner left the choice to this audit on 17 December
+   2026, on the condition that nothing breaks. Switching to private would
+   have removed safeguards instead of adding them: the rule that protects
+   `main`, GitHub's secret scanning and push protection, and preview
+   deployments of commits made by coding agents all depend on the
+   repository being public unless paid plans are in place, and the owner's
+   GitHub plan could not be read from here. The full commit history was
+   scanned for secrets and none were found. Reasons and sources:
+   [08-security-privacy.md](08-security-privacy.md), finding S1.
 3. The live site refused this audit's requests (403). After deployment,
    confirm in Search Console's URL Inspection that Google fetches pages
    normally.
@@ -459,6 +478,23 @@ measured in a lab.
     second submission the same day covered the six pages changed by item 17
     (HTTP 200 OK).
 
+**Found while deciding item 2**
+
+23. **Licence file.** `LICENSE` (added 21 April 2026) is the MIT licence.
+    It lets anyone copy, change and reuse everything in the repository,
+    including the site's text. If that is not intended, replace it with an
+    all-rights-reserved notice. This is a legal decision; the file was not
+    changed. Anyone who already took a copy keeps the rights the licence
+    gave them (GitHub shows no forks).
+24. **GitHub Pages is switched on.** The repository's Markdown files are
+    published as web pages under `hugelifecy-arch.github.io/jetset-travel/`,
+    including this audit folder and `CLAUDE.md` (finding S14 in
+    [08-security-privacy.md](08-security-privacy.md)). Nothing in the
+    repository uses that address, and www.jetset-travel.com is served by
+    Vercel, so it is not affected. Recommended: unpublish the Pages site in
+    the repository's Settings → Pages. This session could not read or
+    change that setting.
+
 ## 20. Branch and pull request
 
 - Branch: `claude/elegant-planck-pjfja2`
@@ -488,7 +524,9 @@ P0 = fix now, P1 = this month, P2 = within 90 days, P3 = later.
 | P1 | Russian legal pages are placeholders | `/ru/privacy`, `/ru/terms` | Professional legal translation | GDPR transparency; pages become indexable | Medium | Awaiting approval (legal) |
 | P1 | Privacy policy gaps | `/en/privacy` | Name processors; fix retention; update reCAPTCHA wording | Compliance | Small | Awaiting approval (legal) |
 | P1 | No client proof | `/en/corporate-travel`, home | Two or three approved case studies | Trust for corporate buyers | Medium | Awaiting approval |
-| P1 | Repository is public | GitHub | Decide visibility | Keeps strategy documents private | Small | Awaiting approval |
+| P1 | Repository is public | GitHub | Decide visibility | Keeps strategy documents private | Small | Decided: stays public (section 19, item 2) |
+| P1 | GitHub Pages publishes internal documents as web pages | GitHub Settings → Pages | Unpublish the Pages site | Audit and playbook stop being served as a website | Small | Awaiting approval |
+| P2 | MIT licence on a business website's repository | `LICENSE` | Keep it, or replace with an all-rights-reserved notice | Stops granting reuse rights to the site's code and text | Small | Awaiting approval (legal) |
 | P1 | Google Business Profile not reviewed | Google Maps | Apply the settings in `06-local-seo.md`; add tagged links | More calls and direction requests from Maps | Small | Awaiting approval |
 | P2 | AI crawler names incomplete | `/robots.txt` | Add current tokens | Clear signal to AI search crawlers | Small | Verified and fixed |
 | P2 | Over-long description | `/en/private` | Shorten to 163 characters | Full snippet shown | Small | Verified and fixed |
@@ -519,7 +557,8 @@ P0 = fix now, P1 = this month, P2 = within 90 days, P3 = later.
   sitemap; share access.
 - Decide the public phone number and business name.
 - Test two pages with URL Inspection once Search Console access exists.
-- Decide repository visibility.
+- Decide repository visibility. **Done:** it stays public.
+- Unpublish the GitHub Pages site for the repository (section 19, item 24).
 
 ### Next 30 days
 

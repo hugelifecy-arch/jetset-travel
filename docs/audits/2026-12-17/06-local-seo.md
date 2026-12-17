@@ -183,3 +183,10 @@ playbooks, audit notes and this folder are therefore publicly readable.
 Decide whether that is intended. Before switching it to private, check
 that your Vercel plan deploys from private repositories for this account
 type.
+
+**Update, 17 December 2026.** Decided: the repository stays public. The
+reasons are under finding S1 in
+[08-security-privacy.md](08-security-privacy.md). The same check found that
+GitHub Pages is switched on, so the documents in this folder are also
+served as web pages under `hugelifecy-arch.github.io/jetset-travel/`
+(finding S14). Unpublishing that Pages site is recommended.
