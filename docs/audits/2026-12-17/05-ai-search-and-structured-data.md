@@ -129,6 +129,15 @@ this PR because it contradicts a written project instruction; it needs your
 decision. Risk of leaving it: low (Google ignores it), but it is the one piece
 of markup on the site that conflicts with a published Google guideline.
 
+**Update, 17 December 2026.** The owner decided to remove it.
+`aggregateRating` was taken out of the JSON-LD on the home, about and contact
+pages in both languages. No `review` array was being published, so there was
+nothing else to remove. The rating is still shown to visitors as text with a
+link to the Google profile, and a new test
+(`tests/seo-no-self-serving-rating.test.js`) fails if the markup returns.
+Whether any search engine was showing stars for these pages could not be
+checked without Search Console access; under Google's rules it was not.
+
 ### Three playbook items in `CLAUDE.md` that were out of date
 
 | Task | Said | Current Google documentation |
@@ -141,10 +150,9 @@ None of these is harmful to leave in the code. The playbook should be
 updated so nobody builds on them.
 
 **Update, 17 December 2026.** At the owner's request the three items were
-corrected in `CLAUDE.md`. No site code changed. Task 10 now records that the
-rating markup is already in place, cannot produce stars in Google and should
-not be added to more pages; the decision above on keeping or removing it is
-still open.
+corrected in `CLAUDE.md`. Task 10 now records that the rating markup cannot
+produce stars in Google, has been removed (see the update above) and must not
+be added back.
 
 ## 6. Sitemap, hreflang and lastmod
 
