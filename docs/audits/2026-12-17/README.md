@@ -441,10 +441,12 @@ measured in a lab.
     (above), and FAQ rich results (ended 7 May 2026). **Done:** corrected on
     17 December 2026 at the owner's request. Task 10 now says the rating
     markup produces no stars and must not be added back (see item 17).
-19. **Merge policy.** `CLAUDE.md` says to turn on auto-merge; your brief
-    says not to merge without authorisation. Auto-merge was **not** enabled.
+19. **Merge policy.** `CLAUDE.md` said to turn on auto-merge; your brief
+    said not to merge without authorisation. Auto-merge was **not** enabled.
     The pull request was opened as a draft; the owner merged it on
-    17 December 2026.
+    17 December 2026. **Done:** the owner chose approval before every merge,
+    and `CLAUDE.md` now says so (draft pull requests, no auto-merge, merge
+    only on the owner's approval of that pull request).
 20. **Branch name.** The brief suggested `audit/jetset-360-optimization`;
     this session was only permitted to push to
     `claude/elegant-planck-pjfja2`, so that branch was used.
