@@ -3,6 +3,8 @@
 # Stack: Next.js, deployed on Vercel (assumed)
 # Languages: English (/en), Russian (/ru)
 # Last audited: 2026-04-10
+# Corrected: 2026-12-17 — tasks 1, 10 and 18 brought in line with current
+# Google documentation (see docs/audits/2026-12-17/)
 
 ## Project Context
 
@@ -31,7 +33,10 @@ Google Search Console warnings or prevent rich results from appearing.
 
 **Expected structured data on homepage after fix:**
 - TravelAgency (primary business entity)
-- WebSite (with SearchAction sitelinks search box)
+- WebSite (keep it, including its `SearchAction`, which
+  `tests/seo-website-search-action.test.js` guards. Google retired the sitelinks
+  search box on 21 November 2024, so this markup no longer produces a search box
+  in results; Google says there is no need to remove it)
 - Review x3 (individual reviews — see task #10 for further improvement)
 
 ---
@@ -210,6 +215,16 @@ audience (confirmed by your bilingual service offering and Russian homepage).
 
 ### 10. Replace standalone Review schemas with AggregateRating
 
+**Status (checked 2026-12-17): already implemented. Do not extend it, and do not
+expect star ratings from it — see the note under the example.**
+
+`aggregateRating` and the `review` array are nested inside the TravelAgency
+schema (`src/components/seo/LocalBusinessSchema.tsx`), and `aggregateRating` is
+repeated on the contact and about pages. The figures come from
+`REVIEW_AGGREGATE` in `src/lib/seo.ts` and must match the Google Business
+Profile. The rating, review count and reviewer name in the example below are
+placeholders, not figures to publish.
+
 **File:** Homepage structured data component
 
 **Current:** 3 separate `@type: Review` schemas
@@ -239,7 +254,18 @@ audience (confirmed by your bilingual service offering and Russian homepage).
 }
 ```
 
-This enables Google to show star ratings in your search listing.
+**This markup does not make Google show star ratings.** Google's review snippet
+guidelines
+(https://developers.google.com/search/docs/appearance/structured-data/review-snippet)
+say: "If the entity that's being reviewed controls the reviews about itself,
+their pages that use LocalBusiness or any other type of Organization structured
+data are ineligible for star review feature", and "Don't aggregate reviews or
+ratings from other websites."
+
+- Do not add `aggregateRating` or `review` markup to further pages.
+- Never invent, round up or estimate rating figures.
+- Whether to keep or remove the existing markup is an open owner decision: see
+  `docs/audits/2026-12-17/05-ai-search-and-structured-data.md`.
 
 ---
 
@@ -409,8 +435,14 @@ Target 2-4 new posts per month. Priority topics (based on keyword opportunity):
 - "Travel insurance for Cyprus visitors — do you need it?"
 - "Larnaca vs Paphos airport — which to fly from"
 
-Every post should target one primary keyword, include FAQ schema, and link to
-at least 2 service pages.
+Every post should target one primary keyword and link to at least 2 service
+pages.
+
+FAQ schema is no longer required on posts: Google stopped showing FAQ rich
+results on 7 May 2026 (https://developers.google.com/search/updates). A short
+FAQ section that readers can see is still welcome where it helps them. Do not
+add questions or `FAQPage` markup to chase a rich result. Existing `FAQPage`
+markup on the FAQ and service pages can stay.
 
 ---
 

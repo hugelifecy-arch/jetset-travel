@@ -425,9 +425,12 @@ measured in a lab.
     publishes about itself, or collects from other sites, do not qualify for
     star snippets. The markup was left as it is because the project
     playbook (`CLAUDE.md`, task 10) asks for it. Decide whether to keep it.
-18. **Update `CLAUDE.md`.** Three playbook items are out of date: the
+18. **Update `CLAUDE.md`.** Three playbook items were out of date: the
     sitelinks search box (removed by Google in November 2024), task 10
-    (above), and FAQ rich results (ended 7 May 2026).
+    (above), and FAQ rich results (ended 7 May 2026). **Done:** corrected on
+    17 December 2026 at the owner's request. Task 10 now says the rating
+    markup produces no stars and should not be extended; whether to keep the
+    existing markup (item 17) is still open.
 19. **Merge policy.** `CLAUDE.md` says to turn on auto-merge; your brief
     says not to merge without authorisation. Auto-merge was **not** enabled.
     The pull request was opened as a draft; the owner merged it on

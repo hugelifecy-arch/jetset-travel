@@ -118,7 +118,7 @@ The figures are real. But Google's review-snippet rules say:
 - "Don't aggregate reviews or ratings from other websites."
 
 So this markup cannot produce stars in Google, and it sits against the second
-rule. `CLAUDE.md` task 10 asks for exactly this markup on the grounds that it
+rule. `CLAUDE.md` task 10 asked for exactly this markup on the grounds that it
 "enables Google to show star ratings" — that was not correct when written and
 is not correct now.
 
@@ -129,9 +129,9 @@ this PR because it contradicts a written project instruction; it needs your
 decision. Risk of leaving it: low (Google ignores it), but it is the one piece
 of markup on the site that conflicts with a published Google guideline.
 
-### Three playbook items in `CLAUDE.md` that are now out of date
+### Three playbook items in `CLAUDE.md` that were out of date
 
-| Task | Says | Current Google documentation |
+| Task | Said | Current Google documentation |
 |---|---|---|
 | #1 | Keep `WebSite` "with SearchAction sitelinks search box" | Sitelinks search box removed November 2024 |
 | #10 | AggregateRating "enables Google to show star ratings" | Self-serving LocalBusiness ratings are ineligible |
@@ -139,6 +139,12 @@ of markup on the site that conflicts with a published Google guideline.
 
 None of these is harmful to leave in the code. The playbook should be
 updated so nobody builds on them.
+
+**Update, 17 December 2026.** At the owner's request the three items were
+corrected in `CLAUDE.md`. No site code changed. Task 10 now records that the
+rating markup is already in place, cannot produce stars in Google and should
+not be added to more pages; the decision above on keeping or removing it is
+still open.
 
 ## 6. Sitemap, hreflang and lastmod
 
