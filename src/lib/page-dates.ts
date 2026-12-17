@@ -19,7 +19,7 @@ import type { Locale } from "./canonical.ts";
 export type LastModified = string | Record<Locale, string>;
 
 export const PAGE_LAST_MODIFIED: Readonly<Record<string, LastModified>> = {
-  "": "2026-11-01",
+  "": "2026-12-17",
   "/corporate-travel": "2026-12-12",
   "/luxury-travel": "2026-12-12",
   "/vip-services": "2026-12-12",
@@ -27,8 +27,8 @@ export const PAGE_LAST_MODIFIED: Readonly<Record<string, LastModified>> = {
   "/services": "2026-12-12",
   "/hotel-reservations": "2026-11-01",
   "/cruises": "2026-12-12",
-  "/about": "2026-10-23",
-  "/contact": "2026-10-26",
+  "/about": "2026-12-17",
+  "/contact": "2026-12-17",
   "/quote": "2026-10-26",
   "/faq": "2026-10-23",
   "/blog": "2026-12-17",

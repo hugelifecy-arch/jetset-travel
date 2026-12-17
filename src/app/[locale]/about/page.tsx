@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { buildPageMetadata, REVIEW_AGGREGATE } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -147,16 +147,6 @@ export default async function AboutPage({
         },
       },
     ],
-    // Phase 6 Step 50: Review snippet eligibility on /about. Numbers must
-    // match LocalBusinessSchema (sourced from the Google Business Profile
-    // total) — never invent ratings.
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: REVIEW_AGGREGATE.ratingValue,
-      reviewCount: REVIEW_AGGREGATE.reviewCount,
-      bestRating: "5",
-      worstRating: "1",
-    },
   };
 
   // Person schema for founders — strengthens E-E-A-T (named experts)

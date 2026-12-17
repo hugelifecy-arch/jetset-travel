@@ -30,8 +30,8 @@ interface TouristTripSchemaProps {
  * Use for cruise / tour offering pages. Google's travel SERP surface
  * supports TouristTrip + Offer for review-rich snippets, price drops, and
  * destination carousels. Provider is referenced by `@id` so this trip
- * inherits the homepage TravelAgency entity (aggregateRating, IATA cred,
- * contact info) without duplicating fields.
+ * inherits the homepage TravelAgency entity (IATA cred, contact info)
+ * without duplicating fields.
  */
 export default function TouristTripSchema({
   name,

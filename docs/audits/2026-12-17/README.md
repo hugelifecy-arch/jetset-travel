@@ -376,7 +376,7 @@ measured in a lab.
 | Cookie banner size on phones | Consent wording is a compliance decision |
 | `whatsapp_click` and `click_whatsapp` overlap | Removing one could break existing GA4 reports that could not be inspected |
 | Minor dependency updates (Next.js 16.5.3 and others) | Not needed for this work; do as routine maintenance |
-| Rating structured data | Owner decision (section 19) |
+| Rating structured data | Removed 17 December 2026 at the owner's decision (section 19) |
 | Two stricter content linters still report failures (`check:serp-snippets` 22, `audit-check` 12) | Same items as the first and third rows plus the intentionally missing Russian hreflang on legal pages; unchanged from baseline |
 
 ## 19. Items requiring your decision
@@ -424,13 +424,15 @@ measured in a lab.
     66 reviews) as `aggregateRating`. Google's rules say ratings a business
     publishes about itself, or collects from other sites, do not qualify for
     star snippets. The markup was left as it is because the project
-    playbook (`CLAUDE.md`, task 10) asks for it. Decide whether to keep it.
+    playbook (`CLAUDE.md`, task 10) asked for it. **Done:** the owner chose
+    to remove it on 17 December 2026. It was taken off the home, about and
+    contact pages; the rating is still shown to visitors as text with a link
+    to the Google profile.
 18. **Update `CLAUDE.md`.** Three playbook items were out of date: the
     sitelinks search box (removed by Google in November 2024), task 10
     (above), and FAQ rich results (ended 7 May 2026). **Done:** corrected on
     17 December 2026 at the owner's request. Task 10 now says the rating
-    markup produces no stars and should not be extended; whether to keep the
-    existing markup (item 17) is still open.
+    markup produces no stars and must not be added back (see item 17).
 19. **Merge policy.** `CLAUDE.md` says to turn on auto-merge; your brief
     says not to merge without authorisation. Auto-merge was **not** enabled.
     The pull request was opened as a draft; the owner merged it on
@@ -479,7 +481,7 @@ P0 = fix now, P1 = this month, P2 = within 90 days, P3 = later.
 | P2 | Marine and crew travel not offered on the site | `/en/marine-crew-travel-cyprus` (proposed) | Confirm, then build one page in EN and RU | Opens the ship-management segment that three competitors already serve | Medium | Awaiting approval |
 | P2 | Corporate account application | `/en/corporate-travel` | Section and short form | Captures ready-to-buy companies | Small | Awaiting approval |
 | P2 | Cookie banner covers a third of the phone screen | All pages, first visit | Shorter text, one row of controls | More of the page visible on first visit | Small | Awaiting approval (legal) |
-| P2 | Rating markup may not qualify for stars | Home, about, contact | Keep or remove | Avoids relying on markup Google ignores | Small | Awaiting approval |
+| P2 | Rating markup may not qualify for stars | Home, about, contact | Removed 17 December 2026; rating kept as visible text | Avoids relying on markup Google ignores | Small | Fixed |
 | P2 | 22 long meta descriptions | Mostly blog posts | Shorten only where Search Console shows truncation hurting clicks | Better snippets | Small | Recommended |
 | P2 | Content plan | Blog | About 12 articles in 90 days, EN and RU together | Steady growth in qualified search visits | Large | Recommended |
 | P2 | Russian review sites empty | Yandex Maps, 2GIS | Ask Russian-speaking clients for reviews | Trust for the Russian-speaking audience | Small | Recommended |

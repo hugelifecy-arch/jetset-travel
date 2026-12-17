@@ -28,9 +28,15 @@ export const NOINDEX_LOCALE_PATHS: ReadonlySet<string> = new Set([
 
 /**
  * Business-wide aggregate review rating, sourced from the Google Business
- * Profile total. Single source of truth for every `AggregateRating` block on
- * the site (TravelAgency, Service, and per-page schema). Update here only —
- * the numbers must agree across all pages and must never be invented.
+ * Profile total. Single source of truth for the rating shown to visitors as
+ * plain text (the Google reviews section and the luxury travel page). Update
+ * here only — the numbers must agree across all pages and must never be
+ * invented.
+ *
+ * Deliberately NOT published as structured data: Google excludes ratings a
+ * business publishes about itself from review stars and forbids aggregating
+ * ratings from other websites. tests/seo-no-self-serving-rating.test.js
+ * guards this.
  */
 export const REVIEW_AGGREGATE = {
   ratingValue: "4.9",

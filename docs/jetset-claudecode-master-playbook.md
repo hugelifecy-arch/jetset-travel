@@ -356,6 +356,9 @@ For /en/corporate-travel:
 Create similar Service schemas for: luxury-travel, hotel-reservations, visa-services, cruises.
 
 SCHEMA 5 — AggregateRating (on homepage):
+[WITHDRAWN 2026-12-17: do not implement. Google does not show stars for ratings
+a business publishes about itself, and the markup was removed from the site at
+the owner's decision. See CLAUDE.md task 10.]
 {
   "@context": "https://schema.org",
   "@type": "TravelAgency",
@@ -449,7 +452,7 @@ IMPLEMENTATION:
 - Service schemas go on their respective service pages
 - FAQ schema goes on /en/faq and /ru/faq
 - BreadcrumbList goes on every page except homepage
-- AggregateRating + Reviews go on homepage
+- AggregateRating + Reviews go on homepage [WITHDRAWN 2026-12-17: see SCHEMA 5]
 
 VERIFY: Use Google's Rich Results Test (https://search.google.com/test/rich-results) to validate each page.
 Deploy to Vercel.

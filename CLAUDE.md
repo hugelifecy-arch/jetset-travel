@@ -4,7 +4,8 @@
 # Languages: English (/en), Russian (/ru)
 # Last audited: 2026-04-10
 # Corrected: 2026-12-17 — tasks 1, 10 and 18 brought in line with current
-# Google documentation (see docs/audits/2026-12-17/)
+# Google documentation; rating markup (task 10) removed from the site
+# (see docs/audits/2026-12-17/)
 
 ## Project Context
 
@@ -28,7 +29,8 @@ Google Search Console warnings or prevent rich results from appearing.
 **Action:**
 - Find the `<script type="application/ld+json">` block that contains `"@type": "Product"`
 - Delete the entire Product schema block
-- Keep the existing `TravelAgency`, `WebSite`, and `Review` schemas
+- Keep the existing `TravelAgency` and `WebSite` schemas (the homepage no
+  longer carries `Review` or `AggregateRating` markup; see task #10)
 - Validate at https://search.google.com/test/rich-results after deployment
 
 **Expected structured data on homepage after fix:**
@@ -37,7 +39,7 @@ Google Search Console warnings or prevent rich results from appearing.
   `tests/seo-website-search-action.test.js` guards. Google retired the sitelinks
   search box on 21 November 2024, so this markup no longer produces a search box
   in results; Google says there is no need to remove it)
-- Review x3 (individual reviews — see task #10 for further improvement)
+- No `Review` or `AggregateRating` markup (removed 2026-12-17; see task #10)
 
 ---
 
@@ -215,15 +217,18 @@ audience (confirmed by your bilingual service offering and Russian homepage).
 
 ### 10. Replace standalone Review schemas with AggregateRating
 
-**Status (checked 2026-12-17): already implemented. Do not extend it, and do not
-expect star ratings from it — see the note under the example.**
+**Status (2026-12-17): withdrawn. The markup was implemented, then removed at
+the owner's decision. Do not add it back.**
 
-`aggregateRating` and the `review` array are nested inside the TravelAgency
-schema (`src/components/seo/LocalBusinessSchema.tsx`), and `aggregateRating` is
-repeated on the contact and about pages. The figures come from
-`REVIEW_AGGREGATE` in `src/lib/seo.ts` and must match the Google Business
-Profile. The rating, review count and reviewer name in the example below are
-placeholders, not figures to publish.
+`aggregateRating` used to sit in the TravelAgency schema on the homepage
+(`src/components/seo/LocalBusinessSchema.tsx`) and on the contact and about
+pages. It was removed because it cannot earn star ratings (see the note under
+the example). `tests/seo-no-self-serving-rating.test.js` fails if it comes back.
+
+The rating is still shown to visitors as plain text with a link to the Google
+profile, from `REVIEW_AGGREGATE` in `src/lib/seo.ts`. Keep that figure in step
+with the Google Business Profile. The instructions and example below are kept
+only as a record of the original task; the figures in them are placeholders.
 
 **File:** Homepage structured data component
 
@@ -262,10 +267,10 @@ their pages that use LocalBusiness or any other type of Organization structured
 data are ineligible for star review feature", and "Don't aggregate reviews or
 ratings from other websites."
 
-- Do not add `aggregateRating` or `review` markup to further pages.
+- Do not add `aggregateRating` or `review` markup to any page.
 - Never invent, round up or estimate rating figures.
-- Whether to keep or remove the existing markup is an open owner decision: see
-  `docs/audits/2026-12-17/05-ai-search-and-structured-data.md`.
+- Showing the rating as visible text with a link to the Google profile is fine.
+- Background: `docs/audits/2026-12-17/05-ai-search-and-structured-data.md`.
 
 ---
 
