@@ -1,0 +1,132 @@
+# Analytics and measurement plan — 17 December 2026
+
+## What exists today (verified in code and in the Vercel project)
+
+| Tool | State |
+|---|---|
+| Google Analytics 4 (`gtag.js`, property ID in `GoogleAnalytics.tsx`) | Installed. Loads only after the visitor accepts analytics cookies. No access to the GA4 property was available, so its settings, key events and data were **not** reviewed. |
+| Google Tag Manager | Not used. Events are sent directly with `gtag`. No container to maintain. |
+| Vercel Web Analytics | Installed, also behind consent. The current plan keeps about one month of history and has no custom events or UTM breakdown. |
+| Yandex Metrica, Microsoft Clarity, Meta Pixel | Code paths exist; no IDs are set in production, so none of them run. |
+| Google Search Console, Bing Webmaster Tools | No verification variable is set in the Vercel project (`GOOGLE_SITE_VERIFICATION` is absent). Verification may exist through DNS or the GA4 link; not verifiable from here. |
+
+The only traffic data available to this audit was 30 days of Vercel Web
+Analytics (18 November – 17 December 2026), which counts only visitors who
+accepted analytics cookies. The figures were given to the owner in the
+session report and are left out of this file because the repository is
+public.
+
+## Events the site sends
+
+All events pass through one function that checks analytics consent first.
+No event carries a name, phone number, email address, passport detail or
+free-text message.
+
+| What you asked to track | Event name | Key parameters | Where it fires |
+|---|---|---|---|
+| WhatsApp clicks | `click_whatsapp` | `link_region` (header, footer, page, or a named block) | Every WhatsApp chat link on the site, through one global listener |
+| | `whatsapp_click` (older) | `location`, `intent` | Hero, CTA banner, mobile action bar, floating button |
+| Telephone clicks | `click_phone` | `link_region` | Every `tel:` link |
+| Email clicks | `click_email` | `link_region` | Every `mailto:` link |
+| Telegram clicks (Russian pages) | `telegram_click` | `placement` | Mobile action bar, floating button |
+| Quote requests | `generate_lead` | `form_name` = `corporate_quote` or `luxury_quote` | Quote page forms, on confirmed success |
+| Successful form submissions | `generate_lead` | `form_name` (9 forms) plus `travel_type`, `travelers`, `urgency`, `budget` where the form has them | After the server confirms the enquiry |
+| Corporate consultation requests | `cta_click` then `generate_lead` | `cta_type` = `corporate_consultation`; `form_name` = `corporate_quote` | Homepage hero button, then the corporate form |
+| Luxury travel enquiries | `generate_lead` | `form_name` = `luxury_quote` | Luxury form |
+| Cruise enquiries | `generate_lead` | `form_name` = `cruise_enquiry` | Cruises page form |
+| Visa enquiries | `generate_lead` | `travel_type` = `visa` (on `contact_form`, `cta_lead_form`, `exit_intent_form`) | There is no separate visa form; the enquiry type field identifies them |
+| VIP airport and private-client enquiries | `generate_lead` | `form_name` = `vip_airport_request` / `private_enquiry` | Their own forms |
+| Form started | `enquiry_start` | `form_name` | First interaction with a form, once per page view |
+| Form submitted | `form_submit` | `form_name` | On submit, before the server answers |
+| Form errors | `form_error` | `form_name`, `reason` (a code such as `http_429`, never user input) | On a failed submission |
+| Service page engagement | No custom event needed | Page URL (sent with every GA4 event) | GA4's own page views, engaged time and 90% scroll per service-page URL (Enhanced measurement, on by default; not verifiable without GA4 access), plus the contact-click and enquiry events above filtered by page. A click through to the quote form shows as the previous page of the `/quote` view. `cta_click` itself fires on the homepage hero, the CTA banner, blog call-to-action blocks and the mobile action bar. |
+| Language selection | **`language_switch` (added in this audit)** | `from_language`, `to_language`, `placement` (header or mobile_menu) | The EN / RU links in the header and the mobile menu |
+
+### Duplicate events
+
+One overlap was found. A click on the WhatsApp button in the hero, the CTA
+banner, the mobile action bar or the floating button sends **both**
+`whatsapp_click` and `click_whatsapp`. They have different names, so GA4 does
+not double-count either one, but adding the two together would.
+
+- Use **`click_whatsapp`** as the single WhatsApp number: it covers every
+  WhatsApp link on the site.
+- `whatsapp_click` was left in place because existing GA4 reports or key
+  events may depend on it and the property could not be inspected. Once the
+  owner confirms nothing uses it, it can be removed in a small follow-up.
+
+`generate_lead` fires once per successful enquiry (after the server's
+confirmation), and `enquiry_start` once per form per page view. No other
+duplicates were found.
+
+## Set-up steps for the owner (accounts; none done in this audit)
+
+1. **Search Console**: verify `https://www.jetset-travel.com` as a Domain
+   property (DNS record), submit `/sitemap.xml`, and add a second owner.
+   This is the single most valuable missing data source: it shows real
+   queries, positions, clicks and indexing problems.
+2. **Bing Webmaster Tools**: import the site from Search Console. Bing feeds
+   several AI assistants.
+3. **GA4 key events**: mark only `generate_lead` as a key event. Do **not**
+   mark `click_whatsapp`, `click_phone` or `click_email` as key events
+   alongside it; report them as "contact intent" instead.
+4. **GA4 custom dimensions** (event scope): `form_name`, `travel_type`,
+   `link_region`, `cta_type`, `location`, `placement`, `from_language`,
+   `to_language`, `reason`. Without these the parameters above are collected
+   but cannot be used in reports.
+5. **GA4 settings**: data retention 14 months (the longest a standard GA4
+   property allows; the privacy policy currently says "up to 26 months", see
+   `08-security-privacy.md`, S13); exclude internal traffic (office IP); link
+   Search Console; confirm Google Signals and ads personalisation stay off
+   (no advertising consent is collected).
+6. **Google Business Profile links**: use tagged links so Maps visits are
+   visible in GA4:
+   - Website button: `https://www.jetset-travel.com/en?utm_source=google&utm_medium=organic&utm_campaign=gbp-listing`
+   - Appointment / quote link: `https://www.jetset-travel.com/en/quote?utm_source=google&utm_medium=organic&utm_campaign=gbp-quote`
+7. **Yandex Webmaster and Metrica**: worth adding for the Russian-speaking
+   audience. Metrica sets cookies and its optional session replay records screens, so
+   it must stay behind consent and be named in the privacy policy first.
+8. **Vercel Web Analytics**: a higher plan keeps more history and supports
+   custom events. Decide after GA4 and Search Console are working; they may
+   be enough.
+
+## How to measure qualified leads
+
+The website can count enquiries. Only the business can say which were
+qualified and which became bookings. A simple weekly routine closes the gap:
+
+1. Every enquiry email already shows the form, the page it was sent from,
+   the first page of the visit, the referring site and any campaign tags.
+2. Keep one spreadsheet (or CRM) row per enquiry: date, form, source,
+   service, **qualified (yes/no)**, **booked (yes/no)**, booking value.
+   WhatsApp and phone enquiries are added by hand with "how did you find us?".
+3. Review monthly: enquiries, qualified rate and booked value **by source**
+   (Google organic, Google Maps, direct, referral, AI assistants) and **by
+   service**.
+
+### KPIs
+
+| KPI | Source | Note |
+|---|---|---|
+| Organic clicks and impressions, by query group (brand / corporate / visa / luxury / Russian) | Search Console | Starts once access exists |
+| Enquiries per month, by form and by service | GA4 `generate_lead` | Consenting visitors only; the enquiry emails are the full count |
+| Contact-intent clicks (WhatsApp, phone, email) | GA4 | Report separately from enquiries |
+| Enquiry rate = enquiries ÷ sessions on service pages | GA4 | Compare month on month, not against other sites |
+| Form completion = `generate_lead` ÷ `enquiry_start`, per form | GA4 | Shows which form loses people |
+| Form error rate = `form_error` ÷ `form_submit` | GA4 | Should stay near zero |
+| Qualified-lead rate and booked value by source | Spreadsheet / CRM | The number that matters commercially |
+| Google Business Profile calls, direction requests, website clicks | GBP Insights | |
+| Core Web Vitals (LCP, INP, CLS) for real visitors | Search Console | Lab values are in `07-ux-cro-performance.md` |
+| Share of Russian-language sessions; `language_switch` count | GA4 | Shows whether visitors land in the wrong language |
+
+No targets are set here: there is no baseline yet. Set targets after the
+first full month of Search Console and GA4 data.
+
+## Privacy rules to keep
+
+- No personal data in any event parameter or page URL. New forms must reuse
+  the existing helpers in `src/lib/analytics/gtag.ts`.
+- `reason` on `form_error` is a fixed code, never the visitor's text.
+- Campaign tags are limited to `utm_*`; ad click IDs are reduced to yes / no.
+- Any new analytics tool goes behind the consent banner and into the privacy
+  policy before it is switched on.
