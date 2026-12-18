@@ -31,7 +31,7 @@ export const PAGE_LAST_MODIFIED: Readonly<Record<string, LastModified>> = {
   "/contact": "2026-12-17",
   "/quote": "2026-10-26",
   "/faq": "2026-10-23",
-  "/blog": "2026-12-17",
+  "/blog": "2026-12-18",
   "/private": "2026-10-26",
   "/privacy": "2026-10-23",
   "/terms": "2026-10-23",

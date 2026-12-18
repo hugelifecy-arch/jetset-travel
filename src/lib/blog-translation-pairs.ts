@@ -39,6 +39,7 @@ export const BLOG_SLUG_PAIRS_EN_TO_RU: Record<string, string> = {
   "group-flights-from-cyprus-guide": "gruppovye-aviabilety-s-kipra-gid",
   "vip-airport-service-larnaca-paphos": "vip-obsluzhivanie-aeroport-larnaka-pafos",
   "winter-staff-flights-cyprus-2026-2027": "aviabilety-domoj-s-kipra-zima-2026-2027",
+  "uk-eta-cyprus-residents": "eta-velikobritaniya-dlya-zhitelej-kipra",
 };
 
 const RU_TO_EN: Record<string, string> = Object.fromEntries(
