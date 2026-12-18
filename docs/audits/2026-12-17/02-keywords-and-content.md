@@ -188,6 +188,10 @@ about one a week — 12 in 90 days — each in English and Russian together.**
 Publishing all 32 in 90 days would be mass production, and thin posts would
 dilute a blog whose advantage is being accurate and dated.
 
+**Progress.** Article 1 (UK ETA for Cyprus residents) was written on
+18 December 2026, in English and Russian, with every rule and fee checked
+against GOV.UK on that day.
+
 **Rules for every article** (they already hold on the best existing posts):
 answer in the first paragraph; "Checked <date>" line; primary-source links
 for every rule, fee or schedule; named author; at least two links to service
