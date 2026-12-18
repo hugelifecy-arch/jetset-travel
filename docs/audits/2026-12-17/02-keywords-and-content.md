@@ -183,15 +183,45 @@ Greek travel content in a market where every competitor writes natively.
 
 ## 5. 90-day content plan
 
-**Cadence.** 32 ideas are listed so there is a ranked backlog. **Publish
-about one a week — 12 in 90 days — each in English and Russian together.**
-Publishing all 32 in 90 days would be mass production, and thin posts would
-dilute a blog whose advantage is being accurate and dated.
+**Cadence.** 36 ideas are listed (one since dropped) so there is a ranked
+backlog. **Publish about one a week — 12 in 90 days — each in English and
+Russian together.** Publishing all of them in 90 days would be mass
+production, and thin posts would dilute a blog whose advantage is being
+accurate and dated.
 
 **Progress.** Article 1 (UK ETA for Cyprus residents) was written on
 18 December 2026, in English and Russian, with every rule and fee checked
 against GOV.UK on that day. It was published the same day (pull request 325)
 and its pages were submitted to IndexNow.
+
+**Owner's direction, 18 December 2026.** After article 1 went live the owner
+set the focus for new content: UK and US visa procedures and online travel
+authorisations (ETA, ESTA and similar); luxury travel (cruises, hotels,
+chalets and apartments, with St Moritz given as the example); corporate
+clients with difficult itineraries; and VFR fares. Schengen visa applications
+are not a focus. The table below was re-ranked on that basis:
+
+- **Dropped:** article 3 (Schengen visa appointments). No new content aimed
+  at Schengen visa applicants.
+- **Moved up:** article 16 (USA: ESTA or visa) to week 2, article 17
+  (multi-city and complex itineraries) to week 4, article 13 (business
+  class) to week 12.
+- **Added:** articles 33 to 36: the UK Standard Visitor visa step by step, St
+  Moritz chalets and apartments, online travel authorisations for Cypriot
+  passport holders, and Canada.
+- **Moved down:** the two direct-flight lists (2 and 8), the EU261 guide (7),
+  ETIAS (12, to be covered inside article 35 first) and the Christmas
+  markets post (24).
+- **Unchanged:** the VFR, cruise and corporate articles keep their P1 rank.
+
+The "Wk" column is the new order. Article 16 must first establish from
+official US sources whether Cypriot citizens can use ESTA. Article 34 must
+add what the existing Swiss ski post does not, and names only suppliers the
+office confirms.
+
+The existing Schengen pages are not changed by this. They rank, they are on
+the protection list (`data/do-not-disturb.json`), and removing them is a
+separate decision for the owner.
 
 **Rules for every article** (they already hold on the best existing posts):
 answer in the first paragraph; "Checked <date>" line; primary-source links
@@ -207,37 +237,41 @@ leisure traveller, **L** luxury client, **W** overseas worker or employer,
 | # | Wk | Title | Primary keyword | Intent | URL (`/en/blog/…`) | Customer | Service page | Internal links | Priority |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 1 | UK ETA for Cyprus Residents: Who Needs It, the £20 Fee, How to Apply | UK ETA Cyprus | Informational | `uk-eta-cyprus-residents` | R, RU | `/visa-services` | Schengen hub, flights | P1 |
-| 2 | 2 | Direct Flights from Paphos: Every Destination by Season (2027) ⚠ schedule | direct flights from Paphos | Informational | `direct-flights-from-paphos-2027` | R | `/flight-tickets-cyprus` | Larnaca vs Paphos post, Paphos office | P1 |
-| 3 | 3 | Schengen Visa Appointments in Cyprus: Which Embassy or Visa Centre for Each Country | Schengen visa appointment Cyprus | Informational → enquiry | `schengen-visa-appointment-cyprus` | R, RU, C | `/visa-services` | Schengen hub, visa guide | P1 |
-| 4 | 4 | Cyprus to Manila: Routes via Doha, Dubai and Bahrain Compared | flights Cyprus to Manila | Commercial investigation | `cyprus-to-manila-flights` | W | `/labour-vfr-flights-cyprus` | Winter flights post, group bookings | P1 |
-| 5 | 5 | Corporate Travel Agency or Online Booking Tool? What a 10–50 Person Cyprus Company Needs | corporate travel agency Cyprus | Commercial investigation | `corporate-travel-agency-vs-booking-tool` | C | `/corporate-travel` | Fees post, policy template | P1 |
-| 6 | 6 | Fly-and-Cruise from Larnaca: Athens, Barcelona, Rome and Dubai Departures | fly cruise from Cyprus | Commercial investigation | `fly-cruise-from-cyprus` | R, L | `/cruises` | Limassol cruises post, luxury cruises | P1 |
-| 7 | 7 | Flight Cancelled or Delayed? Rebooking and EU261 Rights for Travellers from Cyprus | flight cancelled Cyprus compensation | Informational | `flight-cancelled-cyprus-eu261` | R, C | `/flight-tickets-cyprus` | Corporate travel (24/7 support), insurance post | P1 |
-| 8 | 8 | Direct Flights from Larnaca 2027: The Full Destination List ⚠ schedule | direct flights from Larnaca | Informational | `direct-flights-from-larnaca-2027` | R | `/flight-tickets-cyprus` | Larnaca vs Paphos, business class | P1 |
-| 9 | 9 | MSC, Celestyal or Royal Caribbean from Cyprus: Which Line Suits Whom | MSC cruises from Limassol | Commercial investigation | `cruise-lines-from-cyprus-compared` | R | `/cruises` | Limassol cruises post, luxury cruises | P1 |
-| 10 | 10 | Cyprus to Kathmandu, Dhaka and Delhi: Connections and Baggage Allowances | flights Cyprus to Kathmandu | Commercial investigation | `cyprus-to-kathmandu-dhaka-delhi-flights` | W | `/labour-vfr-flights-cyprus` | Seasonal staff page, Manila post | P1 |
-| 11 | 11 | How to Open a Corporate Travel Account: Documents, Credit Terms, Invoicing ⚠ terms | corporate travel account Cyprus | Transactional | `open-corporate-travel-account-cyprus` | C | `/corporate-travel` | Quote form (corporate), fees post | P1 |
-| 12 | 12 | ETIAS for Cyprus Residents: Who Will Need It in 2027 | ETIAS Cyprus | Informational | `etias-cyprus-residents` | R, RU, C | `/visa-services` | Schengen hub, UK ETA post | P1 |
-| 13 | — | Business Class from Cyprus: Which Airlines Fly Flat Beds on Which Routes ⚠ | business class flights from Cyprus | Commercial investigation | `business-class-from-cyprus-airlines` | C, L | `/business-class-flights-cyprus` | Private clients, Dubai route | P2 |
+| 2 | — | Direct Flights from Paphos: Every Destination by Season (2027) ⚠ schedule | direct flights from Paphos | Informational | `direct-flights-from-paphos-2027` | R | `/flight-tickets-cyprus` | Larnaca vs Paphos post, Paphos office | P2 |
+| 3 | — | Schengen Visa Appointments in Cyprus: Which Embassy or Visa Centre for Each Country | Schengen visa appointment Cyprus | Informational → enquiry | `schengen-visa-appointment-cyprus` | R, RU, C | `/visa-services` | Schengen hub, visa guide | Dropped |
+| 4 | 3 | Cyprus to Manila: Routes via Doha, Dubai and Bahrain Compared | flights Cyprus to Manila | Commercial investigation | `cyprus-to-manila-flights` | W | `/labour-vfr-flights-cyprus` | Winter flights post, group bookings | P1 |
+| 5 | 8 | Corporate Travel Agency or Online Booking Tool? What a 10–50 Person Cyprus Company Needs | corporate travel agency Cyprus | Commercial investigation | `corporate-travel-agency-vs-booking-tool` | C | `/corporate-travel` | Fees post, policy template | P1 |
+| 6 | 5 | Fly-and-Cruise from Larnaca: Athens, Barcelona, Rome and Dubai Departures | fly cruise from Cyprus | Commercial investigation | `fly-cruise-from-cyprus` | R, L | `/cruises` | Limassol cruises post, luxury cruises | P1 |
+| 7 | — | Flight Cancelled or Delayed? Rebooking and EU261 Rights for Travellers from Cyprus | flight cancelled Cyprus compensation | Informational | `flight-cancelled-cyprus-eu261` | R, C | `/flight-tickets-cyprus` | Corporate travel (24/7 support), insurance post | P2 |
+| 8 | — | Direct Flights from Larnaca 2027: The Full Destination List ⚠ schedule | direct flights from Larnaca | Informational | `direct-flights-from-larnaca-2027` | R | `/flight-tickets-cyprus` | Larnaca vs Paphos, business class | P2 |
+| 9 | 10 | MSC, Celestyal or Royal Caribbean from Cyprus: Which Line Suits Whom | MSC cruises from Limassol | Commercial investigation | `cruise-lines-from-cyprus-compared` | R | `/cruises` | Limassol cruises post, luxury cruises | P1 |
+| 10 | 9 | Cyprus to Kathmandu, Dhaka and Delhi: Connections and Baggage Allowances | flights Cyprus to Kathmandu | Commercial investigation | `cyprus-to-kathmandu-dhaka-delhi-flights` | W | `/labour-vfr-flights-cyprus` | Seasonal staff page, Manila post | P1 |
+| 11 | — | How to Open a Corporate Travel Account: Documents, Credit Terms, Invoicing ⚠ terms | corporate travel account Cyprus | Transactional | `open-corporate-travel-account-cyprus` | C | `/corporate-travel` | Quote form (corporate), fees post | P1 |
+| 12 | — | ETIAS for Cyprus Residents: Who Will Need It in 2027 | ETIAS Cyprus | Informational | `etias-cyprus-residents` | R, RU, C | `/visa-services` | UK ETA post, article 35 | P2 |
+| 13 | 12 | Business Class from Cyprus: Which Airlines Fly Flat Beds on Which Routes ⚠ | business class flights from Cyprus | Commercial investigation | `business-class-from-cyprus-airlines` | C, L | `/business-class-flights-cyprus` | Private clients, Dubai route | P1 |
 | 14 | — | Larnaca to London for Business: Airlines, Schedules and Fare Types ⚠ | Larnaca London flights business | Commercial investigation | `larnaca-london-business-flights` | C | `/corporate-travel` | Business class page, UK ETA post | P2 |
 | 15 | — | Cyprus to Dubai: Emirates or Cyprus Airways? Timings, Cabins, Lounges ⚠ | Larnaca Dubai flights | Commercial investigation | `cyprus-to-dubai-flights` | C, R | `/flight-tickets-cyprus` | Business class, luxury travel | P2 |
-| 16 | — | US Visa from Cyprus: The B1/B2 Process at the Nicosia Embassy | US visa Cyprus | Informational → enquiry | `us-visa-from-cyprus` | R, RU | `/visa-services` | Flights, Schengen guide | P2 |
-| 17 | — | Multi-City Tickets: When One Ticket Beats Two (and When It Doesn't) | multi-city flight booking | Informational | `multi-city-flight-tickets-explained` | R, C | `/flight-tickets-cyprus` | Group bookings, business class | P2 |
+| 16 | 2 | USA from Cyprus: ESTA or a B1/B2 Visa, and How the Nicosia Embassy Process Works | US visa Cyprus | Informational → enquiry | `us-visa-from-cyprus` | R, RU | `/visa-services` | Flights, UK ETA post | P1 |
+| 17 | 4 | Multi-City and Complex Itineraries: When One Ticket Beats Two (and When It Doesn't) | multi-city flight booking | Informational | `multi-city-flight-tickets-explained` | C, R | `/flight-tickets-cyprus` | Corporate travel, group bookings, business class | P1 |
 | 18 | — | Duty of Care for Cyprus Employers: What You Owe Staff Who Travel ⚠ legal review | duty of care business travel | Informational | `duty-of-care-business-travel-cyprus` | C | `/corporate-travel` | Policy template, insurance post | P2 |
 | 19 | — | Booking a Conference Delegation from Cyprus: 10–40 People, One Itinerary | conference travel booking Cyprus | Commercial investigation | `conference-delegation-travel-cyprus` | C | `/group-flight-bookings-cyprus` | Corporate travel, hotels | P2 |
 | 20 | — | Company Offsite Abroad from Cyprus: Athens, Dubai or the Alps? | corporate retreat from Cyprus | Commercial investigation | `company-offsite-from-cyprus` | C | `/corporate-travel` | Limassol retreat post, group bookings | P2 |
 | 21 | — | Dubai from Cyprus: A Long-Weekend Plan with Real Flight Times ⚠ | Dubai holidays from Cyprus | Commercial investigation | `dubai-long-weekend-from-cyprus` | R, L | `/luxury-travel` | Hotels, business class | P2 |
 | 22 | — | Mauritius from Cyprus: Routes, Seasons and Who It Suits | Mauritius holidays from Cyprus | Commercial investigation | `mauritius-from-cyprus-guide` | L | `/luxury-travel` | Maldives and Seychelles pages, honeymoons | P2 |
 | 23 | — | Family Holidays from Cyprus: Where to Go in Each School Holiday | family holidays from Cyprus | Commercial investigation | `family-holidays-from-cyprus` | R | `/luxury-travel` | Hotels, flights | P2 |
-| 24 | — | Christmas Markets from Cyprus: Vienna, Budapest and Prague by Direct Flight ⚠ (publish September) | Christmas markets from Cyprus | Seasonal | `christmas-markets-from-cyprus` | R | `/flight-tickets-cyprus` | Hotels, Schengen visa guide | P2 |
+| 24 | — | Christmas Markets from Cyprus: Vienna, Budapest and Prague by Direct Flight ⚠ (publish September) | Christmas markets from Cyprus | Seasonal | `christmas-markets-from-cyprus` | R | `/flight-tickets-cyprus` | Hotels | P3 |
 | 25 | — | First Cruise? Cabin Types, Drinks Packages and What the Fare Leaves Out | first cruise tips | Informational | `first-cruise-guide-cyprus` | R | `/cruises` | Limassol cruises post, insurance post | P2 |
-| 26 | — | River Cruises from Cyprus: Danube, Rhine and Douro — How to Get There ⚠ suppliers | river cruises from Cyprus | Commercial investigation | `river-cruises-from-cyprus` | L, R | `/cruises` | Luxury cruises, flights | P3 |
+| 26 | — | River Cruises from Cyprus: Danube, Rhine and Douro — How to Get There ⚠ suppliers | river cruises from Cyprus | Commercial investigation | `river-cruises-from-cyprus` | L, R | `/cruises` | Luxury cruises, flights | P2 |
 | 27 | — | Limassol to Piraeus Ferry: How It Works and When Flying Is Better ⚠ | Cyprus Greece ferry | Informational | `limassol-piraeus-ferry-guide` | R | `/flight-tickets-cyprus` | Cruises, Greek villas post | P3 |
 | 28 | — | Flying with Children or an Unaccompanied Minor from Cyprus: Airline Rules ⚠ | unaccompanied minor flights Cyprus | Informational | `unaccompanied-minor-flights-cyprus` | R, RU | `/flight-tickets-cyprus` | VIP airport pages, contact | P3 |
 | 29 | — | Special Assistance at Larnaca and Paphos Airports: How to Request It | special assistance Larnaca airport | Informational | `special-assistance-cyprus-airports` | R | `/vip-services` | VIP airport pages, flights | P3 |
 | 30 | — | Fast Track and Lounges at Paphos Airport: What Exists and What It Costs ⚠ prices | fast track Paphos airport | Commercial investigation | `paphos-airport-fast-track-lounges` | R, L | `/vip-airport-services-paphos` | VIP post, Larnaca vs Paphos | P3 |
 | 31 | — | Jordan from Cyprus: Petra and Wadi Rum in Four Days ⚠ only if sold | Jordan trips from Cyprus | Commercial investigation | `jordan-from-cyprus-guide` | R, L | `/luxury-travel` | Flights, hotels | P3 |
 | 32 | — | Safari from Cyprus: Kenya, Tanzania or South Africa? ⚠ only if sold | safari holidays from Cyprus | Commercial investigation | `safari-from-cyprus-guide` | L | `/luxury-travel` | Honeymoons, business class | P3 |
+| 33 | 6 | UK Standard Visitor Visa from Cyprus: Documents, Biometrics and Timing, Step by Step | UK visa from Cyprus | Informational → enquiry | `uk-visitor-visa-from-cyprus` | R, RU | `/visa-services` | UK ETA post, flights | P1 |
+| 34 | 7 | St Moritz from Cyprus: Chalets, Apartments and Hotels, and How to Get There ⚠ suppliers | St Moritz holidays from Cyprus | Commercial investigation | `st-moritz-from-cyprus` | L | `/switzerland-luxury-ski-holidays` | Swiss ski post, business class, private jet page | P1 |
+| 35 | 11 | Online Travel Authorisations for Cypriot Passport Holders: ESTA, eTA, ETA, ETIAS and eVisitor | travel authorisation Cyprus passport | Informational | `travel-authorisations-cypriot-passport` | R, C | `/visa-services` | UK ETA post, USA post | P1 |
+| 36 | — | Canada from Cyprus: eTA or Visitor Visa | Canada visa Cyprus | Informational → enquiry | `canada-eta-visa-from-cyprus` | R, RU | `/visa-services` | USA post, flights | P2 |
 
 Not in the plan on purpose:
 

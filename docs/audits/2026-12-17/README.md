@@ -9,7 +9,7 @@ This is the executive report. The detail is in the numbered files next to it:
 | File | Covers |
 |---|---|
 | [01-technical-seo.md](01-technical-seo.md) | Repository audit, crawl of all 112 URLs, multilingual set-up, test results |
-| [02-keywords-and-content.md](02-keywords-and-content.md) | All 66 target keywords, Greek evaluation, 90-day content plan (32 article ideas) |
+| [02-keywords-and-content.md](02-keywords-and-content.md) | All 66 target keywords, Greek evaluation, 90-day content plan (36 article ideas, re-ranked 18 December 2026) |
 | [03-competitors.md](03-competitors.md) | 14 competitors compared, gaps and advantages |
 | [04-services-expansion.md](04-services-expansion.md) | Every service in the brief: what exists, what is missing, proposals |
 | [05-ai-search-and-structured-data.md](05-ai-search-and-structured-data.md) | AI crawler policy, llms.txt, structured data, IndexNow |
@@ -50,6 +50,12 @@ on the owner's instruction (pull request 325) and deployed. The sitemap now
 has 114 pages. At the owner's request the two new pages and the two blog
 index pages were submitted to IndexNow and accepted (HTTP 200 OK); see
 `05-ai-search-and-structured-data.md`, section 7.
+
+**Owner's direction, 18 December 2026.** New content is to focus on UK and US
+visa procedures and online travel authorisations, luxury travel, corporate
+clients with difficult itineraries, and VFR fares. Schengen visa applications
+are not a focus. The content plan was re-ranked to match
+(`02-keywords-and-content.md`, section 5). No page on the site was changed.
 
 **Repository visibility, 17 December 2026.** The owner left this choice to
 the audit, on the condition that nothing breaks. The repository stays
