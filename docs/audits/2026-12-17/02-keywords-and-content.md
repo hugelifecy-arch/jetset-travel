@@ -190,7 +190,8 @@ dilute a blog whose advantage is being accurate and dated.
 
 **Progress.** Article 1 (UK ETA for Cyprus residents) was written on
 18 December 2026, in English and Russian, with every rule and fee checked
-against GOV.UK on that day.
+against GOV.UK on that day. It was published the same day (pull request 325)
+and its pages were submitted to IndexNow.
 
 **Rules for every article** (they already hold on the best existing posts):
 answer in the first paragraph; "Checked <date>" line; primary-source links

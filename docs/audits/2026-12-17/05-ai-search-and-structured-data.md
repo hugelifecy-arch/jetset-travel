@@ -196,6 +196,19 @@ decides when to crawl the pages again.
 
 IndexNow again answered HTTP 200 OK.
 
+**Third submission, 18 December 2026**, after the first content-plan article
+was published (pull request 325 merged and deployed) and the owner approved
+it. The two new pages and the two blog index pages that now link to them:
+
+- `/en/blog/uk-eta-cyprus-residents`
+- `/ru/blog/eta-velikobritaniya-dlya-zhitelej-kipra`
+- `/en/blog`
+- `/ru/blog`
+
+IndexNow answered HTTP 200 OK. Before the submission, `npm run verify:sitemap`
+was run against the live site: all 114 sitemap pages passed, including the two
+new ones.
+
 ## Could not verify
 
 - An official Anthropic statement deprecating `anthropic-ai` / `Claude-Web`.
