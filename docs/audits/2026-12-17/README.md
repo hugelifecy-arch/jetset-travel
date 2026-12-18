@@ -55,7 +55,16 @@ index pages were submitted to IndexNow and accepted (HTTP 200 OK); see
 visa procedures and online travel authorisations, luxury travel, corporate
 clients with difficult itineraries, and VFR fares. Schengen visa applications
 are not a focus. The content plan was re-ranked to match
-(`02-keywords-and-content.md`, section 5). No page on the site was changed.
+(`02-keywords-and-content.md`, section 5). No page on the site was changed
+by that re-ranking.
+
+The owner then asked for Schengen to be moved down on the visa services page,
+not removed. On `/visa-services` (English and Russian) the Schengen entry is
+now last in the visa types list, the destination cards and the FAQ; the
+opening copy names UK and US visas first; and the link to the Schengen guide
+sits under the Schengen card instead of under the introduction. The page's
+title, meta description and URL were left as they were, and no Schengen page
+was changed. `tests/visa-page-service-order.test.js` guards the order.
 
 **Repository visibility, 17 December 2026.** The owner left this choice to
 the audit, on the condition that nothing breaks. The repository stays
