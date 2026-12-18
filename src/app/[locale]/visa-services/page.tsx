@@ -93,11 +93,6 @@ export default async function VisaServicesPage({
       processing: t("chinaTime"),
     },
     {
-      flag: "🇪🇺",
-      country: t("schengen"),
-      processing: t("schengenTime"),
-    },
-    {
       flag: "🇷🇺",
       country: t("russia"),
       processing: t("russiaTime"),
@@ -107,14 +102,14 @@ export default async function VisaServicesPage({
       country: t("japan"),
       processing: t("japanTime"),
     },
+    {
+      flag: "🇪🇺",
+      country: t("schengen"),
+      processing: t("schengenTime"),
+    },
   ];
 
   const visaTypes = [
-    {
-      icon: Globe,
-      title: t("schengenVisaTitle"),
-      description: t("schengenVisaDesc"),
-    },
     {
       icon: Globe,
       title: t("ukVisaTitle"),
@@ -134,6 +129,11 @@ export default async function VisaServicesPage({
       icon: Globe,
       title: t("russiaVisaTitle"),
       description: t("russiaVisaDesc"),
+    },
+    {
+      icon: Globe,
+      title: t("schengenVisaTitle"),
+      description: t("schengenVisaDesc"),
     },
   ];
 
@@ -183,12 +183,14 @@ export default async function VisaServicesPage({
     t("doc10"),
   ];
 
+  // faq1 is the Schengen question; it is listed last, like the Schengen
+  // entries in visaTypes and visaCards above.
   const faqs = [
-    { q: t("faq1Q"), a: t("faq1A") },
     { q: t("faq2Q"), a: t("faq2A") },
     { q: t("faq3Q"), a: t("faq3A") },
     { q: t("faq4Q"), a: t("faq4A") },
     { q: t("faq5Q"), a: t("faq5A") },
+    { q: t("faq1Q"), a: t("faq1A") },
   ];
 
   const faqSchema = {
@@ -260,42 +262,6 @@ export default async function VisaServicesPage({
             <p className="text-brand-navy/80 text-lg leading-relaxed">
               {t("introP2")}
             </p>
-
-            {/* Phase 7 — in-body contextual link from a high-authority page
-                (visa-services has 41 internal inbound links) into the
-                Schengen 2026 cluster the GSC data shows as fastest-growing. */}
-            <div className="mt-8 p-5 rounded-xl border border-brand-gold/30 bg-brand-gold/5">
-              <p className="text-brand-navy text-base leading-relaxed">
-                <strong className="font-semibold">
-                  {locale === "ru" ? "Кипр и Шенген: " : "Cyprus and Schengen: "}
-                </strong>
-                {locale === "ru" ? (
-                  <>
-                    Кипр пока не входит в Шенген; вступление ожидается в 2027
-                    году. Что это значит для виз и сроков подачи — в нашем{" "}
-                    <Link
-                      href={`/${locale}/schengen-cyprus-2026`}
-                      className="font-semibold text-brand-navy underline decoration-brand-gold underline-offset-2 hover:text-brand-gold"
-                    >
-                      гиде «Кипр в Шенгене?»
-                    </Link>
-                    .
-                  </>
-                ) : (
-                  <>
-                    Cyprus is not in Schengen yet; it now expects to join in
-                    2027. What that means for visas and timelines is in our{" "}
-                    <Link
-                      href={`/${locale}/schengen-cyprus-2026`}
-                      className="font-semibold text-brand-navy underline decoration-brand-gold underline-offset-2 hover:text-brand-gold"
-                    >
-                      &ldquo;Is Cyprus in Schengen?&rdquo; guide
-                    </Link>
-                    .
-                  </>
-                )}
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -332,6 +298,43 @@ export default async function VisaServicesPage({
                 </div>
               </div>
             ))}
+          </div>
+
+          {/* Phase 7 — in-body contextual link from a high-authority page
+              (visa-services has 41 internal inbound links) into the
+              Schengen 2026 cluster. Sits under the Schengen card, the last
+              in the list; tests/seo-link-graph.test.js requires the link. */}
+          <div className="mt-6 p-5 rounded-xl border border-brand-gold/30 bg-brand-gold/5">
+            <p className="text-brand-navy text-base leading-relaxed">
+              <strong className="font-semibold">
+                {locale === "ru" ? "Кипр и Шенген: " : "Cyprus and Schengen: "}
+              </strong>
+              {locale === "ru" ? (
+                <>
+                  Кипр пока не входит в Шенген; вступление ожидается в 2027
+                  году. Что это значит для виз и сроков подачи — в нашем{" "}
+                  <Link
+                    href={`/${locale}/schengen-cyprus-2026`}
+                    className="font-semibold text-brand-navy underline decoration-brand-gold underline-offset-2 hover:text-brand-gold"
+                  >
+                    гиде «Кипр в Шенгене?»
+                  </Link>
+                  .
+                </>
+              ) : (
+                <>
+                  Cyprus is not in Schengen yet; it now expects to join in
+                  2027. What that means for visas and timelines is in our{" "}
+                  <Link
+                    href={`/${locale}/schengen-cyprus-2026`}
+                    className="font-semibold text-brand-navy underline decoration-brand-gold underline-offset-2 hover:text-brand-gold"
+                  >
+                    &ldquo;Is Cyprus in Schengen?&rdquo; guide
+                  </Link>
+                  .
+                </>
+              )}
+            </p>
           </div>
         </div>
       </section>
@@ -486,7 +489,7 @@ export default async function VisaServicesPage({
         enSlug="digital-nomads-cyprus-guide"
         ruSlug="digital-nomady-kipr-gid"
       />
-      <RelatedArticles locale={locale} tags={["visa", "schengen", "digital-nomad"]} />
+      <RelatedArticles locale={locale} tags={["visa", "виза", "uk", "великобритания", "eta", "digital-nomad", "цифровые кочевники", "schengen"]} />
       <ServicesCrossLinks locale={locale} include={["corporate", "luxury"]} />
 
       {/* WhatsApp CTA */}
