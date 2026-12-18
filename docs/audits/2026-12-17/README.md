@@ -44,6 +44,13 @@ merged on the owner's instruction and deployed. Reading the production
 deployment to confirm the removal may have created another temporary share
 link.
 
+**Update, 18 December 2026.** The first article from the content plan, a
+guide to the UK ETA for Cyprus residents in English and Russian, was merged
+on the owner's instruction (pull request 325) and deployed. The sitemap now
+has 114 pages. At the owner's request the two new pages and the two blog
+index pages were submitted to IndexNow and accepted (HTTP 200 OK); see
+`05-ai-search-and-structured-data.md`, section 7.
+
 **Repository visibility, 17 December 2026.** The owner left this choice to
 the audit, on the condition that nothing breaks. The repository stays
 public (section 19, item 2). The full commit history was scanned for
@@ -587,7 +594,8 @@ P0 = fix now, P1 = this month, P2 = within 90 days, P3 = later.
 - Commission the Russian legal translations; update the privacy policy.
 - Confirm or reject the unconfirmed services.
 - Start the weekly enquiry log (source, service, qualified, booked).
-- Publish the first four articles from the content plan.
+- Publish the first four articles from the content plan. **One done:** the
+  UK ETA guide went live on 18 December 2026 (pull request 325).
 
 ### Next 60 days
 
