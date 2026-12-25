@@ -23,7 +23,7 @@ export const PAGE_LAST_MODIFIED: Readonly<Record<string, LastModified>> = {
   "/corporate-travel": "2026-12-12",
   "/luxury-travel": "2026-12-12",
   "/vip-services": "2026-12-12",
-  "/visa-services": "2026-12-18",
+  "/visa-services": "2026-12-25",
   "/services": "2026-12-12",
   "/hotel-reservations": "2026-11-01",
   "/cruises": "2026-12-12",
