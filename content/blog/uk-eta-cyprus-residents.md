@@ -1,7 +1,7 @@
 ---
 title: "UK ETA for Cyprus Residents: Who Needs One, the £20 Fee, How to Apply"
 seoTitle: "UK ETA from Cyprus: Who Needs One, £20 Fee, How to Apply"
-description: "From Cyprus to the UK: Cypriot and other EU citizens need a £20 ETA and a passport. Russian, Ukrainian and many other residents need a visitor visa."
+description: "Cyprus to the UK: Cypriot and other EU citizens (except Irish) need a £20 ETA and a passport. Russian, Ukrainian and many other residents need a visitor visa."
 date: "2026-12-18"
 dateModified: "2026-12-18"
 author: "Nontari Kalaitsidis"
