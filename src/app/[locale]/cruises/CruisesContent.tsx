@@ -69,15 +69,15 @@ const destinations = [
 ] as const;
 
 const destinationImages: Record<(typeof destinations)[number], string> = {
-  caribbean: "/images/destinations/caribbean.jpg",
-  med: "/images/destinations/med.jpg",
-  alaska: "/images/destinations/alaska.jpg",
-  northern: "/images/destinations/northern.jpg",
-  asia: "/images/destinations/asia.jpg",
-  australia: "/images/destinations/australia.jpg",
+  caribbean: "/images/destinations/nassau-cruise-port.jpg",
+  med: "/images/destinations/portofino-harbour.jpg",
+  alaska: "/images/destinations/alaska-tracy-arm-fjord.jpg",
+  northern: "/images/destinations/geiranger-fjord-cruise-ship.jpg",
+  asia: "/images/destinations/hong-kong-island-harbour.jpg",
+  australia: "/images/destinations/sydney-harbour-opera-house.jpg",
   southAmerica: "/images/destinations/south-america.jpg",
-  middleEast: "/images/destinations/middle-east.jpg",
-  worldCruises: "/images/destinations/world-cruises.jpg",
+  middleEast: "/images/destinations/muscat-mutrah-bay.jpg",
+  worldCruises: "/images/destinations/ocean-voyage-cruise-ship.jpg",
 };
 
 // Checked 23 Oct 2026 against the lines' own announcements and trade press
@@ -237,11 +237,11 @@ export default function CruisesContent({ locale }: { locale: string }) {
       {/* ============================================================ */}
       <section className="relative bg-brand-navy text-white min-h-[380px] flex items-center overflow-hidden">
         <Image
-          src="/images/services/cruises.jpg"
+          src="/images/services/cruise-ship-open-sea.jpg"
           alt={t("heroImageAlt")}
           fill
           priority
-          className="object-cover"
+          className="object-cover object-[72%_center]"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-black/55" />
@@ -433,7 +433,7 @@ export default function CruisesContent({ locale }: { locale: string }) {
                 <div className="aspect-[16/10] relative overflow-hidden">
                   <Image
                     src={destinationImages[dest]}
-                    alt={t(`${dest}Title`)}
+                    alt={t(`${dest}ImageAlt`)}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

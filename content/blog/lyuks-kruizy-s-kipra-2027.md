@@ -8,6 +8,7 @@ author: "Maro Kokkinou"
 slug: "lyuks-kruizy-s-kipra-2027"
 translationSlug: "luxury-cruises-from-cyprus-2027"
 image: "/images/blog/luxury-cruises-2027.jpg"
+imageAlt: "Круизный лайнер в море на закате"
 category: "cruises"
 tags:
   - "люкс"

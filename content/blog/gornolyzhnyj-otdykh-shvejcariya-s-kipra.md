@@ -8,6 +8,7 @@ author: "Maro Kokkinou"
 slug: "gornolyzhnyj-otdykh-shvejcariya-s-kipra"
 translationSlug: "switzerland-ski-holidays-from-cyprus"
 image: "/images/blog/switzerland-ski-holidays-from-cyprus.jpg"
+imageAlt: "Заснеженный Маттерхорн на фоне голубого неба, Швейцария"
 category: "luxury"
 tags:
   - "горные лыжи"

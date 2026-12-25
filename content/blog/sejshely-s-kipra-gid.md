@@ -8,6 +8,7 @@ author: "Maro Kokkinou"
 slug: "sejshely-s-kipra-gid"
 translationSlug: "seychelles-from-cyprus-guide"
 image: "/images/blog/seychelles-from-cyprus-guide.jpg"
+imageAlt: "Гранитные валуны у бирюзового моря, вдали парусная лодка"
 category: "luxury"
 tags:
   - "сейшелы"

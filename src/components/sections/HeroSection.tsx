@@ -76,7 +76,7 @@ export default function HeroSection() {
       {/* Background image — always visible, acts as poster on mobile */}
       <div className="absolute inset-0 -z-20">
         <Image
-          src="/images/hero-bg.jpg"
+          src="/images/home/akamas-coast-cyprus-aerial.jpg"
           alt={t("heroImageAlt")}
           fill
           sizes="100vw"
@@ -97,7 +97,7 @@ export default function HeroSection() {
           muted
           playsInline
           preload="metadata"
-          poster="/images/hero-bg.jpg"
+          poster="/images/home/akamas-coast-cyprus-aerial.jpg"
           aria-hidden="true"
           onError={handleVideoError}
         >
@@ -144,7 +144,7 @@ export default function HeroSection() {
           muted
           playsInline
           preload="metadata"
-          poster="/images/hero-bg.jpg"
+          poster="/images/home/akamas-coast-cyprus-aerial.jpg"
           aria-hidden="true"
           onError={handleVideoError}
         >

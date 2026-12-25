@@ -6,7 +6,8 @@ dateModified: "2026-10-26"
 author: "Nontari Kalaitsidis"
 slug: "limassol-corporate-retreat-guide"
 translationSlug: "korporativnyj-retrit-v-limassole"
-image: "/images/blog/limassol-corporate-retreat.jpg"
+image: "/images/blog/team-workshop-conference-room.jpg"
+imageAlt: "Team around a long conference table watching a colleague at a whiteboard"
 category: "corporate-travel"
 tags:
   - corporate-retreat

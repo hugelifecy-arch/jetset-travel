@@ -7,6 +7,7 @@ author: "Maro Kokkinou"
 slug: "lyuks-puteshestviya-s-kipra-2026-gid"
 translationSlug: "luxury-travel-cyprus-2026-guide"
 image: "/images/blog/luxury-travel-cyprus-2026.jpg"
+imageAlt: "Моторная яхта идёт вдоль лесистого берега"
 category: "luxury"
 tags:
   - люкс

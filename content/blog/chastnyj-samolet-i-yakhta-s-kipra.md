@@ -7,6 +7,7 @@ author: "Maro Kokkinou"
 slug: "chastnyj-samolet-i-yakhta-s-kipra"
 translationSlug: "private-jet-yacht-charter-cyprus"
 image: "/images/blog/private-jet-charter-cyprus.jpg"
+imageAlt: "Белый частный самолёт на стоянке аэродрома"
 category: "luxury"
 tags:
   - "люкс"

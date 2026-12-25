@@ -8,6 +8,7 @@ author: "Nontari Kalaitsidis"
 slug: "uk-eta-cyprus-residents"
 translationSlug: "eta-velikobritaniya-dlya-zhitelej-kipra"
 image: "/images/blog/uk-eta-cyprus-residents.jpg"
+imageAlt: "Westminster Bridge, the Houses of Parliament and Big Ben in London"
 category: "visas-guides"
 tags:
   - visa

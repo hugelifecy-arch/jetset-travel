@@ -7,7 +7,8 @@ dateModified: "2026-10-26"
 author: "Maro Kokkinou"
 slug: "travel-agency-paphos-guide"
 translationSlug: "kak-vybrat-turagenstvo-pafos"
-image: "/images/blog/travel-agency-paphos-guide.jpg"
+image: "/images/blog/paphos-castle-sunset.jpg"
+imageAlt: "Paphos Castle on the harbour rocks at sunset, Cyprus"
 category: "cyprus"
 tags:
   - paphos

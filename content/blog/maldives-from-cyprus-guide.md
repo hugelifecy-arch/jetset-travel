@@ -8,6 +8,7 @@ author: "Maro Kokkinou"
 slug: "maldives-from-cyprus-guide"
 translationSlug: "maldivy-s-kipra-gid"
 image: "/images/blog/maldives-from-cyprus-guide.jpg"
+imageAlt: "Sandy island and turquoise lagoon from the air"
 category: "luxury"
 tags:
   - "maldives"
