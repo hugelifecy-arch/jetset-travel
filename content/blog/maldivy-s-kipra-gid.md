@@ -8,6 +8,7 @@ author: "Maro Kokkinou"
 slug: "maldivy-s-kipra-gid"
 translationSlug: "maldives-from-cyprus-guide"
 image: "/images/blog/maldives-from-cyprus-guide.jpg"
+imageAlt: "Песчаный остров и бирюзовая лагуна с воздуха"
 category: "luxury"
 tags:
   - "мальдивы"

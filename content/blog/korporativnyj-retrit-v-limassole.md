@@ -5,7 +5,8 @@ date: "2026-03-16"
 dateModified: "2026-10-26"
 author: "Nontari Kalaitsidis"
 slug: "korporativnyj-retrit-v-limassole"
-image: "/images/blog/limassol-corporate-retreat.jpg"
+image: "/images/blog/team-workshop-conference-room.jpg"
+imageAlt: "Команда за длинным столом переговоров слушает коллегу у доски"
 category: "corporate-travel"
 tags:
   - корпоративный ретрит

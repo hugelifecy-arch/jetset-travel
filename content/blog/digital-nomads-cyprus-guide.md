@@ -6,7 +6,8 @@ dateModified: "2026-10-23"
 author: "Maro Kokkinou"
 slug: "digital-nomads-cyprus-guide"
 translationSlug: "digital-nomady-kipr-gid"
-image: "/images/blog/digital-nomads-cyprus.jpg"
+image: "/images/blog/remote-work-garden-terrace.jpg"
+imageAlt: "Woman working on a laptop on a terrace above a garden with palm trees"
 category: "visas-guides"
 tags:
   - digital-nomad

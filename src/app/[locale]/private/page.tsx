@@ -86,7 +86,7 @@ export default async function PrivateClientsPage({
       {/* Hero — dusk skyline, darkened and desaturated to a quiet backdrop */}
       <section className="relative overflow-hidden bg-brand-dark">
         <Image
-          src="/images/luxury/dubai.jpg"
+          src="/images/private/zermatt-dusk.jpg"
           alt=""
           fill
           priority
@@ -256,7 +256,7 @@ export default async function PrivateClientsPage({
         className="relative h-40 overflow-hidden border-t border-white/10 md:h-56"
       >
         <Image
-          src="/images/destinations/med.jpg"
+          src="/images/private/portofino-coast-villas.jpg"
           alt=""
           fill
           loading="lazy"

@@ -7,7 +7,8 @@ dateModified: "2026-10-26"
 author: "Maro Kokkinou"
 slug: "kak-vybrat-turagenstvo-pafos"
 translationSlug: "travel-agency-paphos-guide"
-image: "/images/blog/travel-agency-paphos-guide.jpg"
+image: "/images/blog/paphos-castle-sunset.jpg"
+imageAlt: "Пафосский замок на камнях у гавани на закате, Кипр"
 category: "cyprus"
 tags:
   - пафос

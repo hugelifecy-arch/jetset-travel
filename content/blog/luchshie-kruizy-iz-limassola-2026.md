@@ -7,7 +7,8 @@ dateModified: "2026-11-01"
 author: "Maro Kokkinou"
 slug: "luchshie-kruizy-iz-limassola-2026"
 translationSlug: "cruises-from-limassol-2026"
-image: "/images/blog/cruises-limassol-2026.jpg"
+image: "/images/blog/limassol-marina-sunset.jpg"
+imageAlt: "Лимассольская марина и побережье на закате, вид со стороны моря"
 category: "cruises"
 tags:
   - круизы

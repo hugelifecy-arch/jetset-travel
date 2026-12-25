@@ -8,6 +8,7 @@ author: "Maro Kokkinou"
 slug: "best-time-visit-cyprus-monthly-guide"
 translationSlug: "luchshee-vremya-dlya-poseshcheniya-kipra"
 image: "/images/blog/best-time-cyprus-paphos-coast.jpg"
+imageAlt: "Rocky shore and clear turquoise water"
 category: "cyprus"
 tags:
   - cyprus

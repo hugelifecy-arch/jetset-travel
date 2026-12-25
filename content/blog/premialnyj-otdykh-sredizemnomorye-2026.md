@@ -6,7 +6,8 @@ dateModified: "2026-10-23"
 author: "Maro Kokkinou"
 slug: "premialnyj-otdykh-sredizemnomorye-2026"
 translationSlug: "luxury-mediterranean-destinations-2026"
-image: "/images/blog/luxury-mediterranean-2026.jpg"
+image: "/images/blog/positano-evening.jpg"
+imageAlt: "Позитано на Амальфитанском побережье в сумерках, Италия"
 category: "luxury"
 tags:
   - люкс

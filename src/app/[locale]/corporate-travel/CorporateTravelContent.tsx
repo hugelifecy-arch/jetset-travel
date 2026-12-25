@@ -177,11 +177,11 @@ export default function CorporateTravelContent() {
       {/* Hero */}
       <section className="relative bg-brand-navy text-white min-h-[380px] flex items-center overflow-hidden">
         <Image
-          src="/images/services/corporate.jpg"
+          src="/images/services/corporate-airport-terminal-travellers.jpg"
           alt={t("heroImageAlt")}
           fill
           priority
-          className="object-cover"
+          className="object-cover object-[88%_center]"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-black/55" />

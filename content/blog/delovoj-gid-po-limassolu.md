@@ -5,7 +5,8 @@ date: "2026-03-16"
 dateModified: "2026-10-26"
 author: "Nontari Kalaitsidis"
 slug: "delovoj-gid-po-limassolu"
-image: "/images/blog/business-guide-limassol.jpg"
+image: "/images/blog/limassol-marina-aerial.jpg"
+imageAlt: "Лимассольская марина и городская набережная с воздуха, Кипр"
 category: "corporate-travel"
 tags:
   - лимассол

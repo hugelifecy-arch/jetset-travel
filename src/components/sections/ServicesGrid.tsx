@@ -14,31 +14,31 @@ const serviceItems = [
     icon: Plane,
     titleKey: "flights",
     href: { en: "/flight-tickets-cyprus", ru: "/aviabilety-kipr" },
-    image: "/images/services/flights.jpg",
+    image: "/images/blog/corporate-travel-cyprus-2026.jpg",
   },
   {
     icon: Building2,
     titleKey: "hotels",
     href: { en: "/hotel-reservations", ru: "/hotel-reservations" },
-    image: "/images/services/hotels.jpg",
+    image: "/images/services/hotel-reception-guest-arrival.jpg",
   },
   {
     icon: FileCheck,
     titleKey: "visa",
     href: { en: "/visa-services", ru: "/visa-services" },
-    image: "/images/services/visa.jpg",
+    image: "/images/services/visa-passport-documents.jpg",
   },
   {
     icon: Palmtree,
     titleKey: "luxury",
     href: { en: "/luxury-travel", ru: "/luxury-travel" },
-    image: "/images/services/luxury.jpg",
+    image: "/images/services/luxury-cliffside-pool-dusk.jpg",
   },
   {
     icon: Briefcase,
     titleKey: "corporate",
     href: { en: "/corporate-travel", ru: "/corporate-travel" },
-    image: "/images/services/corporate.jpg",
+    image: "/images/services/corporate-airport-terminal-travellers.jpg",
   },
 ] as const;
 

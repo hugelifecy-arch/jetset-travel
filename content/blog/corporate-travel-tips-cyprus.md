@@ -6,7 +6,8 @@ dateModified: "2026-10-26"
 author: "Nontari Kalaitsidis"
 slug: "corporate-travel-tips-cyprus"
 translationSlug: "korporativnye-komandirovki-kipr-gid"
-image: "/images/blog/corporate-travel-tips.jpg"
+image: "/images/blog/airport-window-laptop-dawn.jpg"
+imageAlt: "Traveller working on a laptop by an airport window at dawn"
 category: "corporate-travel"
 tags:
   - corporate
