@@ -6,7 +6,8 @@ dateModified: "2026-10-26"
 author: "Nontari Kalaitsidis"
 slug: "business-travelers-guide-limassol"
 translationSlug: "delovoj-gid-po-limassolu"
-image: "/images/blog/business-guide-limassol.jpg"
+image: "/images/blog/limassol-marina-aerial.jpg"
+imageAlt: "Limassol Marina and the city seafront from the air, Cyprus"
 category: "corporate-travel"
 tags:
   - limassol

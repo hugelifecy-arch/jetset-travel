@@ -201,7 +201,7 @@ export default async function VisaServicesPage({
       {/* Hero */}
       <section className="relative bg-brand-navy text-white min-h-[320px] sm:min-h-[380px] flex items-center overflow-hidden">
         <Image
-          src="/images/services/visa.jpg"
+          src="/images/services/visa-passport-documents.jpg"
           alt={t("heroImageAlt")}
           fill
           priority

@@ -7,6 +7,7 @@ author: "Maro Kokkinou"
 slug: "luxury-travel-cyprus-2026-guide"
 translationSlug: "lyuks-puteshestviya-s-kipra-2026-gid"
 image: "/images/blog/luxury-travel-cyprus-2026.jpg"
+imageAlt: "Motor yacht cruising along a wooded coast"
 category: "luxury"
 tags:
   - luxury

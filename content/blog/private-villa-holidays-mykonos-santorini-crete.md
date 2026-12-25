@@ -7,7 +7,8 @@ dateModified: "2026-10-23"
 author: "Maro Kokkinou"
 slug: "private-villa-holidays-mykonos-santorini-crete"
 translationSlug: "villy-mikonos-santorini-krit-s-kipra"
-image: "/images/blog/private-villas-greek-islands.jpg"
+image: "/images/blog/mykonos-villa-pool.jpg"
+imageAlt: "White houses with bougainvillea and a pool in Ornos, Mykonos, Greece"
 category: "luxury"
 tags:
   - luxury

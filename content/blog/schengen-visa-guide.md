@@ -6,7 +6,8 @@ dateModified: "2026-11-01"
 author: "Nontari Kalaitsidis"
 slug: "schengen-visa-guide-cyprus-residents"
 translationSlug: "shengenskaya-viza-dlya-zhitelej-kipra"
-image: "/images/blog/schengen-visa-guide.jpg"
+image: "/images/blog/document-review-meeting.jpg"
+imageAlt: "Two people going through printed documents together at a table"
 category: "visas-guides"
 tags:
   - visas

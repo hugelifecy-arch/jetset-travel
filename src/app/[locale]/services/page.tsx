@@ -137,7 +137,7 @@ export default async function ServicesPage({
             <div className="flex-1 w-full hidden md:block">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
                 <Image
-                  src="/images/services/flights.jpg"
+                  src="/images/blog/corporate-travel-cyprus-2026.jpg"
                   alt={t("flightsImageAlt")}
                   fill
                   loading="lazy"
@@ -194,7 +194,7 @@ export default async function ServicesPage({
             <div className="flex-1 w-full hidden md:block">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
                 <Image
-                  src="/images/services/hotels.jpg"
+                  src="/images/services/hotel-reception-guest-arrival.jpg"
                   alt={t("hotelsImageAlt")}
                   fill
                   loading="lazy"
@@ -242,7 +242,7 @@ export default async function ServicesPage({
             <div className="flex-1 w-full hidden md:block">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
                 <Image
-                  src="/images/services/visa.jpg"
+                  src="/images/services/visa-passport-documents.jpg"
                   alt={t("visasImageAlt")}
                   fill
                   loading="lazy"
@@ -299,7 +299,7 @@ export default async function ServicesPage({
             <div className="flex-1 w-full hidden md:block">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
                 <Image
-                  src="/images/services/luxury.jpg"
+                  src="/images/services/luxury-cliffside-pool-dusk.jpg"
                   alt={t("luxuryImageAlt")}
                   fill
                   loading="lazy"
@@ -365,7 +365,7 @@ export default async function ServicesPage({
             <div className="flex-1 w-full hidden md:block">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
                 <Image
-                  src="/images/services/corporate.jpg"
+                  src="/images/services/corporate-airport-terminal-travellers.jpg"
                   alt={t("corporateImageAlt")}
                   fill
                   loading="lazy"

@@ -84,14 +84,14 @@ export default async function LuxuryTravelPage({
       title: t("listenTitle"),
       description: t("listenDesc"),
       align: "left" as const,
-      image: "/images/luxury/listen.jpg",
+      image: "/images/luxury/travel-consultation.jpg",
       imageAlt: t("listenImageAlt"),
     },
     {
       title: t("accessTitle"),
       description: t("accessDesc"),
       align: "right" as const,
-      image: "/images/luxury/access.jpg",
+      image: "/images/luxury/lounge-service-guest.jpg",
       imageAlt: t("accessImageAlt"),
     },
   ];
@@ -134,7 +134,7 @@ export default async function LuxuryTravelPage({
       name: t("swissAlpsName"),
       tagline: t("swissAlpsTagline"),
       description: t("swissAlpsDesc"),
-      image: "/images/luxury/swiss-alps.jpg",
+      image: "/images/luxury/zermatt-matterhorn-village.jpg",
       imageAlt: t("swissAlpsImageAlt"),
       slug: "swiss-alps",
     },
@@ -142,7 +142,7 @@ export default async function LuxuryTravelPage({
       name: t("seychellesName"),
       tagline: t("seychellesTagline"),
       description: t("seychellesDesc"),
-      image: "/images/luxury/seychelles.jpg",
+      image: "/images/luxury/seychelles-la-digue-boulders.jpg",
       imageAlt: t("seychellesImageAlt"),
       slug: "seychelles",
     },
@@ -161,7 +161,7 @@ export default async function LuxuryTravelPage({
       {/* Full-width Hero */}
       <section className="relative bg-brand-navy text-white min-h-[320px] sm:min-h-[400px] flex items-center overflow-hidden">
         <Image
-          src="/images/services/luxury.jpg"
+          src="/images/services/luxury-cliffside-pool-dusk.jpg"
           alt={t("heroImageAlt")}
           fill
           priority
@@ -263,7 +263,7 @@ export default async function LuxuryTravelPage({
                     width={1200}
                     height={800}
                     loading="lazy"
-                    className="w-full h-auto object-cover"
+                    className="aspect-[3/2] w-full object-cover"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 </div>
@@ -405,7 +405,7 @@ export default async function LuxuryTravelPage({
                     width={1200}
                     height={750}
                     loading="lazy"
-                    className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="aspect-[16/10] w-full object-cover group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   <div className="absolute bottom-3 right-3 bg-brand-navy/80 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full">

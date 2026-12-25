@@ -7,7 +7,8 @@ dateModified: "2026-10-23"
 author: "Nontari Kalaitsidis"
 slug: "travel-insurance-cyprus-visitors-guide"
 translationSlug: "strakhovka-dlya-poezdki-na-kipr-2026"
-image: "/images/blog/travel-insurance-cyprus-2026.jpg"
+image: "/images/blog/suitcases-baggage-belt.jpg"
+imageAlt: "Suitcases on an airport baggage belt"
 category: "visas-guides"
 tags:
   - insurance

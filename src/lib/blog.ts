@@ -15,6 +15,13 @@ export const BLOG_CATEGORIES = [
 
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
 
+/**
+ * Pixel size of every blog cover file. Declared in og:image and BlogPosting,
+ * so tests/blog-cover-images.test.js checks each file against it.
+ */
+export const BLOG_COVER_WIDTH = 1600;
+export const BLOG_COVER_HEIGHT = 900;
+
 export interface BlogPostFrontmatter {
   /** Article headline: the H1, BlogPosting headline and breadcrumb label. */
   title: string;
@@ -31,7 +38,15 @@ export interface BlogPostFrontmatter {
   dateModified?: string;
   author: string;
   slug: string;
+  /** Cover photo in public/. Must be BLOG_COVER_WIDTH x BLOG_COVER_HEIGHT. */
   image: string;
+  /**
+   * Optional description of what the cover photo shows, in the post's own
+   * language. Used on the article page and in the social image tags; falls
+   * back to `title`. Name a place only when the photo's location is verified
+   * (docs/image-sources.md).
+   */
+  imageAlt?: string;
   category: BlogCategory;
   tags: string[];
   locale: string;

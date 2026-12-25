@@ -6,7 +6,8 @@ dateModified: "2026-12-17"
 author: "Nontari Kalaitsidis"
 slug: "cyprus-schengen-2026-business-travel"
 translationSlug: "kipr-v-shengene-2026-delovye-poezdki"
-image: "/images/blog/cyprus-schengen-2026.jpg"
+image: "/images/blog/airport-passport-control-sign.jpg"
+imageAlt: "Passport control sign for EU, EEA and Swiss citizens at a European airport"
 category: "corporate-travel"
 tags:
   - schengen

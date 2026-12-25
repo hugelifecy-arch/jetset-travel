@@ -166,11 +166,11 @@ export default async function HotelReservationsPage({
       {/* Hero */}
       <section className="relative bg-brand-navy text-white min-h-[320px] sm:min-h-[380px] flex items-center overflow-hidden">
         <Image
-          src="/images/services/hotels.jpg"
+          src="/images/services/hotel-reception-guest-arrival.jpg"
           alt={t("heroImageAlt")}
           fill
           priority
-          className="object-cover"
+          className="object-cover object-[35%_center]"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-black/55" />

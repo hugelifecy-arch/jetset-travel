@@ -6,7 +6,8 @@ dateModified: "2026-10-23"
 author: "Maro Kokkinou"
 slug: "luxury-mediterranean-destinations-2026"
 translationSlug: "premialnyj-otdykh-sredizemnomorye-2026"
-image: "/images/blog/luxury-mediterranean-2026.jpg"
+image: "/images/blog/positano-evening.jpg"
+imageAlt: "Positano on the Amalfi Coast at dusk, Italy"
 category: "luxury"
 tags:
   - luxury
