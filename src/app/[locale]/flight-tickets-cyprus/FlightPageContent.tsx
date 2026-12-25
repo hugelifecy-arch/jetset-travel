@@ -46,7 +46,6 @@ export default async function FlightPageContent({
     "lcaRoute2",
     "lcaRoute3",
     "lcaRoute4",
-    "lcaRoute5",
     "lcaRoute6",
     "lcaRoute7",
     "lcaRoute8",

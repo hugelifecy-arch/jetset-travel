@@ -93,11 +93,6 @@ export default async function VisaServicesPage({
       processing: t("chinaTime"),
     },
     {
-      flag: "🇷🇺",
-      country: t("russia"),
-      processing: t("russiaTime"),
-    },
-    {
       flag: "🇯🇵",
       country: t("japan"),
       processing: t("japanTime"),
@@ -124,11 +119,6 @@ export default async function VisaServicesPage({
       icon: Globe,
       title: t("uaeVisaTitle"),
       description: t("uaeVisaDesc"),
-    },
-    {
-      icon: Globe,
-      title: t("russiaVisaTitle"),
-      description: t("russiaVisaDesc"),
     },
     {
       icon: Globe,

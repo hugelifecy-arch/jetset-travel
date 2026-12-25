@@ -96,7 +96,6 @@ export default async function HotelReservationsPage({
     t("dest2"),
     t("dest3"),
     t("dest4"),
-    t("dest5"),
     t("dest6"),
     t("dest7"),
     t("dest8"),
