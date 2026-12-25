@@ -46,7 +46,9 @@ export default function TrustSection() {
             className="reveal-right grid grid-cols-2 gap-4 sm:gap-6"
           >
             {/* Below 360px: slimmer sides and a smaller label, so the Russian
-                "Удовлетворённость" stays inside its card. */}
+                "Удовлетворённость" stays inside its card. Up to 393px the word is
+                still wider than its column: flex justify-center keeps it centred,
+                text-center alone would let it stick out on the right only. */}
             {stats.map((stat) => (
               <div
                 key={stat.labelKey}
@@ -55,7 +57,7 @@ export default function TrustSection() {
                 <p className="font-display text-3xl font-bold text-brand-gold-ink sm:text-4xl">
                   {t(stat.valueKey)}
                 </p>
-                <p className="mt-2 text-sm max-[360px]:text-xs font-medium text-brand-navy/70">
+                <p className="mt-2 flex justify-center text-sm max-[360px]:text-xs font-medium text-brand-navy/70">
                   {t(stat.labelKey)}
                 </p>
                 {"contextKey" in stat && stat.contextKey && (

@@ -4,7 +4,8 @@
  * What this guards against: a word that is wider than its column cannot wrap.
  * "Конфиденциальность" in a heading on /ru/private made the page scroll
  * sideways on screens below 329 px, and "Удовлетворённость" on the home page
- * ran out of its card and was cut off at the edge of the screen.
+ * ran out of its card and was cut off at the edge of the screen. From 360 to
+ * 393 px that word fits its card, but sat off-centre.
  *
  * There is no browser here, so the width is worked out from the longest word:
  * characters times the average width measured in Chromium, rounded up. If this
@@ -34,17 +35,19 @@ const HEADING_CHAR = 0.62;
 /** Inter, medium weight. */
 const LABEL_CHAR = 0.59;
 
-/** The value that applies at 320 px: "max-[360px]:text-2xl" wins over "text-3xl". */
-function at320(classes, pattern) {
+/** The value on a screen of this width: below 360 px "max-[360px]:text-2xl" wins over "text-3xl". */
+function valueAt(screen, classes, pattern) {
   const all = classes.split(/\s+/);
-  const narrow = all.filter((name) => Number(name.match(/^max-\[(\d+)px\]:/)?.[1]) > SCREEN);
+  const narrow = all.filter((name) => Number(name.match(/^max-\[(\d+)px\]:/)?.[1]) > screen);
   const match = [...narrow.map((name) => name.split("]:")[1]), ...all].map((name) => name.match(pattern)).find(Boolean);
   assert.ok(match, `nothing matches ${pattern} in "${classes}": update tests/narrow-screen-words.test.js`);
   return match[1];
 }
 
-const fontSize = (classes) => FONT_SIZE[at320(classes, /^text-(xs|sm|base|lg|\d?xl)$/)];
-const sidePadding = (classes) => 4 * Number(at320(classes, /^px?-([\d.]+)$/));
+const fontSize = (screen, classes) => FONT_SIZE[valueAt(screen, classes, /^text-(xs|sm|base|lg|\d?xl)$/)];
+const sidePadding = (screen, classes) => 4 * Number(valueAt(screen, classes, /^px?-([\d.]+)$/));
+/** One of two cards side by side, between its borders: page padding, 16 px gap, 1 px borders. */
+const cardInside = (screen) => (screen - 2 * 16 - 16) / 2 - 2;
 
 function assertFits(text, charWidth, size, column) {
   const word = text.split(/\s+/).reduce((a, b) => (b.length > a.length ? b : a));
@@ -68,15 +71,22 @@ describe("words fit a 320 px wide screen", () => {
   for (const [locale, texts] of Object.entries(messages)) {
     it(`${locale}: headings of the private clients page`, () => {
       for (const [, classes, key] of headings) {
-        assertFits(texts.privatePage[key], HEADING_CHAR, fontSize(classes), COLUMN);
+        assertFits(texts.privatePage[key], HEADING_CHAR, fontSize(SCREEN, classes), COLUMN);
       }
     });
 
     it(`${locale}: labels in the figures cards on the home page`, () => {
       assert.ok(card && label && labelKeys.length === 4, "cards not found: update tests/narrow-screen-words.test.js");
       assert.match(trust, /\bgrid grid-cols-2 gap-4\b/);
-      const inside = (COLUMN - 16) / 2 - 2 - 2 * sidePadding(card); // two cards, 16 px gap, 1 px borders
-      for (const key of labelKeys) assertFits(texts.trust[key], LABEL_CHAR, fontSize(label), inside);
+      const column = cardInside(SCREEN) - 2 * sidePadding(SCREEN, card);
+      for (const key of labelKeys) assertFits(texts.trust[key], LABEL_CHAR, fontSize(SCREEN, label), column);
     });
   }
+
+  it("from 360 px up a label may be wider than its column, but is centred inside its card", () => {
+    for (const { trust: texts } of Object.values(messages)) {
+      for (const key of labelKeys) assertFits(texts[key], LABEL_CHAR, fontSize(360, label), cardInside(360));
+    }
+    assert.match(label, /(^| )flex justify-center( |$)/, "with text-center alone a wide word sticks out on the right only");
+  });
 });
