@@ -98,6 +98,18 @@ try {
   }
   await check(server, "private-enquiry", payload("private_enquiry", { contactMethod: "whatsapp", phone: "" }), 400);
   await check(server, "contact", payload("contact", { email: "reply-fails@example.invalid" }), 200);
+  // The contact page with only the required fields filled in: a radio group
+  // nobody touched arrives as null, and must not block the enquiry.
+  writeFileSync(recordFile, "");
+  const requiredOnly = payload("contact", {
+    companyName: "", travelType: "", contactMethod: null, message: "", website: "", locale: "en",
+  });
+  await check(server, "contact", requiredOnly, 200);
+  await check(server, "contact", { ...requiredOnly, contactMethod: "whatsapp" }, 200);
+  const [noMethod, withMethod] = recorded().filter((mail) => mail.to === "office@example.invalid");
+  assert.ok(noMethod && !noMethod.html.includes("Preferred Contact"), "contact method row shown without a choice");
+  assert.ok(withMethod?.html.includes("Preferred Contact"), "staff email missing the chosen contact method");
+  checks++;
   // Audit F-11: RU submissions get a Russian acknowledgement whose replies go to the office.
   writeFileSync(recordFile, "");
   await check(server, "contact", payload("contact", { locale: "ru" }), 200);

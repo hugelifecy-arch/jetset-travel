@@ -15,7 +15,8 @@ function createContactSchema(t: Translate) {
     phone: z.string().min(8, t("phoneRequired")),
     companyName: z.string().optional(),
     travelType: z.string().optional(),
-    contactMethod: z.string().optional(),
+    // null when no radio button was chosen (react-hook-form), so not .optional().
+    contactMethod: z.string().nullish(),
     message: z.string().optional(),
   });
 }
