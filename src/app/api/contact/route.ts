@@ -26,7 +26,7 @@ const contactSchema = z.object({
   travelers: z.string().max(50).optional(),
   urgency: z.string().max(50).optional(),
   budget: z.string().max(50).optional(),
-  contactMethod: z.string().max(50).optional(),
+  contactMethod: z.string().max(50).nullish(),
   dates: z.string().max(200).optional(),
 });
 
