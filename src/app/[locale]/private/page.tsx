@@ -132,7 +132,10 @@ export default async function PrivateClientsPage({
       {/* Discretion — three pillars */}
       <section className="border-t border-white/10">
         <div className="mx-auto max-w-5xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
-          <h2 className="font-display text-3xl sm:text-4xl">
+          {/* Smaller below 360px: at text-3xl the Russian "Конфиденциальность"
+              does not fit a 320px screen (it is wider still in Android's
+              fallback serif) and the page scrolled sideways. */}
+          <h2 className="font-display text-3xl max-[360px]:text-2xl sm:text-4xl">
             {t("discretionTitle")}
           </h2>
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/60">
