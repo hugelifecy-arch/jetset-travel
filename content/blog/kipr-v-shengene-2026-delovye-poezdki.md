@@ -5,7 +5,8 @@ date: "2026-03-02"
 dateModified: "2026-12-17"
 author: "Nontari Kalaitsidis"
 slug: "kipr-v-shengene-2026-delovye-poezdki"
-image: "/images/blog/cyprus-schengen-2026.jpg"
+image: "/images/blog/airport-passport-control-sign.jpg"
+imageAlt: "Указатель паспортного контроля для граждан ЕС, ЕЭЗ и Швейцарии в европейском аэропорту"
 category: "corporate-travel"
 tags:
   - шенген

@@ -6,7 +6,8 @@ dateModified: "2026-10-23"
 author: "Maro Kokkinou"
 slug: "digital-nomady-kipr-gid"
 translationSlug: "digital-nomads-cyprus-guide"
-image: "/images/blog/digital-nomads-cyprus.jpg"
+image: "/images/blog/remote-work-garden-terrace.jpg"
+imageAlt: "Женщина работает за ноутбуком на террасе над садом с пальмами"
 category: "cyprus"
 tags:
   - цифровые кочевники

@@ -7,7 +7,8 @@ dateModified: "2026-10-23"
 author: "Nontari Kalaitsidis"
 slug: "korporativnye-komandirovki-kipr-stoimost-2026"
 translationSlug: "corporate-travel-management-cyprus-cost-2026"
-image: "/images/blog/corporate-travel-cost-2026.jpg"
+image: "/images/blog/business-traveller-hotel-charts.jpg"
+imageAlt: "Деловая путешественница изучает графики в номере отеля"
 category: "corporate-travel"
 tags:
   - корпоративные

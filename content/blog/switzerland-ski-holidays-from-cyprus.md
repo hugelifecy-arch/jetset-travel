@@ -8,6 +8,7 @@ author: "Maro Kokkinou"
 slug: "switzerland-ski-holidays-from-cyprus"
 translationSlug: "gornolyzhnyj-otdykh-shvejcariya-s-kipra"
 image: "/images/blog/switzerland-ski-holidays-from-cyprus.jpg"
+imageAlt: "The snow-covered Matterhorn against a blue sky, Switzerland"
 category: "luxury"
 tags:
   - "ski"

@@ -7,6 +7,7 @@ dateModified: "2026-11-01"
 author: "Maro Kokkinou"
 slug: "luchshee-vremya-dlya-poseshcheniya-kipra"
 image: "/images/blog/best-time-cyprus-paphos-coast.jpg"
+imageAlt: "Скалистый берег и прозрачная бирюзовая вода"
 category: "cyprus"
 tags:
   - кипр

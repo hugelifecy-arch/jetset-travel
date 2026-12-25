@@ -79,7 +79,7 @@ export default async function CruisesPage({
             : "Flights from Larnaca or Paphos to Athens with a Greek islands cruise from Piraeus (for example Celestyal's 3- and 4-night cruises, March–November), booked through JetSet Travel. In 2026 Marella Discovery also ran round trips from Limassol (April to early November); none have been announced for 2027 yet."
         }
         url={`https://www.jetset-travel.com/${locale}/cruises`}
-        image="https://www.jetset-travel.com/images/destinations/med.jpg"
+        image="https://www.jetset-travel.com/images/destinations/portofino-harbour.jpg"
         touristType={["Mediterranean", "Greek Islands", "Cyprus"]}
         itinerary={[
           {

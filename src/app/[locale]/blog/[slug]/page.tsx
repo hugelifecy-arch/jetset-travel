@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CANONICAL_ORIGIN, OG_IMAGE, localizedAlternates } from "@/lib/seo";
 import { getCanonicalUrl, type Locale } from "@/lib/canonical";
-import { getAllPosts, getPostBySlug, getPostTranslationSlug } from "@/lib/blog";
+import {
+  BLOG_COVER_HEIGHT,
+  BLOG_COVER_WIDTH,
+  getAllPosts,
+  getPostBySlug,
+  getPostTranslationSlug,
+} from "@/lib/blog";
 import { markdownToHtml } from "@/lib/markdown";
 import { blogDocumentTitle } from "@/lib/seo-title";
 import { addHeadingIds, buildToc, ctaInsertOffset } from "@/lib/article-headings";
@@ -72,6 +78,7 @@ export async function generateMetadata({
   const ogImage = post.frontmatter.image
     ? `${CANONICAL_ORIGIN}${post.frontmatter.image}`
     : OG_IMAGE;
+  const coverAlt = post.frontmatter.imageAlt ?? post.frontmatter.title;
 
   return {
     // <title> only: frontmatter seoTitle, else title + " | JetSet" within
@@ -111,7 +118,15 @@ export async function generateMetadata({
       url: getCanonicalUrl(`/blog/${slug}`, (locale === "ru" ? "ru" : "en") as Locale),
       locale: isRussian ? "ru_RU" : "en_CY",
       alternateLocale: isRussian ? "en_CY" : "ru_RU",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: post.frontmatter.title }],
+      images: [
+        {
+          url: ogImage,
+          ...(post.frontmatter.image
+            ? { width: BLOG_COVER_WIDTH, height: BLOG_COVER_HEIGHT }
+            : { width: 1200, height: 630 }),
+          alt: coverAlt,
+        },
+      ],
       publishedTime: post.frontmatter.date,
       authors: [post.frontmatter.author],
       tags: post.frontmatter.tags,
@@ -120,7 +135,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: post.frontmatter.title,
       description: post.frontmatter.description,
-      images: [ogImage],
+      images: [{ url: ogImage, alt: coverAlt }],
     },
   };
 }
@@ -292,8 +307,9 @@ export default async function BlogPostPage({
     image: {
       "@type": "ImageObject",
       url: ogImage,
-      width: 1200,
-      height: 630,
+      ...(post.frontmatter.image
+        ? { width: BLOG_COVER_WIDTH, height: BLOG_COVER_HEIGHT }
+        : { width: 1200, height: 630 }),
     },
     datePublished: post.frontmatter.date,
     dateModified: post.frontmatter.dateModified ?? post.frontmatter.date,
@@ -393,7 +409,7 @@ export default async function BlogPostPage({
           {post.frontmatter.image && (
             <Image
               src={post.frontmatter.image}
-              alt={post.frontmatter.title}
+              alt={post.frontmatter.imageAlt ?? post.frontmatter.title}
               fill
               priority
               className="object-cover"
@@ -519,7 +535,7 @@ export default async function BlogPostPage({
                       {relatedPost.frontmatter.image && (
                         <Image
                           src={relatedPost.frontmatter.image}
-                          alt={relatedPost.frontmatter.title}
+                          alt=""
                           fill
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

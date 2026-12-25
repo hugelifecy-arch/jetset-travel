@@ -6,7 +6,8 @@ dateModified: "2026-10-23"
 author: "Maro Kokkinou"
 slug: "villy-mikonos-santorini-krit-s-kipra"
 translationSlug: "private-villa-holidays-mykonos-santorini-crete"
-image: "/images/blog/private-villas-greek-islands.jpg"
+image: "/images/blog/mykonos-villa-pool.jpg"
+imageAlt: "Белые дома с бугенвиллией и бассейном в Орносе, Миконос, Греция"
 category: "luxury"
 tags:
   - люкс

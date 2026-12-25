@@ -33,7 +33,7 @@ export default async function LocalBusinessSchema({
       width: 300,
       height: 60,
     },
-    image: "https://www.jetset-travel.com/images/hero-bg.jpg",
+    image: "https://www.jetset-travel.com/images/about/paphos-lighthouse-castle.jpg",
     description: isRussian
       ? "Аккредитованное IATA корпоративное и премиальное туристическое агентство в Пафосе, Кипр. Бронирование авиабилетов, отелей, визовые услуги и управление корпоративными командировками 24/7. С 2006 года. Лицензия №7775."
       : "IATA-accredited corporate and luxury travel agency in Paphos, Cyprus. Flight booking, hotel reservations, visa services, and 24/7 corporate travel management. Established 2006. Tourism Licence 7775.",

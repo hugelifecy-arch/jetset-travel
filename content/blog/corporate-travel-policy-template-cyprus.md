@@ -6,7 +6,8 @@ dateModified: "2026-10-23"
 author: "Nontari Kalaitsidis"
 slug: "corporate-travel-policy-template-cyprus"
 translationSlug: "shablon-politiki-komandirovok-kipr"
-image: "/images/blog/corporate-travel-policy.jpg"
+image: "/images/blog/corporate-travel-policy-cyprus-2026.jpg"
+imageAlt: "Person signing a printed document at a desk"
 category: "corporate-travel"
 tags:
   - corporate

@@ -8,6 +8,7 @@ author: "Nontari Kalaitsidis"
 slug: "eta-velikobritaniya-dlya-zhitelej-kipra"
 translationSlug: "uk-eta-cyprus-residents"
 image: "/images/blog/uk-eta-cyprus-residents.jpg"
+imageAlt: "Вестминстерский мост, здание парламента и Биг-Бен в Лондоне"
 category: "visas-guides"
 tags:
   - "виза"

@@ -7,7 +7,8 @@ dateModified: "2026-10-31"
 author: "Maro Kokkinou"
 slug: "aviabilety-domoj-s-kipra-zima-2026-2027"
 translationSlug: "winter-staff-flights-cyprus-2026-2027"
-image: "/images/blog/winter-flights-home-cyprus-2026-27.jpg"
+image: "/images/blog/travellers-luggage-terminal.jpg"
+imageAlt: "Двое пассажиров с чемоданами идут по терминалу аэропорта"
 category: "cyprus"
 tags:
   - labour-vfr
