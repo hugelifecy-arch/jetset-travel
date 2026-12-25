@@ -1273,7 +1273,7 @@ POST 1 (English):
   Slug: /en/blog/best-airlines-from-paphos-airport-2026
   Title: "Best Airlines Flying from Paphos Airport in 2026"
   Meta description: "Complete guide to airlines flying from Paphos Airport (PFO) in 2026. Routes, frequencies, and tips for getting the best fares from Cyprus."
-  Content: 600-800 words covering major airlines operating from PFO (Ryanair, Wizz Air, easyJet, TUI, Jet2, Cyprus Airways), key routes (London, Moscow, Athens, Tel Aviv, various European cities), tips for finding best fares, and why booking through an IATA agent gets better options.
+  Content: 600-800 words covering major airlines operating from PFO (Ryanair, Wizz Air, easyJet, TUI, Jet2, Cyprus Airways), key routes (London, Athens, Tel Aviv, various European cities), tips for finding best fares, and why booking through an IATA agent gets better options.
   Internal links to: /en/flight-tickets-cyprus, /en/corporate-travel, /en/paphos-travel-agency
 
 POST 2 (English):
