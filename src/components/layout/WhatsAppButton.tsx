@@ -18,6 +18,8 @@ export default function WhatsAppButton() {
   const cookieOffset = useCookieBannerOffset();
   const bottom = 24 + cookieOffset;
 
+  // z-40: under the header (z-50), so that on a low screen neither button covers
+  // the hamburger button or the last items of its open menu.
   return (
     <>
       {/* Russian-speaking visitors often prefer Telegram: offer it above
@@ -29,7 +31,7 @@ export default function WhatsAppButton() {
           rel="noopener noreferrer"
           aria-label="Написать нам в Telegram"
           onClick={() => trackTelegramClick("floating_button")}
-          className="fixed right-4 sm:right-6 z-50 hidden md:flex items-center justify-center rounded-full bg-white shadow-lg transition-[bottom,transform] duration-300 ease-in-out hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100 w-12 h-12"
+          className="fixed right-4 sm:right-6 z-40 hidden md:flex items-center justify-center rounded-full bg-white shadow-lg transition-[bottom,transform] duration-300 ease-in-out hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100 w-12 h-12"
           style={{ bottom: `${bottom + BUTTON_PX + GAP_PX}px` }}
         >
           {/* The icon is a circle with the plane cut out; masking it over
@@ -50,7 +52,7 @@ export default function WhatsAppButton() {
         rel="noopener noreferrer"
         aria-label={locale === "ru" ? "Написать нам в WhatsApp" : "Contact us on WhatsApp"}
         onClick={() => trackWhatsAppClick("footer", "floating_button")}
-        className="soft-pulse fixed right-4 sm:right-6 z-50 hidden md:flex items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#20BD5A] transition-[bottom] duration-300 ease-in-out w-12 h-12"
+        className="soft-pulse fixed right-4 sm:right-6 z-40 hidden md:flex items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg hover:bg-[#20BD5A] transition-[bottom] duration-300 ease-in-out w-12 h-12"
         style={{ bottom: `${bottom}px` }}
       >
         <Image

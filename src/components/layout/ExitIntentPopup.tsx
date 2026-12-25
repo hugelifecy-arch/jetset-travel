@@ -101,6 +101,8 @@ export default function ExitIntentPopup() {
       // relatedTarget null = the pointer left the document, not an element.
       if (e.relatedTarget !== null || e.clientY > 0) return;
       if (alreadyHandled()) return;
+      // Not over the open hamburger menu: both would fight over the Tab key.
+      if (document.getElementById("mobile-navigation")) return;
       triggered.current = true;
       markShownThisSession();
       setVisible(true);

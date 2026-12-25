@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useMemo, type FocusEvent } from "react";
+import { useState, useRef, useEffect, useMemo, type FocusEvent, type PointerEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -162,6 +162,23 @@ export default function HeaderClient() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [mobileOpen, servicesOpen]);
 
+  // Window widened (or tablet turned) to where the hamburger is gone while its
+  // menu was open: close it. Hidden but still "open", it would keep the Tab
+  // handling above and leave keyboard users stuck.
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    function handleResize() {
+      if (mobileToggleRef.current?.offsetParent === null) {
+        setMobileOpen(false);
+        setServicesOpen(false);
+      }
+    }
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [mobileOpen]);
+
   // Tell the mobile Call/WhatsApp bar to step aside while the menu is open.
   useEffect(() => {
     window.dispatchEvent(
@@ -190,8 +207,11 @@ export default function HeaderClient() {
   // When a mouse user hovers the button and then clicks it, the hover has
   // already opened the menu; a plain toggle would close it again. A click
   // that follows a hover-open within a moment keeps the menu open.
+  // Only a mouse hovers: around a tap the browser also reports the mouse
+  // leaving, which closed the menu again right after the tap had opened it.
   const hoverOpenedAtRef = useRef(0);
-  const handleMouseEnter = () => {
+  const handlePointerEnter = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
     if (dropdownTimeoutRef.current) clearTimeout(dropdownTimeoutRef.current);
     hoverOpenedAtRef.current = Date.now();
     setServicesOpen(true);
@@ -203,7 +223,8 @@ export default function HeaderClient() {
     }
     setServicesOpen((prev) => !prev);
   };
-  const handleMouseLeave = () => {
+  const handlePointerLeave = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
     dropdownTimeoutRef.current = setTimeout(() => setServicesOpen(false), 150);
   };
 
@@ -231,14 +252,16 @@ export default function HeaderClient() {
             />
           </Link>
 
-          {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          {/* Menu links: from xl only. In Russian the whole bar needs about
+              1114 px on one line, so it does not fit at lg
+              (tests/header-fit.test.js). Below xl they are in the hamburger menu. */}
+          <nav className="hidden xl:flex items-center gap-1">
             {/* Services Dropdown */}
             <div
               ref={dropdownRef}
               className="relative"
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
+              onPointerEnter={handlePointerEnter}
+              onPointerLeave={handlePointerLeave}
               onBlur={handleDropdownBlur}
             >
               <button
@@ -292,11 +315,12 @@ export default function HeaderClient() {
             </Link>
           </nav>
 
-          {/* Right side: phone + language toggle + CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* Right side: phone + language toggle + CTA. From md to xl it sits
+              next to the hamburger button. */}
+          <div className="hidden md:flex items-center gap-3 ml-auto mr-2 xl:mx-0">
             <a
               href="tel:+35799478073"
-              className="flex items-center gap-1.5 text-xs text-white/60 hover:text-brand-gold transition-colors"
+              className="flex min-h-[44px] items-center gap-1.5 text-xs text-white/60 hover:text-brand-gold transition-colors"
               title="Call JetSet Travel"
             >
               <Phone className="h-3.5 w-3.5" aria-hidden="true" />
@@ -345,13 +369,15 @@ export default function HeaderClient() {
             <Link
               href={ctaHref}
               className="rounded-full bg-brand-gold px-5 py-2 text-sm font-semibold text-brand-navy hover:bg-brand-gold/90 transition-colors"
+              onClick={() => setMobileOpen(false)}
             >
               {ctaLabel}
             </Link>
           </div>
 
-          {/* Mobile: hamburger only (language switcher moved inside menu) */}
-          <div className="md:hidden flex items-center gap-2">
+          {/* Hamburger, until the menu links fit (below md it stands alone: the
+              language switcher is inside the menu) */}
+          <div className="xl:hidden flex items-center gap-2">
             <button
               ref={mobileToggleRef}
               type="button"
@@ -374,13 +400,14 @@ export default function HeaderClient() {
       {/* Mobile slide-down nav */}
       {/* Scrolls on its own and ends above the cookie banner (the Call /
           WhatsApp bar is hidden while it is open), so every item can be
-          reached and no focused item is covered. */}
+          reached and no focused item is covered. --bar is the height of the
+          row above: h-16, from md h-20. */}
       {mobileOpen && (
         <div
           ref={mobileMenuRef}
           id="mobile-navigation"
-          className="md:hidden overflow-y-auto overscroll-contain border-t border-white/10 bg-brand-navy"
-          style={{ maxHeight: `calc(100dvh - 4rem - 2px - ${cookieBannerOffset}px)` }}
+          className="xl:hidden [--bar:4rem] md:[--bar:5rem] overflow-y-auto overscroll-contain border-t border-white/10 bg-brand-navy"
+          style={{ maxHeight: `calc(100dvh - var(--bar) - 2px - ${cookieBannerOffset}px)` }}
         >
           <nav className="px-4 py-4 space-y-1">
             {/* Home link */}
