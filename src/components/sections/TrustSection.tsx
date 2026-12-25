@@ -45,15 +45,17 @@ export default function TrustSection() {
           <div
             className="reveal-right grid grid-cols-2 gap-4 sm:gap-6"
           >
+            {/* Below 360px: slimmer sides and a smaller label, so the Russian
+                "Удовлетворённость" stays inside its card. */}
             {stats.map((stat) => (
               <div
                 key={stat.labelKey}
-                className="rounded-2xl border border-brand-navy/10 bg-white p-4 sm:p-6 text-center shadow-card"
+                className="rounded-2xl border border-brand-navy/10 bg-white p-4 max-[360px]:px-1.5 sm:p-6 text-center shadow-card"
               >
                 <p className="font-display text-3xl font-bold text-brand-gold-ink sm:text-4xl">
                   {t(stat.valueKey)}
                 </p>
-                <p className="mt-2 text-sm font-medium text-brand-navy/70">
+                <p className="mt-2 text-sm max-[360px]:text-xs font-medium text-brand-navy/70">
                   {t(stat.labelKey)}
                 </p>
                 {"contextKey" in stat && stat.contextKey && (
