@@ -85,7 +85,7 @@ const SERVICES: ReadonlyArray<{ key: string; icon: LucideIcon }> = [
 const SEND = [1, 2, 3, 4, 5, 6] as const;
 const STEPS = [1, 2, 3, 4] as const;
 const WHY = [1, 2, 3, 4] as const;
-const FAQS = [1, 2, 3, 4, 5, 6, 7] as const;
+const FAQS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
 export default async function SeasonalStaffTravelPage({
   params,
@@ -216,6 +216,14 @@ export default async function SeasonalStaffTravelPage({
               <p className="mt-4 leading-relaxed text-brand-navy/75">{t("exampleP1")}</p>
               <p className="mt-4 leading-relaxed text-brand-navy/75">{t("exampleP2")}</p>
               <p className="mt-4 text-sm italic text-brand-navy/60">{t("exampleNote")}</p>
+              <p className="mt-4">
+                <Link
+                  href={`/${locale}${LABOUR_VFR_PATH}#permit`}
+                  className="font-semibold text-brand-navy underline hover:text-brand-gold-ink"
+                >
+                  {t("examplePermitLink")}
+                </Link>
+              </p>
             </div>
           </div>
         </div>
