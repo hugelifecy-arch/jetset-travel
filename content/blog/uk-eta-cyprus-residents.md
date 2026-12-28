@@ -26,7 +26,7 @@ It depends on your passport, not on where you live. Checked against the UK gover
 
 - **Cypriot, Greek and other EU passports (except Irish):** you need an Electronic Travel Authorisation (ETA) before you travel. It costs £20 and you apply online or in the UK ETA app.
 - **British and Irish passports:** you do not need an ETA.
-- **Russian, Ukrainian, Indian, Filipino and many other non-EU passports:** you need a Standard Visitor visa instead, even if you live in Cyprus on a residence permit.
+- **Russian, Ukrainian, Indian, Filipino and many other non-EU passports:** to visit the UK you need a Standard Visitor visa instead, even if you live in Cyprus on a residence permit. If you only change planes, [other rules apply](#changing-planes-in-the-uk).
 
 The rest of this guide covers each case, how to apply, and the points that most often catch out travellers from Cyprus. The rules are the UK government's, not ours. Each one below links to its official page, so you can check that nothing has changed before you book.
 
@@ -66,7 +66,7 @@ If you hold British or Irish citizenship together with another one, for example 
 
 The UK's [visa national list](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-visitor-visa-national-list) names the nationalities that need a visa before travelling for any visit. As of December 2026 it includes Russia, Ukraine, Belarus, Moldova, Georgia, Armenia, Kazakhstan, Serbia, Turkey, India, Pakistan, Bangladesh, Sri Lanka, Nepal, the Philippines, Vietnam, China, Lebanon, Syria, Egypt and South Africa.
 
-If your passport is from one of those countries, you need a Standard Visitor visa. The exceptions in the list are for certain travel documents and for school groups. A residence permit from Cyprus or another EU country is not among them.
+If your passport is from one of those countries, you need a Standard Visitor visa to visit the UK. The exceptions in the list are for certain travel documents and for school groups. A residence permit from Cyprus or another EU country is not among them, but it can help if you [only change planes](#changing-planes-in-the-uk).
 
 If you also hold Cypriot citizenship, you travel as an EU citizen: apply for the ETA with your Cypriot passport and travel on it.
 
@@ -114,12 +114,36 @@ GOV.UK also says that if you have a criminal record, or were previously refused 
 
 ## Changing Planes in the UK
 
-Many long-haul journeys from Cyprus connect through London. Whether you need an ETA for the connection depends on whether you pass through passport control:
+Many long-haul journeys from Cyprus connect through London. What you need depends on your passport and on whether you go through passport control. These are the rules as of December 2026.
 
-- **You go through passport control:** you need an ETA. This is normally the case when you have to collect your bags and check in again, and always when you change airport.
-- **You stay airside:** GOV.UK says you do not need one, and adds that you should check with your airline if you are not sure.
+You always go through passport control if one of these applies:
 
-If you hold a passport that needs a visa, transit has its own rules. Check them with the government tool linked above before you buy the ticket.
+- You have to collect your bags and check them in again. This is usual when you booked the two flights separately.
+- You leave the main airport building, for example to change airport.
+- Your next flight leaves on another calendar day and there is nowhere to stay overnight in the airport.
+- You fly on to Ireland.
+
+Otherwise you may be able to stay airside, which means that you change planes without going through passport control. The UK government [names only Heathrow and Manchester](https://www.gov.uk/government/publications/document-checks-and-charges-for-carriers/charging-procedures-a-guide-for-carriers-accessible-version#direct-airside-transit-without-visa-scheme) as airports where this is possible. Ask your airline which applies to you.
+
+### If your passport needs an ETA
+
+You need an ETA if you go through passport control. If you stay airside, [you do not need one](https://www.gov.uk/eta/when-not-need-eta), but carry proof of your onward flight.
+
+### If your passport needs a UK visa
+
+If you go through passport control, for example at London Gatwick, you need a visa to change planes. If you stay airside at Heathrow or Manchester, it depends on your nationality. Citizens of Ukraine, Armenia, Kazakhstan and the Philippines do not need one if they have a confirmed onward flight on the same day from the same airport and the documents for their destination. Citizens of the other countries [named above](#russian-ukrainian-and-other-non-eu-citizens-living-in-cyprus), for example Russia and India, normally need a transit visa.
+
+**Your Cyprus residence permit can replace this visa.** With a Cyprus plastic card titled "Residence Permit" that is still valid, you can usually change planes in the UK without a UK visa, whichever of these passports you hold. This exception is only for changing planes, not for a visit, and all of these must be true:
+
+- You have a confirmed onward flight that leaves on the same day if you stay airside, or before midnight on the day after you arrive if you go through passport control.
+- You have the documents you need for your destination.
+- You do not fly on to Ireland.
+
+An expired card or a renewal receipt does not count. If your card is titled "Residence Card" (for family members of EU citizens) or you have temporary protection, do not rely on this exception. If you are not sure that you qualify, you can apply for a transit visa before you travel.
+
+Before you buy the ticket, ask the airline to confirm that it accepts your card, because the airline decides whether you can board. Use the name from the UK's [visa rules for airlines](https://www.gov.uk/government/publications/uk-visa-requirements-list-for-carriers/uk-visa-requirements-for-international-carriers#airside-transit-where-available): "common format residence permit issued by an EEA state". At passport control, a UK border officer has the final say. To see what applies to your passport and which other documents can help, for example a valid US or Canadian visa, open GOV.UK's [Check if you need a UK visa](https://www.gov.uk/check-uk-visa) tool and choose "Transit".
+
+A [transit visa](https://www.gov.uk/transit-visa) costs £41.50 if you stay airside and £74.50 if you go through passport control. You apply online and go to an appointment at a visa centre. The decision usually comes within 3 weeks. If you stay in the UK for more than 48 hours or fly on to Ireland, you usually need a Standard Visitor visa instead. If you already have a valid Standard Visitor visa, you do not need a transit visa.
 
 ## If You Need a Standard Visitor Visa
 
@@ -127,7 +151,7 @@ This takes longer than an ETA, so start early. The steps, from the official [Sta
 
 1. **Apply online.** The earliest you can apply is 3 months before you travel.
 2. **Pay the fee.** £135 for a visa that allows a stay of up to 6 months. Long-term visas for regular visitors cost £506 for 2 years, £903 for 5 years and £1,128 for 10 years, each allowing up to 6 months per visit.
-3. **Attend an appointment at a visa application centre.** You prove your identity, give fingerprints and a photo, and hand in your supporting documents. You get your passport back the same day. GOV.UK's [list of visa application centres](https://www.gov.uk/find-a-visa-application-centre) has an entry for Cyprus.
+3. **Attend an appointment at a visa application centre.** You prove your identity, give fingerprints and a photo, and hand in your supporting documents. You get your passport back the same day. On GOV.UK's [list of visa application centres](https://www.gov.uk/find-a-visa-application-centre), choose "Cyprus (South)".
 4. **Wait for the decision.** Usually within 3 weeks of the appointment. If the visa is granted, you get an eVisa, a digital record of your identity and immigration status, not a sticker in your passport. You see it online in your UK Visas and Immigration (UKVI) account; if you do not have one yet, [create it on GOV.UK](https://www.gov.uk/evisa/set-up-ukvi-account). Before you travel, check that the account shows your correct details and the passport you will travel on; [GOV.UK explains how](https://www.gov.uk/evisa/travel-with-evisa).
 
 Each family member needs their own application, fee and appointment. Documents that are not in English or Welsh need a full translation with the translator's statement that it is accurate, the date, and the translator's full name, signature and contact details.
@@ -142,7 +166,7 @@ You must be able to show that you will leave the UK at the end of the visit, and
 2. Find out what each passport needs: an ETA, a visa or nothing.
 3. If anyone needs a visitor visa, apply for it first and do not book the trip until you have the decision. That is what [GOV.UK advises](https://www.gov.uk/apply-to-come-to-the-uk).
 4. Apply for each ETA on the official app or on GOV.UK, and wait for the confirmation email.
-5. If you connect through the UK, ask the airline whether you stay airside.
+5. If you connect through the UK, ask the airline whether you go through passport control there. If your passport needs a UK visa, [check the transit rules](#changing-planes-in-the-uk) too: you may need a transit visa either way.
 6. Take your passport. For most travellers an identity card alone is not enough.
 
 For the flights themselves, Paphos and Larnaca have different UK route networks and seasons. Our [Larnaca vs Paphos airport guide](/en/blog/larnaca-vs-paphos-airport-2026) compares them, and our [flight tickets](/en/flight-tickets-cyprus) page explains how we book.
@@ -161,7 +185,7 @@ In most cases, no. The UK accepts EU identity cards only from people in specific
 
 ### I have a Cyprus residence permit and a Russian or Ukrainian passport. Can I get an ETA?
 
-No. What you need is set by your nationality, and both countries are on the UK's visa national list as of December 2026. You need a Standard Visitor visa. A Cyprus residence permit does not replace it, though it is useful evidence of your ties to Cyprus in the application.
+No. What you need is set by your nationality, and both countries are on the UK's visa national list as of December 2026. To visit the UK you need a Standard Visitor visa. A Cyprus residence permit does not replace it, though it is useful evidence of your ties to Cyprus in the application. If you only [change planes in the UK](#changing-planes-in-the-uk), the permit can be enough.
 
 ### How long before my trip should I apply?
 
