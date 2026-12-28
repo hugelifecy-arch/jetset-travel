@@ -81,9 +81,16 @@ const FARE_TYPES = ["labour", "vfr", "ethnic", "published", "promo", "private"] 
 const QUALIFY = [1, 2, 3, 4, 5] as const;
 const AIRLINES = ["qatar", "emirates", "gulfair"] as const;
 const RETURN_POINTS = [1, 2, 3, 4] as const;
+const PERMIT_CHECKS = ["absence", "valid", "renewal", "trip", "pending"] as const;
+/** These two points have a second paragraph (`textP2`), because one long block is hard to read on a phone. */
+const LONG_PERMIT_CHECKS: readonly string[] = ["trip", "pending"];
+const PERMIT_SOURCES = [
+  { key: "permitSourceEntry", href: "https://www.gov.cy/mip-md/en/documents/entry-in-cyprus/" },
+  { key: "permitSourceRenewal", href: "https://residence-documents.service.gov.cy/" },
+] as const;
 const CHECKS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 const STEPS = [1, 2, 3, 4] as const;
-const FAQS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
+const FAQS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] as const;
 
 const WHY: ReadonlyArray<{ key: string; icon: LucideIcon }> = [
   { key: "why1", icon: BadgeCheck },
@@ -325,6 +332,56 @@ export default async function LabourVfrFlightsPage({
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Permit rules for the way back (tests/permit-return-rules.test.js). The staff page links to #permit. */}
+      <section id="permit" className="scroll-mt-24 bg-white pb-16 sm:pb-20" aria-labelledby="lv-permit">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <h2 id="lv-permit" className="font-display text-3xl font-bold text-brand-navy sm:text-4xl">
+              {t("permitTitle")}
+            </h2>
+            <p className="mt-4 leading-relaxed text-brand-navy/75">{t("permitIntro")}</p>
+          </div>
+          <dl className="mt-8 grid gap-5 md:grid-cols-2">
+            {PERMIT_CHECKS.map((k) => (
+              <div
+                key={k}
+                className={`rounded-2xl border p-6 ${
+                  k === "absence" ? "border-brand-gold/40 bg-brand-gold/5 md:col-span-2" : "border-brand-navy/10 bg-white"
+                }`}
+              >
+                <dt className="font-display text-lg font-bold text-brand-navy">{t(`permitChecks.${k}.name`)}</dt>
+                <dd className="mt-2 leading-relaxed text-brand-navy/80">{t(`permitChecks.${k}.text`)}</dd>
+                {LONG_PERMIT_CHECKS.includes(k) && (
+                  <dd className="mt-3 leading-relaxed text-brand-navy/80">{t(`permitChecks.${k}.textP2`)}</dd>
+                )}
+              </div>
+            ))}
+          </dl>
+          <div className="mt-8 flex gap-3 rounded-xl bg-brand-light/60 p-4 text-sm leading-relaxed text-brand-navy/80">
+            <Info className="mt-0.5 h-5 w-5 flex-none text-brand-gold-ink" aria-hidden="true" />
+            <div>
+              <p>{t("permitNote")}</p>
+              <p className="mt-2">
+                {t("permitSources")}{" "}
+                {PERMIT_SOURCES.map(({ key, href }, i) => (
+                  <span key={key}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-brand-navy underline hover:text-brand-gold-ink"
+                    >
+                      {t(key)}
+                    </a>
+                    {i < PERMIT_SOURCES.length - 1 ? "; " : "."}
+                  </span>
+                ))}
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
