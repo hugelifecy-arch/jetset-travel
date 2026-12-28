@@ -168,7 +168,7 @@ export default async function PrivateClientsPage({
           </div>
           <div className="mt-10 flex items-center gap-5">
             <Image
-              src="/images/nontari-kalaitsidis.jpg"
+              src="/images/nontari-kalaitsidis-portrait.jpg"
               alt={`${t("principalName")} — ${t("principalRole")}`}
               width={64}
               height={64}

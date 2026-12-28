@@ -79,13 +79,13 @@ export default async function AboutPage({
       name: t("member1Name"),
       role: t("member1Role"),
       bio: t("member1Bio"),
-      photo: "/images/nontari-kalaitsidis.jpg",
+      photo: "/images/nontari-kalaitsidis-portrait.jpg",
     },
     {
       name: t("member2Name"),
       role: t("member2Role"),
       bio: t("member2Bio"),
-      photo: "/images/maro-kokkinou.jpg",
+      photo: "/images/maro-kokkinou-portrait.jpg",
     },
   ];
 
@@ -158,7 +158,7 @@ export default async function AboutPage({
       name: "Nontari Kalaitsidis",
       jobTitle: isRussian ? "Сооснователь" : "Co-Founder",
       worksFor: { "@id": "https://www.jetset-travel.com/#organization" },
-      image: "https://www.jetset-travel.com/images/nontari-kalaitsidis.jpg",
+      image: "https://www.jetset-travel.com/images/nontari-kalaitsidis-portrait.jpg",
       url: `https://www.jetset-travel.com/${locale}/about`,
       knowsAbout: [
         "Corporate Travel Management",
@@ -174,7 +174,7 @@ export default async function AboutPage({
       name: "Maro Kokkinou",
       jobTitle: isRussian ? "Сооснователь" : "Co-Founder",
       worksFor: { "@id": "https://www.jetset-travel.com/#organization" },
-      image: "https://www.jetset-travel.com/images/maro-kokkinou.jpg",
+      image: "https://www.jetset-travel.com/images/maro-kokkinou-portrait.jpg",
       url: `https://www.jetset-travel.com/${locale}/about`,
       knowsAbout: [
         "Luxury Travel Planning",
@@ -243,10 +243,10 @@ export default async function AboutPage({
             <div className="flex-1">
               <div className="aspect-[4/3] rounded-2xl overflow-hidden">
                 <Image
-                  src="/images/paphos-cityscape.jpg"
+                  src="/images/about/paphos-tombs-of-the-kings.jpg"
                   alt={t("storyImageAlt")}
-                  width={800}
-                  height={450}
+                  width={1200}
+                  height={900}
                   className="object-cover w-full h-full rounded-2xl"
                   sizes="(max-width: 768px) 100vw, 50vw"
                 />
