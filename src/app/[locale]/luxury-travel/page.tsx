@@ -150,7 +150,7 @@ export default async function LuxuryTravelPage({
       name: t("tuscanyName"),
       tagline: t("tuscanyTagline"),
       description: t("tuscanyDesc"),
-      image: "/images/luxury/tuscany.jpg",
+      image: "/images/luxury/tuscany-misty-farmhouse.jpg",
       imageAlt: t("tuscanyImageAlt"),
       slug: "tuscany",
     },
