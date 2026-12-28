@@ -3,7 +3,7 @@ title: "UK ETA for Cyprus Residents: Who Needs One, the £20 Fee, How to Apply"
 seoTitle: "UK ETA from Cyprus: Who Needs One, £20 Fee, How to Apply"
 description: "Cyprus to the UK: Cypriot and other EU citizens (except Irish) need a £20 ETA and a passport. Russian, Ukrainian and many other residents need a visitor visa."
 date: "2026-12-18"
-dateModified: "2026-12-18"
+dateModified: "2026-12-28"
 author: "Nontari Kalaitsidis"
 slug: "uk-eta-cyprus-residents"
 translationSlug: "eta-velikobritaniya-dlya-zhitelej-kipra"
@@ -22,7 +22,7 @@ status: "published"
 
 ## Do You Need an ETA to Travel from Cyprus to the UK?
 
-It depends on your passport, not on where you live. Checked against the UK government's pages on 18 December 2026:
+It depends on your passport, not on where you live. Checked against the UK government's pages on 28 December 2026:
 
 - **Cypriot, Greek and other EU passports (except Irish):** you need an Electronic Travel Authorisation (ETA) before you travel. It costs £20 and you apply online or in the UK ETA app.
 - **British and Irish passports:** you do not need an ETA.
@@ -128,9 +128,9 @@ This takes longer than an ETA, so start early. The steps, from the official [Sta
 1. **Apply online.** The earliest you can apply is 3 months before you travel.
 2. **Pay the fee.** £135 for a visa that allows a stay of up to 6 months. Long-term visas for regular visitors cost £506 for 2 years, £903 for 5 years and £1,128 for 10 years, each allowing up to 6 months per visit.
 3. **Attend an appointment at a visa application centre.** You prove your identity, give fingerprints and a photo, and hand in your supporting documents. You get your passport back the same day. GOV.UK's [list of visa application centres](https://www.gov.uk/find-a-visa-application-centre) has an entry for Cyprus.
-4. **Wait for the decision.** Usually within 3 weeks of the appointment. A successful applicant gets an eVisa, a digital record of their identity and immigration status.
+4. **Wait for the decision.** Usually within 3 weeks of the appointment. If the visa is granted, you get an eVisa, a digital record of your identity and immigration status, not a sticker in your passport. You see it online in your UK Visas and Immigration (UKVI) account; if you do not have one yet, [create it on GOV.UK](https://www.gov.uk/evisa/set-up-ukvi-account). Before you travel, check that the account shows your correct details and the passport you will travel on; [GOV.UK explains how](https://www.gov.uk/evisa/travel-with-evisa).
 
-Each family member needs their own application, fee and appointment. Documents that are not in English or Welsh need certified translations.
+Each family member needs their own application, fee and appointment. Documents that are not in English or Welsh need a full translation with the translator's statement that it is accurate, the date, and the translator's full name, signature and contact details.
 
 You must be able to show that you will leave the UK at the end of the visit, and that you can pay for the trip and for your return or onward journey. The Home Office's [guide to supporting documents](https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk) (updated October 2026) lists what can help. For someone living in Cyprus on a foreign passport, the relevant items include confirmation of legal residence, which is your Cyprus residence permit, a letter from your employer or your business registration documents, and bank statements that show where the money comes from.
 
@@ -140,7 +140,7 @@ You must be able to show that you will leave the UK at the end of the visit, and
 
 1. Check which passport each traveller will use, and that it is valid for the whole stay.
 2. Find out what each passport needs: an ETA, a visa or nothing.
-3. If anyone needs a visa, apply for it first and book refundable or changeable fares until it is granted.
+3. If anyone needs a visitor visa, apply for it first and do not book the trip until you have the decision. That is what [GOV.UK advises](https://www.gov.uk/apply-to-come-to-the-uk).
 4. Apply for each ETA on the official app or on GOV.UK, and wait for the confirmation email.
 5. If you connect through the UK, ask the airline whether you stay airside.
 6. Take your passport. For most travellers an identity card alone is not enough.
@@ -165,7 +165,7 @@ No. What you need is set by your nationality, and both countries are on the UK's
 
 ### How long before my trip should I apply?
 
-For an ETA, GOV.UK says the decision usually comes within a day and can take up to 3 working days, so apply as soon as your dates are fixed. For a Standard Visitor visa, you can apply up to 3 months ahead and the decision usually takes 3 weeks after your appointment. Allow extra time to get an appointment.
+For an ETA, GOV.UK says the decision usually comes within a day and can take up to 3 working days, so apply as soon as your dates are fixed. For a Standard Visitor visa, you can apply up to 3 months ahead and the decision usually comes within 3 weeks of your appointment. Allow extra time to get an appointment.
 
 ### Do children need their own ETA?
 
@@ -177,6 +177,6 @@ No. British citizens do not need an ETA. Travel on a valid British passport. If 
 
 ---
 
-**Travelling from Cyprus to the UK?** We book the flights and hotels, and if you need a Standard Visitor visa we help you with the application. [Get a free quote](/en/quote) or [contact our team](/en/contact).
+**Travelling from Cyprus to the UK?** We book the flights and hotels. If you need a Standard Visitor visa, we help you with the application first. [Get a free quote](/en/quote) or [contact our team](/en/contact).
 
 **Call us:** [+357 99 478 073](tel:+35799478073) | **Visit:** [www.jetset-travel.com](/en)

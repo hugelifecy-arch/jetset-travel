@@ -1012,7 +1012,7 @@
     "step4Title": "Submission Coordination",
     "step4Desc": "We book your appointment at the embassy, consulate or visa centre, or submit e-visa applications online, and handle any requests for further documents. Where fingerprints or an interview are needed, as for UK, US and Schengen visas, you attend the appointment in person.",
     "step5Title": "Status Tracking & Updates",
-    "step5Desc": "We monitor your application status and keep you updated at every stage. Once approved, we coordinate visa collection and confirm you are ready to travel.",
+    "step5Desc": "We monitor your application status and keep you updated at every stage. If your visa is approved, we help you collect your passport with the visa in it. If it is an electronic visa, like the UK eVisa, we help you check it online. Then we confirm you are ready to travel.",
     "checklistTitle": "Document Checklists",
     "checklistSubtitle": "Each country asks for different papers. Talk to us before you pay for flights, a hotel or insurance.",
     "checklists": {
@@ -1243,6 +1243,14 @@
         "whatsapp": "Hi JetSet, I read your digital nomad guide and would like help with my move to Cyprus.",
         "endTitle": "Make your move to Cyprus easier",
         "endText": "Visa support, flights and a hotel for your first weeks: tell us your plans and we will help you prepare."
+      },
+      "visaUk": {
+        "title": "Need help with a UK visa?",
+        "text": "We help you prepare the documents and the application. The decision always rests with UK Visas and Immigration (UKVI).",
+        "button": "See visa services",
+        "whatsapp": "Hi JetSet, I read your UK guide and would like help with a UK visa application.",
+        "endTitle": "Get your visa paperwork right",
+        "endText": "We check your documents and help you with the application. UK Visas and Immigration (UKVI) makes the decision. If your visa is granted, we can then book your flights and hotel."
       },
       "visaSchengen": {
         "title": "Need help with a visa application?",

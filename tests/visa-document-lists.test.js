@@ -91,6 +91,7 @@ const RULES = {
     checklistPrivacy: [/do not send passport copies, bank statements/, /first message or through the website forms/, /how to send them safely/, /office in Paphos/],
     step3Desc: [/help you fill in the application form/, /You check the answers and sign the form yourself/],
     step4Desc: [/fingerprints or an interview/, /UK, US and Schengen visas/, /in person/],
+    step5Desc: [/^We monitor your application status/, /If your visa is approved, we help you collect your passport with the visa in it\./, /If it is an electronic visa, like the UK eVisa, we help you check it online\./, /ready to travel\.$/],
     usVisaDesc: [/prepare documents for the interview/, /depends mainly on the next available interview date/, /extra checks/],
     usTime: [/^Depends on the interview date$/],
     disclaimer: [/decisions are made solely by the authorities of the country you apply to/, /UK Visas and Immigration/, /We do not guarantee visa approval/],
@@ -150,6 +151,7 @@ const RULES = {
     checklistPrivacy: [/не присылайте копии паспорта, банковские выписки/, /в первом сообщении или через формы на сайте/, /как передать их безопасно/, /офис в Пафосе/],
     step3Desc: [/помогаем заполнить анкету/, /Проверяете ответы и подписываете анкету вы сами/],
     step4Desc: [/отпечатки пальцев или собеседование/, /Великобританию, США и страны Шенгена/, /лично/],
+    step5Desc: [/^Мы отслеживаем статус вашего заявления/, /Если визу одобрили, мы помогаем забрать паспорт с визой\./, /Если виза электронная, как британская eVisa, помогаем проверить её онлайн\./, /готовы к поездке\.$/],
     usVisaDesc: [/подготовкой документов к собеседованию/, /зависит в основном от ближайшей свободной даты собеседования/, /дополнительных проверок/],
     usTime: [/^Зависит от даты собеседования$/],
     disclaimer: [/решения о выдаче виз принимают исключительно власти страны, куда вы подаёте заявление/, /UK Visas and Immigration/, /Мы не гарантируем одобрение визы/],
@@ -219,8 +221,8 @@ const GENERAL_LIST = {
 
 /** Statements that were on the page and are wrong or have no official source. */
 const NOT_ANY_MORE = {
-  en: [/3–6 weeks/, /fills out application forms on your behalf/, /Prepare these documents before your visa consultation/, /solely by the respective embassy or consulate/],
-  ru: [/3–6 недель/, /заполняет анкеты от вашего имени/, /Подготовьте эти документы перед консультацией/, /исключительно соответствующим посольством или консульством/],
+  en: [/3–6 weeks/, /fills out application forms on your behalf/, /Prepare these documents before your visa consultation/, /solely by the respective embassy or consulate/, /we coordinate visa collection/],
+  ru: [/3–6 недель/, /заполняет анкеты от вашего имени/, /Подготовьте эти документы перед консультацией/, /исключительно соответствующим посольством или консульством/, /координируем получение визы/],
 };
 
 /** Papers that GOV.UK calls less useful and that the UK list must not ask for. */
@@ -367,6 +369,61 @@ for (const [locale, rules] of Object.entries(RULES)) {
 
     it("no corrected statement has come back", () => {
       for (const pattern of NOT_ANY_MORE[locale]) assert.doesNotMatch(all, pattern);
+    });
+  });
+}
+
+/**
+ * The UK guide must not contradict the visa page. Sources, read on 28 December 2026:
+ *   - "You should not book your travel until you get a decision on your visa
+ *     application": https://www.gov.uk/apply-to-come-to-the-uk and
+ *     https://www.gov.uk/guidance/visa-processing-times-applications-outside-the-uk
+ *   - No stickers for new UK visas since 1 July 2026:
+ *     https://www.gov.uk/government/publications/updates-on-the-move-to-evisas/updates-on-the-move-to-evisas
+ *   - The traveller checks the UKVI account and the passport in it before
+ *     travelling, and must not open a second account:
+ *     https://www.gov.uk/evisa/travel-with-evisa, https://www.gov.uk/evisa/set-up-ukvi-account
+ */
+const GUIDE_RULES = {
+  en: {
+    "apply first, book after the decision": /^3\. If anyone needs a visitor visa, apply for it first and do not book the trip until you have the decision\. .*\[GOV\.UK advises\]\(https:\/\/www\.gov\.uk\/apply-to-come-to-the-uk\)/m,
+    "an eVisa, not a sticker": /^4\. \*\*Wait for the decision\.\*\* Usually within 3 weeks of the appointment\. If the visa is granted, you get an eVisa, .*not a sticker in your passport/m,
+    "the UKVI account, checked before the trip": /You see it online in your UK Visas and Immigration \(UKVI\) account; if you do not have one yet, \[create it on GOV\.UK\]\(https:\/\/www\.gov\.uk\/evisa\/set-up-ukvi-account\)\. Before you travel, check that the account shows your correct details and the passport you will travel on; \[GOV\.UK explains how\]\(https:\/\/www\.gov\.uk\/evisa\/travel-with-evisa\)\./,
+    "translations": /not in English or Welsh need a full translation with the translator's statement that it is accurate, the date, and the translator's full name, signature and contact details\./,
+    "the visa comes before the booking in the closing line": /We book the flights and hotels\. If you need a Standard Visitor visa, we help you with the application first\./,
+    "the usual time in the questions": /the decision usually comes within 3 weeks of your appointment/,
+  },
+  ru: {
+    "apply first, book after the decision": /^3\. Если кому-то нужна гостевая виза, сначала подайте заявку на неё и не бронируйте поездку, пока не получите решение\. .*\[советует GOV\.UK\]\(https:\/\/www\.gov\.uk\/apply-to-come-to-the-uk\)/m,
+    "an eVisa, not a sticker": /^4\. \*\*Дождитесь решения\.\*\* Обычно оно приходит в течение 3 недель после приёма\. Если визу одобрили, вы получаете не наклейку в паспорт, а eVisa/m,
+    "the UKVI account, checked before the trip": /Посмотреть её можно онлайн в личном кабинете UKVI \(визово-иммиграционной службы Великобритании\); если кабинета у вас ещё нет, \[создайте его на GOV\.UK\]\(https:\/\/www\.gov\.uk\/evisa\/set-up-ukvi-account\)\. До поездки проверьте, что в кабинете указаны верные данные и тот паспорт, по которому вы поедете; \[как это сделать, объясняет GOV\.UK\]\(https:\/\/www\.gov\.uk\/evisa\/travel-with-evisa\)\./,
+    "translations": /не на английском или валлийском языке нужен полный перевод с датой, именем, фамилией, подписью и контактами переводчика и с его подтверждением, что перевод точен\./,
+    "the visa comes before the booking in the closing line": /Мы забронируем перелёты и отели\. Если вам нужна стандартная гостевая виза, сначала поможем с заявкой\./,
+    "the usual time in the questions": /решение обычно приходит в течение 3 недель после приёма/,
+  },
+};
+const GUIDE_NOT_ANY_MORE = {
+  en: [/refundable or changeable/i, /usually takes 3 weeks/, /certified translation/i],
+  ru: [/возвратные или обмениваемые/i, /обычно занимает 3 недели/, /заверенный перевод/],
+};
+
+for (const [locale, rules] of Object.entries(GUIDE_RULES)) {
+  describe(`UK guide: same advice as the visa page (${locale})`, () => {
+    const guide = getPublishedPosts(locale).find((post) => post.frontmatter.slug === UK_GUIDE[locale]);
+
+    for (const [name, pattern] of Object.entries(rules)) {
+      it(name, () => assert.match(guide.content, pattern));
+    }
+
+    it("no corrected statement has come back", () => {
+      for (const pattern of GUIDE_NOT_ANY_MORE[locale]) assert.doesNotMatch(guide.content, pattern);
+    });
+
+    it("the date in the text is the date of the last change", () => {
+      const [year, month, day] = guide.frontmatter.dateModified.split("-").map(Number);
+      const written = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "long", timeZone: "UTC" })
+        .format(new Date(Date.UTC(year, month - 1, day)));
+      assert.ok(guide.content.includes(`${written} ${year}`), `"${written} ${year}" not found in the guide`);
     });
   });
 }

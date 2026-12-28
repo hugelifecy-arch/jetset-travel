@@ -18,6 +18,7 @@ export const BLOG_CTA_TOPICS = [
   "insurance",
   "cruises",
   "digital-nomads",
+  "visa-uk",
   "visa-schengen",
   "corporate",
   "flights-airports",
@@ -52,6 +53,10 @@ export const BLOG_CTA_CONFIG: Record<BlogCtaTopic, BlogCtaTopicConfig> = {
   cruises: { messageKey: "cruises", servicePath: { en: "/cruises", ru: "/cruises" } },
   "digital-nomads": {
     messageKey: "digitalNomads",
+    servicePath: { en: "/visa-services", ru: "/visa-services" },
+  },
+  "visa-uk": {
+    messageKey: "visaUk",
     servicePath: { en: "/visa-services", ru: "/visa-services" },
   },
   "visa-schengen": {
@@ -118,6 +123,9 @@ const RULES: readonly TopicRule[] = [
     tags: ["digital-nomad", "digital-nomads", "цифровые кочевники"],
     slug: ["digital-nomad"],
   },
+  // Before visa-schengen: GOV.UK advises not to book travel before the visa
+  // decision, and UKVI decides, not a consulate, so the UK guide has its own copy.
+  { topic: "visa-uk", slug: ["uk-eta", "eta-velikobritani"] },
   {
     topic: "visa-schengen",
     tags: ["visa", "visas", "schengen", "виза", "визы", "шенген"],

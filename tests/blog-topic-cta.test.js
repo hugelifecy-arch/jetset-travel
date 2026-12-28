@@ -45,6 +45,8 @@ const EXPECTED = {
   "lyuks-kruizy-s-kipra-2027": "cruises",
   "digital-nomads-cyprus-guide": "digital-nomads",
   "digital-nomady-kipr-gid": "digital-nomads",
+  "uk-eta-cyprus-residents": "visa-uk",
+  "eta-velikobritaniya-dlya-zhitelej-kipra": "visa-uk",
   "schengen-visa-guide-cyprus-residents": "visa-schengen",
   "shengenskaya-viza-dlya-zhitelej-kipra": "visa-schengen",
   "cyprus-schengen-2026-business-travel": "visa-schengen",
@@ -136,6 +138,41 @@ describe("blogTopicCta messages", () => {
     it(`${locale} copy makes no 24/7, response-time or price promises`, () => {
       const text = JSON.stringify(messages[locale].blogTopicCta);
       assert.doesNotMatch(text, /24\/7|within \d|under \d+ hours?|guarantee|гарант|в течение \d|€|\$|from \d/i);
+    });
+  }
+});
+
+describe("visa boxes: the UK and Schengen are kept apart", () => {
+  // GOV.UK: "You should not book your travel until you get a decision on your
+  // visa application" (https://www.gov.uk/apply-to-come-to-the-uk). For Schengen
+  // the embassies ask for a reservation, so that box may offer the booking.
+  const SCHENGEN = {
+    en: {
+      text: "We help you prepare the documents and the application. The decision always rests with the consulate.",
+      endText: "We check your documents, prepare the application and book travel that matches it. The consulate makes the final decision.",
+    },
+    ru: {
+      text: "Поможем собрать документы и подготовить заявление. Решение всегда принимает консульство.",
+      endText: "Проверим документы, подготовим заявление и забронируем поездку под него. Окончательное решение принимает консульство.",
+    },
+  };
+  const BOOKING_LAST = {
+    en: /UK Visas and Immigration \(UKVI\) makes the decision\. If your visa is granted, we can then book your flights and hotel\.$/,
+    ru: /Решение принимает UKVI, визово-иммиграционная служба Великобритании\. Если визу одобрят, забронируем перелёт и отель\.$/,
+  };
+
+  for (const locale of ["en", "ru"]) {
+    const { visaUk, visaSchengen } = messages[locale].blogTopicCta.topics;
+
+    it(`${locale}: the UK box names UKVI and offers the booking only after the decision`, () => {
+      assert.match(visaUk?.text ?? "", /UKVI/);
+      assert.match(visaUk.endText, BOOKING_LAST[locale]);
+      assert.doesNotMatch(JSON.stringify(visaUk), /consulate|консульств|matches it|под него/i);
+    });
+
+    it(`${locale}: the Schengen box is unchanged`, () => {
+      assert.equal(visaSchengen.text, SCHENGEN[locale].text);
+      assert.equal(visaSchengen.endText, SCHENGEN[locale].endText);
     });
   }
 });
