@@ -61,28 +61,39 @@ All were cropped, resized and compressed; other edits are noted in the audit.
 | `blog/remote-work-garden-terrace.jpg` | Aleh Tsikhanau | [KfnUVCCTDDI](https://unsplash.com/photos/KfnUVCCTDDI) | Çıralı, Turkey (not named on the site) | Blog: digital nomads | 1600×900, 267 KB |
 | `blog/couple-beach-picnic.jpg` | Sabesh Photography LTD | [mjrFIC_z5rQ](https://unsplash.com/photos/mjrFIC_z5rQ) | not stated | Blog: honeymoons | 1600×900, 175 KB |
 
+## Added 28 December 2026
+
+These replaced four older photos whose source could not be found
+(`destinations/south-america.jpg`, `luxury/tuscany.jpg`, `hotel/group-event.jpg`,
+`paphos-cityscape.jpg`), which were deleted. Licence for all: "Free to use under
+the Unsplash License", read on each photo's page on 28 December 2026.
+
+| File in `public/images/` | Photographer | Source | Location | Used on | Size |
+|---|---|---|---|---|---|
+| `destinations/rio-sugarloaf-botafogo-bay.jpg` | Agustin Diaz Gargiulo | [7F65HDP0-E0](https://unsplash.com/photos/7F65HDP0-E0) | Rio de Janeiro, Brazil | Cruises, South America card | 1280×800, 174 KB |
+| `luxury/tuscany-misty-farmhouse.jpg` | Engjell Gjepali | [M0OIyN5u8ZM](https://unsplash.com/photos/M0OIyN5u8ZM) | Tuscany, Italy | Luxury travel, Tuscany card | 1280×800, 74 KB |
+| `hotel/event-room-round-tables.jpg` | Filip Rankovic Grobgaard | [EJQnHC6GEe8](https://unsplash.com/photos/EJQnHC6GEe8) | not stated | Hotels, group bookings | 1200×900, 172 KB |
+| `about/paphos-tombs-of-the-kings.jpg` | Anastasius | [Jo1SD_0MYmg](https://unsplash.com/photos/Jo1SD_0MYmg) | Paphos, Cyprus ("Kings Tombs") | About page, story | 1200×900, 197 KB |
+
 ## Kept photos
 
-"Not recorded" means the file was already in the repository and nothing in it
-says where the photo came from. Those licences could not be verified.
+Seven of these had no recorded source. They were matched to their originals on
+Unsplash by image comparison on 28 December 2026, and each licence was read on
+the photo's page.
 
 | File in `public/images/` | What it shows | Used on | Source |
 |---|---|---|---|
-| `destinations/nassau-cruise-port.jpg` (1200×675, 202 KB) | Cruise ships in Nassau, Bahamas | Cruises, Caribbean card (was `services/cruises.jpg`) | Not recorded |
-| `destinations/south-america.jpg` (800×501, 66 KB) | Christ the Redeemer, Rio de Janeiro | Cruises, South America card | Not recorded |
-| `luxury/maldives.jpg` (1200×750, 191 KB) | Overwater villas | Luxury travel, Maldives card | Not recorded |
-| `luxury/dubai.jpg` (1200×800, 184 KB) | Dubai skyline | Luxury travel, Dubai card | Not recorded |
-| `luxury/santorini.jpg` (1200×831, 209 KB) | Santorini | Luxury travel, Greek islands card | Not recorded |
-| `luxury/tuscany.jpg` (1200×750, 186 KB) | Tuscan hills | Luxury travel, Tuscany card | Not recorded |
-| `hotel/group-event.jpg` (1200×801, 163 KB) | Conference room | Hotels, group bookings | Not recorded |
-| `paphos-cityscape.jpg` (800×450, 77 KB) | Paphos | About page | Not recorded |
-| `nontari-kalaitsidis.jpg` (1280×1280, 148 KB) | JetSet staff portrait | About, blog author | JetSet |
-| `maro-kokkinou.jpg` (956×1280, 101 KB) | JetSet staff portrait | About | JetSet |
+| `destinations/nassau-cruise-port.jpg` (1200×675, 202 KB) | Cruise ships in Nassau, Bahamas | Cruises, Caribbean card (was `services/cruises.jpg`) | Fernando Jorge, [rMaWin9-9Gk](https://unsplash.com/photos/rMaWin9-9Gk), Unsplash License |
+| `luxury/maldives.jpg` (1200×750, 191 KB) | Overwater villas | Luxury travel, Maldives card | Ishan (@seefromthesky), [DtWyp_4YEes](https://unsplash.com/photos/DtWyp_4YEes), Unsplash License |
+| `luxury/dubai.jpg` (1200×800, 184 KB) | Dubai skyline | Luxury travel, Dubai card | David Rodrigo, [Fr6zexbmjmc](https://unsplash.com/photos/Fr6zexbmjmc), Unsplash License |
+| `luxury/santorini.jpg` (1200×831, 209 KB) | Santorini | Luxury travel, Greek islands card | Pretty Pink, [kYxgm42SQso](https://unsplash.com/photos/kYxgm42SQso), Unsplash License |
+| `nontari-kalaitsidis-portrait.jpg` (1280×1280, 188 KB) | JetSet staff portrait | About, blog author | JetSet; small corner mark removed 28 December 2026 |
+| `maro-kokkinou-portrait.jpg` (956×1280, 128 KB) | JetSet staff portrait | About | JetSet; small corner mark removed 28 December 2026 |
 | `vip/aphrodite-rock-paphos.jpg` (1920×1080, 304 KB) | Aphrodite's Rock, Cyprus | VIP services, homepage VIP band | Unsplash License (commit 42bb89a); photographer not recorded |
 | `vip/blue-lagoon-yachts.jpg` (1920×1080, 496 KB) | Blue Lagoon, Cyprus | VIP services, homepage VIP band | Unsplash License (commit 42bb89a); photographer not recorded |
-| `blog/corporate-travel-cyprus-2026.jpg` (1600×900, 113 KB) | Aircraft wing above clouds | Flights service card | Not recorded |
-| `blog/corporate-travel-policy-cyprus-2026.jpg` (1600×900, 129 KB) | Signing a document | Blog: travel policy template | Not recorded |
-| `blog/luxury-travel-cyprus-2026.jpg` (1600×900, 269 KB) | Motor yacht | Blog: luxury travel 2026 | Not recorded |
+| `blog/corporate-travel-cyprus-2026.jpg` (1600×900, 113 KB) | Aircraft wing above clouds | Flights service card | Ross Parmly, [rf6ywHVkrlY](https://unsplash.com/photos/rf6ywHVkrlY), Unsplash License |
+| `blog/corporate-travel-policy-cyprus-2026.jpg` (1600×900, 129 KB) | Signing a document | Blog: travel policy template | Scott Graham, [OQMZwNd3ThU](https://unsplash.com/photos/OQMZwNd3ThU), Unsplash License |
+| `blog/luxury-travel-cyprus-2026.jpg` (1600×900, 269 KB) | Motor yacht | Blog: luxury travel 2026 | Marcin Ciszewski, [Zexjl0v3MRU](https://unsplash.com/photos/Zexjl0v3MRU), Unsplash License |
 | `blog/uk-eta-cyprus-residents.jpg` (1600×900, 142 KB) | Westminster, London | Blog: UK ETA | pxhere 772846, CC0 (commit 566e534) |
 | `blog/switzerland-ski-holidays-from-cyprus.jpg` (1600×900, 209 KB) | Matterhorn | Blog: Swiss ski holidays | pxhere, CC0 (commit 4802eb7) |
 | `blog/seychelles-from-cyprus-guide.jpg` (1600×900, 234 KB) | Granite boulders and sea | Blog: Seychelles | pxhere, CC0 (commit 4802eb7) |

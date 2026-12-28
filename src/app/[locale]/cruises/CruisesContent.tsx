@@ -75,7 +75,7 @@ const destinationImages: Record<(typeof destinations)[number], string> = {
   northern: "/images/destinations/geiranger-fjord-cruise-ship.jpg",
   asia: "/images/destinations/hong-kong-island-harbour.jpg",
   australia: "/images/destinations/sydney-harbour-opera-house.jpg",
-  southAmerica: "/images/destinations/south-america.jpg",
+  southAmerica: "/images/destinations/rio-sugarloaf-botafogo-bay.jpg",
   middleEast: "/images/destinations/muscat-mutrah-bay.jpg",
   worldCruises: "/images/destinations/ocean-voyage-cruise-ship.jpg",
 };

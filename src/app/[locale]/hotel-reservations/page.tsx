@@ -458,7 +458,7 @@ export default async function HotelReservationsPage({
             <div className="flex-1 w-full">
               <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
                 <Image
-                  src="/images/hotel/group-event.jpg"
+                  src="/images/hotel/event-room-round-tables.jpg"
                   alt={t("groupImageAlt")}
                   fill
                   loading="lazy"
