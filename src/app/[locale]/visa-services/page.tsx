@@ -27,6 +27,34 @@ import JsonLd from "@/components/seo/JsonLd";
 import CTABanner from "@/components/sections/CTABanner";
 import Accordion from "@/components/ui/Accordion";
 
+// Document lists per country; tests/visa-document-lists.test.js guards the
+// order, the points and their rules in both languages.
+const COUNTRY_LISTS = [
+  {
+    key: "uk",
+    points: ["passport", "residence", "work", "money", "plan", "sponsor", "translation", "children"],
+    href: "https://www.gov.uk/standard-visitor",
+  },
+  {
+    key: "us",
+    points: ["passport", "ds160", "fee", "photo", "residence", "ties", "children"],
+    href: "https://cy.usembassy.gov/tourism-and-business-visas/",
+  },
+] as const;
+
+function DocumentList({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-3">
+      {items.map((item) => (
+        <li key={item} className="flex items-start gap-3">
+          <FileCheck className="h-4 w-4 text-brand-gold flex-shrink-0 mt-1" />
+          <span className="text-brand-navy/80 text-sm">{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -176,6 +204,8 @@ export default async function VisaServicesPage({
   // faq1 is the Schengen question; it is listed last, like the Schengen
   // entries in visaTypes and visaCards above.
   const faqs = [
+    { q: t("faq6Q"), a: t("faq6A") },
+    { q: t("faq7Q"), a: t("faq7A") },
     { q: t("faq2Q"), a: t("faq2A") },
     { q: t("faq3Q"), a: t("faq3A") },
     { q: t("faq4Q"), a: t("faq4A") },
@@ -416,17 +446,43 @@ export default async function VisaServicesPage({
                 </p>
               </div>
             </div>
-            <ul className="space-y-3 mb-8">
-              {documents.map((doc) => (
-                <li key={doc} className="flex items-start gap-3">
-                  <FileCheck className="h-4 w-4 text-brand-gold flex-shrink-0 mt-1" />
-                  <span className="text-brand-navy/80 text-sm">{doc}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="text-brand-navy/70 text-xs">
-              {t("checklistNote")}
-            </p>
+            {COUNTRY_LISTS.map(({ key, points, href }) => (
+              <div key={key} className="mb-8 border-t border-brand-navy/10 pt-6">
+                <h3 className="text-lg font-bold text-brand-navy mb-1">
+                  {t(`checklists.${key}.title`)}
+                </h3>
+                <p className="text-brand-navy/70 text-sm mb-4">
+                  {t(`checklists.${key}.intro`)}
+                </p>
+                <DocumentList
+                  items={points.map((point) => t(`checklists.${key}.points.${point}`))}
+                />
+                <p className="mt-4 text-brand-navy/80 text-sm leading-relaxed">
+                  {t(`checklists.${key}.note`)}
+                </p>
+                <p className="mt-2 text-brand-navy/70 text-sm">
+                  {t("checklistSource")}{" "}
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-navy underline hover:text-brand-gold-ink"
+                  >
+                    {t(`checklists.${key}.source`)}
+                  </a>
+                </p>
+              </div>
+            ))}
+            <div className="mb-8 border-t border-brand-navy/10 pt-6">
+              <h3 className="text-lg font-bold text-brand-navy mb-4">
+                {t("checklistOtherTitle")}
+              </h3>
+              <DocumentList items={documents} />
+            </div>
+            <div className="space-y-3 border-t border-brand-navy/10 pt-6 text-brand-navy/80 text-sm leading-relaxed">
+              <p>{t("checklistNote")}</p>
+              <p>{t("checklistPrivacy")}</p>
+            </div>
           </div>
         </div>
       </section>
