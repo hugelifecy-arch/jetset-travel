@@ -17,7 +17,7 @@ const MENTION = /🇷🇺|russia|moscow|petersburg|росси|москв|пет�
 
 /** The Russian language, and Russian citizens who travel to Cyprus or need a visa elsewhere. In small letters. */
 const ALLOWED = [
-  "english, russian", "russian-speaking", "russian-language", "russian name", "russian site", "russian (full", "(russian:",
+  "english, russian", "russian-speaking", "russian-language", "russian name", "russian site", "russian (full", "(russian:", "in greek or russian",
   "russian citizens", "russian nationals", "russian passport", "citizens of russia",
   "россиян", "граждане россии", "граждан россии", "гражданам россии", "из россии",
 ];

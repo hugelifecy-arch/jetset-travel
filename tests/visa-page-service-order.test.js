@@ -96,7 +96,7 @@ describe("visa services page: Schengen is listed last", () => {
 
     it(`${locale}: faq1 is the Schengen question, and no other FAQ is`, () => {
       assert.match(messages.faq1Q, schengen);
-      for (const n of [2, 3, 4, 5]) {
+      for (const n of [2, 3, 4, 5, 6, 7]) {
         assert.doesNotMatch(messages[`faq${n}Q`], schengen);
       }
     });
