@@ -863,11 +863,11 @@ export default function CruisesContent({ locale }: { locale: string }) {
                   className="inline-flex items-center rounded-full bg-brand-gold px-10 py-4 text-sm font-semibold text-brand-navy hover:bg-brand-gold/90 transition-colors disabled:opacity-60 shadow-lg"
                 >
                   {formStatus === "submitting" ? (
-                    <>{t("formSubmitting")}</>
+                    <span>{t("formSubmitting")}</span>
                   ) : (
                     <>
                       <Send className="mr-2 h-4 w-4" />
-                      {t("formSubmit")}
+                      <span>{t("formSubmit")}</span>
                     </>
                   )}
                 </button>

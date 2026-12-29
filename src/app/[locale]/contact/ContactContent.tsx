@@ -387,10 +387,10 @@ export default function ContactContent() {
                     className="inline-flex items-center justify-center rounded-full bg-brand-gold px-8 py-3.5 text-sm font-semibold text-brand-navy hover:bg-brand-gold/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
-                      t("bookingConsultation")
+                      <span>{t("bookingConsultation")}</span>
                     ) : (
                       <>
-                        {t("bookConsultation")}
+                        <span>{t("bookConsultation")}</span>
                         <Send className="ml-2 h-4 w-4" />
                       </>
                     )}
