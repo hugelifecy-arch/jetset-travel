@@ -254,7 +254,7 @@ export default function LuxuryForm({
             {t("stepProgress", { current: step + 1, total: STEP_FIELDS.length })}
           </span>
           <span className="sr-only">: </span>
-          {stepTitle}
+          <span>{stepTitle}</span>
         </h3>
         {stepHint && (
           <p id="lux-step-hint" className="mt-2 text-sm text-brand-navy/70">

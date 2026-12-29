@@ -8,13 +8,15 @@
  * thank-you. The submit buttons did this when they changed from "Submit" to
  * "Submitting…".
  *
- * Text that comes and goes therefore needs an element of its own:
- * <span>{t("submit")}</span>. React then removes the span, with whatever the
- * browser made of the text inside. (When one text beside an icon replaces
- * another, nothing fails, but the visitor keeps seeing the old one.) One case is
- * safe without a span: a text that is the only child of its element, as in
- * <button>{busy ? "…" : "Send"}</button>, because React then replaces the whole
- * content of the element.
+ * A text that only changes, beside other content, does not fail, but the visitor
+ * keeps seeing the old one: React writes the new text into its own node, which is
+ * no longer on the page. The step heading of the luxury form did this.
+ *
+ * Both kinds of text therefore need an element of their own:
+ * <span>{t("submit")}</span>. React then removes the span, or replaces its whole
+ * content, with whatever the browser made of the text inside. One case is safe
+ * without a span: a text that is already the only child of its element, as in
+ * <button>{busy ? "…" : "Send"}</button>.
  *
  * There is no browser here, so the test reads the JSX of each form.
  */
@@ -50,11 +52,23 @@ function branches(node) {
   });
 }
 
-/** Texts that React adds or removes on their own, as source code. */
+/** One of several texts, picked by a variable: titles[step]. */
+const isPicked = (node) => ts.isElementAccessExpression(node) && !ts.isLiteralExpression(node.argumentExpression);
+
+/** Texts that React adds, removes or changes on their own, as source code. */
 function looseTexts(code, file = "form.tsx") {
   const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const found = [];
   const report = (node) => found.push(node.getText(source).trim());
+
+  // {title} stands for what title was set to: const title = titles[step].
+  const constants = new Map();
+  const collect = (node) => {
+    if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && node.initializer) constants.set(node.name.text, node.initializer);
+    ts.forEachChild(node, collect);
+  };
+  collect(source);
+  const meaning = (node) => (ts.isIdentifier(node) && constants.get(node.text)) || node;
 
   const textsInFragment = (fragment) => {
     for (const child of childrenOf(fragment)) {
@@ -70,7 +84,9 @@ function looseTexts(code, file = "form.tsx") {
       const onlyChild = ts.isJsxElement(node) && children.length === 1;
       for (const child of children) {
         if (!ts.isJsxExpression(child)) continue;
-        for (const branch of branches(child.expression) ?? []) {
+        const shown = meaning(child.expression);
+        if (isPicked(shown) && !onlyChild) report(child.expression);
+        for (const branch of branches(shown) ?? []) {
           if (ts.isJsxFragment(branch)) textsInFragment(branch);
           else if (!isElement(branch) && !isNothing(branch) && !onlyChild) report(branch);
         }
@@ -97,10 +113,17 @@ describe("the check itself", () => {
     assert.deepEqual(button('{busy ? <>{t("busy")}</> : <Icon />}'), ['t("busy")']);
   });
 
+  it("finds a text beside other content that is swapped for another", () => {
+    assert.deepEqual(button("<Icon />{titles[step]}"), ["titles[step]"]);
+    assert.deepEqual(looseTexts("const title = [a, b][step]; const h = <h3><Icon />{title}</h3>;"), ["title"]);
+    assert.deepEqual(looseTexts('const title = last ? t("b") : t("a"); const h = <h3><Icon />{title}</h3>;'), ['t("b")', 't("a")']);
+  });
+
   it("accepts a text in its own element or alone in its element", () => {
     assert.deepEqual(button('{busy ? <span>{t("busy")}</span> : <><span>{t("send")}</span><Icon /></>}'), []);
     assert.deepEqual(button('{busy ? t("busy") : t("send")}'), []);
     assert.deepEqual(button('{t("send")}<Icon />{error && <p>{error}</p>}'), []);
+    assert.deepEqual(looseTexts("const title = [a, b][step]; const h = <h3><Icon /><span>{title}</span></h3>;"), []);
   });
 });
 
