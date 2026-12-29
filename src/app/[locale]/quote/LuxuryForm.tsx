@@ -502,10 +502,10 @@ export default function LuxuryForm({
             className={`${primaryButton} flex-1 sm:flex-none sm:ml-auto`}
           >
             {isSubmitting ? (
-              t("submitting")
+              <span>{t("submitting")}</span>
             ) : (
               <>
-                {t("submitLuxury")}
+                <span>{t("submitLuxury")}</span>
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </>
             )}
