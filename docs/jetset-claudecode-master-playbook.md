@@ -375,6 +375,8 @@ the owner's decision. See CLAUDE.md task 10.]
 NOTE: Update reviewCount as real Google reviews accumulate.
 
 SCHEMA 6 — Review (on homepage, for each testimonial):
+[WITHDRAWN: do not implement. The site quotes no reviews and carries no review
+markup. See CLAUDE.md task 10.]
 {
   "@context": "https://schema.org",
   "@type": "Review",
@@ -437,7 +439,7 @@ SCHEMA 7 — FAQPage (on /en/faq and /ru/faq):
       "name": "Can JetSet Travel help with corporate travel for my company?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Absolutely. We provide full corporate travel management including policy-compliant bookings, consolidated invoicing, duty of care compliance, negotiated corporate rates, and 24/7 disruption handling. We serve 520+ corporate clients across law, finance, healthcare, technology, and real estate sectors."
+        "text": "Absolutely. We provide full corporate travel management including policy-compliant bookings, consolidated invoicing, duty of care compliance, negotiated corporate rates, and 24/7 disruption handling. We serve 520+ clients, including 250+ companies."
       }
     }
   ]
@@ -476,7 +478,7 @@ PAGE: /en (Homepage)
   title: "Travel Agency in Paphos, Cyprus | JetSet Travel — IATA Accredited"
   description: "IATA-accredited travel agency in Paphos, Cyprus. Corporate travel, luxury holidays, flights, hotels, visa services & 24/7 support. Serving Cyprus since 2006. Get a free quote."
   og:title: "JetSet Travel Cyprus — Your IATA-Accredited Travel Partner in Paphos"
-  og:description: "Corporate travel management, luxury holidays, flight booking, hotel reservations & visa services. 24/7 WhatsApp support. 520+ corporate clients."
+  og:description: "Corporate travel management, luxury holidays, flight booking, hotel reservations & visa services. 24/7 WhatsApp support. 520+ clients."
   og:image: "https://www.jetset-travel.com/images/hero-bg.jpg"
   og:url: "https://www.jetset-travel.com/en"
   og:type: "website"
@@ -514,15 +516,15 @@ PAGE: /en/visa-services
 
 PAGE: /en/cruises
   title: "Cruise Booking Cyprus | Mediterranean Cruises — JetSet Travel Paphos"
-  description: "Book cruises from Cyprus. Mediterranean, Greek Islands, Caribbean. All major cruise lines. IATA accredited. JetSet Travel, Paphos."
+  description: "Book cruises from Cyprus. Mediterranean, Greek Islands, Caribbean. Major and luxury cruise lines. IATA accredited. JetSet Travel, Paphos."
   og:title: "Cruise Booking from Cyprus — JetSet Travel"
-  og:description: "Mediterranean and worldwide cruise booking from Cyprus. All major cruise lines."
+  og:description: "Mediterranean and worldwide cruise booking from Cyprus. Major and luxury cruise lines."
 
 PAGE: /en/about
-  title: "About JetSet Travel Cyprus | IATA Accredited Since 2006 — Paphos"
-  description: "JetSet K&K Travel Ltd — IATA accredited travel agency in Paphos, Cyprus since 2006. Tourism Licence 7775. 520+ corporate clients. Meet our team."
+  title: "About JetSet Travel Cyprus | In Paphos Since 2006"
+  description: "JetSet K&K Travel Ltd — travel agency in Paphos, Cyprus, founded in 2006. IATA accredited, Tourism Licence 7775. 520+ clients. Meet our team."
   og:title: "About JetSet Travel — 20+ Years in Paphos, Cyprus"
-  og:description: "IATA accredited since 2006. Tourism Licence 7775. 520+ corporate clients across Cyprus."
+  og:description: "IATA accredited since 2020. Tourism Licence 7775. 520+ clients across Cyprus."
 
 PAGE: /en/contact
   title: "Contact JetSet Travel Paphos | Get a Free Quote — Cyprus"
@@ -572,11 +574,11 @@ PAGE: /ru/visa-services
 
 PAGE: /ru/cruises
   title: "Круизы из Кипра | Средиземноморские Круизы — JetSet Travel Пафос"
-  description: "Бронирование круизов с Кипра. Средиземноморье, Греческие острова, Карибы. Все крупные круизные линии."
+  description: "Бронирование круизов с Кипра. Средиземноморье, Греческие острова, Карибы. Крупные и люксовые круизные линии."
 
 PAGE: /ru/about
-  title: "О JetSet Travel Кипр | Аккредитация IATA с 2006 — Пафос"
-  description: "JetSet K&K Travel Ltd — турагентство с аккредитацией IATA в Пафосе, Кипр с 2006 года. Лицензия 7775. 520+ корпоративных клиентов."
+  title: "О компании JetSet Travel Кипр | В Пафосе с 2006 года"
+  description: "JetSet K&K Travel Ltd — турагентство в Пафосе, Кипр, основано в 2006 году. Аккредитация IATA, лицензия 7775. 520+ клиентов."
 
 PAGE: /ru/contact
   title: "Контакты JetSet Travel Пафос | Бесплатная Консультация — Кипр"
@@ -613,14 +615,14 @@ Create the route: /app/[locale]/paphos-travel-agency/page.tsx
 
 PAGE METADATA:
   title: "Travel Agency in Paphos | IATA Accredited — JetSet Travel Cyprus"
-  description: "Looking for a trusted travel agency in Paphos? JetSet Travel is IATA accredited with 20+ years experience. Flights, hotels, visa services, corporate & luxury travel. Visit us at 26A Agapinoros."
+  description: "Looking for a trusted travel agency in Paphos? JetSet Travel was founded in 2006 and is IATA accredited. Flights, hotels, visa services, corporate & luxury travel. Visit us at 26A Agapinoros."
 
 PAGE CONTENT STRUCTURE:
 Match the existing site design system (Tailwind, same typography, same color scheme, same component patterns).
 
 SECTION 1 — Hero
   H1: "Trusted Travel Agency in Paphos, Cyprus"
-  Subtext: "IATA-accredited since 2006. Corporate travel, luxury holidays, flights, hotels, visa services — everything handled by one accountable team in Paphos."
+  Subtext: "In Paphos since 2006. Corporate travel, luxury holidays, flights, hotels, visa services — everything handled by one accountable team in Paphos."
   CTA buttons: "Get a Free Quote" → /en/quote  |  "Call Us" → tel:+35799478073
   Background: Use the same hero image pattern as homepage or a Paphos-themed image
 
@@ -644,8 +646,8 @@ SECTION 4 — "Why Paphos Businesses Choose JetSet"
   - IATA Accredited — direct ticket issuance, guaranteed fares
   - 24/7 WhatsApp Support — real-time disruption handling
   - Bilingual Service — English and Russian
-  - 20+ Years Experience — trusted by 520+ corporate clients
-  Stats bar: 520+ Corporate Clients | 20+ Years | 24/7 Support | 98% Satisfaction
+  - 20+ Years Experience — 520+ clients
+  Stats bar: 520+ Clients | 20+ Years | 24/7 Support | 250+ Corporate Clients
 
 SECTION 5 — "Visit Our Paphos Office"
   H2: "Visit Our Paphos Office"
@@ -658,14 +660,14 @@ SECTION 5 — "Visit Our Paphos Office"
 
 SECTION 6 — "What Our Paphos Clients Say"
   H2: "What Our Paphos Clients Say"
-  Reuse the 3 testimonials from homepage (Maria K., Andreas P., Dmitry S.) with star ratings
+  [WITHDRAWN: no quotes.] Show the rating on Google with its number of reviews, its date and the link to the profile (REVIEW_AGGREGATE in src/lib/seo.ts)
 
 SECTION 7 — FAQ
   H2: "Frequently Asked Questions About Travel Agencies in Paphos"
   Use an accordion/expandable UI. Include these Q&As:
 
   Q: "Is JetSet Travel the only IATA-accredited agency in Paphos?"
-  A: "JetSet Travel is one of the few fully IATA-accredited travel agencies in Paphos (code: 14200130). IATA accreditation means we issue airline tickets directly through the Global Distribution System, giving you access to the best available fares with full consumer protection."
+  A: "JetSet Travel is an IATA-accredited travel agency in Paphos (code 14200130, accredited since 2020). IATA accreditation means we issue airline tickets directly through the Global Distribution System, giving you access to the best available fares with full consumer protection."
 
   Q: "What areas does JetSet Travel serve from Paphos?"
   A: "While our office is in Paphos, we serve clients across all of Cyprus including Limassol, Nicosia, and Larnaca. We also handle international corporate travel and luxury holidays for clients worldwide."
@@ -848,7 +850,7 @@ PAGES TO CREATE:
 
 1. /ru/turisticheskoe-agentstvo-pafos (= /en/paphos-travel-agency)
    title: "Турагентство в Пафосе, Кипр | JetSet Travel — Аккредитация IATA"
-   description: "Ищете надёжное турагентство в Пафосе? JetSet Travel — аккредитация IATA, 20+ лет опыта. Авиабилеты, отели, визы, корпоративные и люкс поездки. 26A Агапинорос, Пафос."
+   description: "Ищете надёжное турагентство в Пафосе? JetSet Travel основано в 2006 году и имеет аккредитацию IATA. Авиабилеты, отели, визы, корпоративные и люкс поездки. 26A Агапинорос, Пафос."
    H1: "Надёжное Турагентство в Пафосе, Кипр"
    Translate all sections from English equivalent. FAQPage schema in Russian.
 
@@ -1062,7 +1064,7 @@ CATEGORIES AND QUESTIONS:
 
 CATEGORY: General
 Q: "What is JetSet Travel?"
-A: "JetSet Travel is an IATA-accredited travel agency based in Paphos, Cyprus, operating since 2006. We provide corporate travel management, luxury travel planning, flight booking, hotel reservations, visa services, and cruise booking for both businesses and individual travellers across Cyprus and internationally."
+A: "JetSet Travel is a travel agency in Paphos, Cyprus, founded in 2006 and IATA-accredited since 2020. We provide corporate travel management, luxury travel planning, flight booking, hotel reservations, visa services, and cruise booking for both businesses and individual travellers across Cyprus and internationally."
 
 Q: "Where is JetSet Travel located?"
 A: "Our office is at 26A Agapinoros, 8049 Paphos, Cyprus. We're open Monday to Friday, 9:00 AM to 6:00 PM. You can also reach us 24/7 via WhatsApp at +357 99 478 073."
@@ -1082,7 +1084,7 @@ A: "Our fee structure depends on the service. Corporate travel clients typically
 
 CATEGORY: Corporate Travel
 Q: "Can you manage travel for my entire company?"
-A: "Yes. We manage corporate travel for 520+ business clients across Cyprus. We handle everything from individual executive trips to multi-team international conferences, with policy compliance, consolidated invoicing, and 24/7 disruption support."
+A: "Yes. We manage corporate travel for 250+ companies across Cyprus. We handle everything from individual executive trips to multi-team international conferences, with policy compliance, consolidated invoicing, and 24/7 disruption support."
 
 Q: "Do you provide consolidated invoicing?"
 A: "Absolutely. One of our core corporate services is clean, finance-ready documentation. You receive consolidated invoices that align with your company's compliance requirements — no more chasing receipts across platforms."
@@ -1115,14 +1117,13 @@ PROJECT: JetSet Travel Cyprus
 TASK: Make trust signals more prominent across the site.
 
 STEP 1 — Create a "Trust Bar" component that appears on EVERY page just below the header:
-  Horizontal bar with: IATA Accredited (with logo) | Tourism Licence 7775 (with logo) | 20+ Years Experience | 520+ Corporate Clients | 24/7 Support
+  Horizontal bar with: IATA Accredited (with logo) | Tourism Licence 7775 (with logo) | 20+ Years Experience | 520+ Clients | 24/7 Support
   Style: subtle background (light grey or brand color tint), small logos, professional font
   Must be responsive — horizontal on desktop, 2-row grid on mobile
 
-STEP 2 — Enhance the homepage testimonials:
-  - Add star rating display (★★★★★ 5/5) visually next to each review
-  - Add "Verified on Google Reviews" badge
-  - Add a "View All Reviews" button linking to Google Business Profile
+STEP 2 — Show the rating on Google with its number of reviews, its date, the note
+  on who checks the reviews and a "View All Reviews" link to Google Business Profile
+  (no quotes, no "verified" badge)
 
 STEP 3 — Add a "Response Time" badge near every quote/contact form:
   "⚡ Average response time: under 2 hours"
@@ -1176,7 +1177,7 @@ The About page likely has minimal content. Expand it to include:
 H1: "About JetSet Travel — Your Trusted Partner in Cyprus Since 2006"
 
 H2: "Our Story"
-  200 words: Founded in 2006 in Paphos, Cyprus. IATA accredited. Started as a flight ticketing office, grew into a full-service corporate and luxury travel management company. Now serving 520+ corporate clients.
+  200 words: Founded in 2006 in Paphos, Cyprus. IATA accredited since 2020. Started as a flight ticketing office, grew into a full-service corporate and luxury travel management company. Now serving 520+ clients, including 250+ companies.
 
 H2: "Our Credentials"
   Display cards:

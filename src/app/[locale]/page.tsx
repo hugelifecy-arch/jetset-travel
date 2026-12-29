@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { setRequestLocale } from "next-intl/server";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, reviewAggregateFor } from "@/lib/seo";
 import HeroSection from "@/components/sections/HeroSection";
 import TrustCredentialsBar from "@/components/sections/TrustCredentialsBar";
 import AboutBlurb from "@/components/sections/AboutBlurb";
@@ -49,8 +49,8 @@ export async function generateMetadata({
   // private travel) and keeps "Paphos" in the title; /en/paphos-travel-agency
   // and /ru/turisticheskoe-agentstvo-pafos own the local "travel agent in
   // Paphos / visit our office" angle. The H1 (messages hero.title) follows
-  // the same split. Every claim here (since 2006, Licence 7775, free quote,
-  // 24/7 WhatsApp) is already stated elsewhere on the site.
+  // the same split. Every claim here (founded in 2006, IATA, Licence 7775,
+  // free quote) is already stated elsewhere on the site.
   return buildPageMetadata({
     locale,
     title:
@@ -60,7 +60,7 @@ export async function generateMetadata({
     description:
       locale === "ru"
         ? "JetSet Travel — турагентство на Кипре с аккредитацией IATA, офис в Пафосе с 2006 года (лицензия 7775). Командировки, премиум-отдых, визы и авиабилеты."
-        : "IATA-accredited Cyprus travel agency in Paphos since 2006 (Licence 7775): corporate travel, luxury holidays, flights and visas. Free quote, 24/7 WhatsApp.",
+        : "Cyprus travel agency in Paphos, founded in 2006. IATA-accredited, Tourism Licence 7775. Corporate travel, luxury holidays, flights and visas. Free quote.",
     keywords:
       locale === "ru"
         ? ["туристическое агентство Кипр", "IATA турагентство Пафос", "авиабилеты Пафос", "туры из Кипра", "бронирование отелей Кипр", "корпоративные поездки Кипр", "JetSet Travel", "турагентство с IATA Пафос", "лучшее турагентство в Пафосе для бизнеса", "корпоративное турагентство Кипр"]
@@ -85,7 +85,7 @@ export default async function HomePage({
       {/* Hero image preload is emitted by next/image (priority) in HeroSection;
           a manual raw-file preload here would double-download the asset. */}
       <HeroSection />
-      <TrustCredentialsBar />
+      <TrustCredentialsBar googleRating={reviewAggregateFor(locale).rating} />
       <AboutBlurb />
       <ServicesGrid />
       <VipLuxurySection />

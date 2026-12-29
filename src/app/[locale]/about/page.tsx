@@ -28,12 +28,12 @@ export async function generateMetadata({
     routePath: "/about",
     title:
       locale === "ru"
-        ? "О компании JetSet Travel Кипр | 20+ лет — IATA"
-        : "About JetSet Travel Cyprus | 20+ Years — IATA",
+        ? "О компании JetSet Travel Кипр | В Пафосе с 2006 года"
+        : "About JetSet Travel Cyprus | In Paphos Since 2006",
     description:
       locale === "ru"
-        ? "JetSet K&K Travel Ltd, основана в 2006 году в Пафосе, Кипр. Аккредитация IATA (14200130), туристическая лицензия 7775. Обслуживаем 520+ клиентов с удовлетворённостью 98%."
-        : "JetSet K&K Travel Ltd, established 2006 in Paphos, Cyprus. IATA accredited (14200130), Tourism Licence 7775. Serving 520+ clients with 98% satisfaction.",
+        ? "JetSet K&K Travel Ltd — турагентство в Пафосе, основанное в 2006 году. Аккредитация IATA, лицензия 7775. Более 520 клиентов, из них более 250 — компании."
+        : "JetSet K&K Travel Ltd, established 2006 in Paphos, Cyprus. IATA accredited (14200130), Tourism Licence 7775. More than 520 clients, over 250 of them companies.",
     keywords:
       locale === "ru"
         ? ["о компании JetSet Travel", "турагентство Пафос Кипр", "IATA аккредитация", "туристическая лицензия 7775"]
@@ -102,8 +102,8 @@ export default async function AboutPage({
     url: "https://www.jetset-travel.com",
     logo: "https://www.jetset-travel.com/images/jetset-logo.svg",
     description: isRussian
-      ? "Аккредитованное IATA туристическое агентство в Пафосе, Кипр. Более 20 лет опыта в корпоративных и премиальных путешествиях."
-      : "IATA-accredited travel agency in Paphos, Cyprus. Over 20 years of experience in corporate and luxury travel.",
+      ? "Туристическое агентство в Пафосе, Кипр. Основано в 2006 году, имеет аккредитацию IATA. Корпоративные и премиальные путешествия."
+      : "Travel agency in Paphos, Cyprus, founded in 2006 and IATA-accredited. Corporate and luxury travel.",
     foundingDate: "2006",
     foundingLocation: {
       "@type": "Place",

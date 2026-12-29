@@ -26,7 +26,7 @@ status: "published"
 
 On the cruise lines' own websites we could confirm two luxury calls at Limassol in 2027, both Regent: Seven Seas Navigator stays overnight on 21–22 January, and Seven Seas Mariner calls on 3 October. Both are stops on voyages between Istanbul and Athens, so you still board in Istanbul or Athens.
 
-JetSet Travel is an IATA-accredited travel agency in Paphos (IATA 14200130, Tourism Licence 7775). We book cruises with all the major lines and add the parts the cruise line leaves to you: flights from Larnaca or Paphos, a hotel the night before, transfers to the port and, if you like, [VIP airport service in Cyprus](/en/blog/vip-airport-service-larnaca-paphos). This guide uses the cruise lines' own websites wherever possible; where a fact comes from somewhere else, we say so.
+JetSet Travel is an IATA-accredited travel agency in Paphos (IATA 14200130, Tourism Licence 7775). We book cruises with the major lines and add the parts the cruise line leaves to you: flights from Larnaca or Paphos, a hotel the night before, transfers to the port and, if you like, [VIP airport service in Cyprus](/en/blog/vip-airport-service-larnaca-paphos). This guide uses the cruise lines' own websites wherever possible; where a fact comes from somewhere else, we say so.
 
 ## The Four Luxury Lines at a Glance
 

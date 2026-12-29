@@ -1,6 +1,6 @@
 import { Star } from "lucide-react";
-import { useTranslations } from "next-intl";
-import { REVIEW_AGGREGATE } from "@/lib/seo";
+import { useLocale, useTranslations } from "next-intl";
+import { reviewAggregateFor } from "@/lib/seo";
 
 // Quote cards were removed: the earlier homepage quotes could not be traced
 // to published Google reviews (see audit note in app/[locale]/page.tsx).
@@ -9,20 +9,17 @@ import { REVIEW_AGGREGATE } from "@/lib/seo";
 // reviewer's name as shown there.
 export default function GoogleReviews() {
   const t = useTranslations("reviews");
+  const locale = useLocale();
 
   return (
-    <section className="bg-white py-20 sm:py-24">
+    <section id="google-rating" className="scroll-mt-20 bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
         <h2 className="font-display text-3xl font-bold tracking-tight text-brand-navy sm:text-4xl">
           {t("title")}
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-brand-navy/70">
-          {t("subtitle")}
-        </p>
-
-        {/* The aggregate the TravelAgency schema claims, shown on-page so
-            the markup matches visible content (single source of truth:
-            REVIEW_AGGREGATE in lib/seo.ts). */}
+        {/* Visible text only, no rating markup (single source of truth:
+            REVIEW_AGGREGATE in lib/seo.ts). The note says who checks the
+            reviews; keep it next to the rating. */}
         <div className="mx-auto mt-10 max-w-md rounded-2xl border border-brand-navy/10 bg-brand-light/40 px-6 py-8 shadow-card">
           <div className="flex items-center justify-center gap-1" aria-hidden="true">
             {Array.from({ length: 5 }).map((_, s) => (
@@ -30,10 +27,7 @@ export default function GoogleReviews() {
             ))}
           </div>
           <p className="mt-3 text-base font-semibold text-brand-navy">
-            {t("aggregateLine", {
-              rating: REVIEW_AGGREGATE.ratingValue,
-              count: REVIEW_AGGREGATE.reviewCount,
-            })}
+            {t("aggregateLine", reviewAggregateFor(locale))}
           </p>
           <a
             href="https://www.google.com/search?q=JetSet+Travel+Agency+-+Paphos#lrd=0x14e706ec2d62587f:0x4161901d9b64e1b4,1"
@@ -44,6 +38,9 @@ export default function GoogleReviews() {
             {t("viewAllReviews")} &rarr;
           </a>
         </div>
+        <p className="mx-auto mt-6 max-w-2xl text-sm text-brand-navy/70">
+          {t("notice")}
+        </p>
       </div>
     </section>
   );

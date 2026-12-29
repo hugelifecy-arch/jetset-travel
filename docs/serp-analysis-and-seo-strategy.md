@@ -223,7 +223,7 @@ Current title tags are good but could be more compelling:
 
 | Page | Current Title | Suggested Improvement |
 |------|-------------|----------------------|
-| Homepage | "Travel Agency in Paphos, Cyprus \| JetSet Travel — IATA Accredited" | "Travel Agency in Paphos \| JetSet Travel Cyprus — IATA Accredited Since 2006" |
+| Homepage | "Travel Agency in Paphos, Cyprus \| JetSet Travel — IATA Accredited" | "Travel Agency in Paphos \| JetSet Travel Cyprus — Since 2006" |
 | Corporate | "Corporate Travel Agency Cyprus \| Business Travel Management — JetSet Travel" | "Corporate Travel Agency Paphos \| Business Travel Cyprus — 24/7 Support" |
 | Luxury | "Luxury Travel Agency Paphos \| Premium Holiday Planning — JetSet Travel Cyprus" | "Luxury Travel Paphos \| Bespoke Holidays & VIP Service — JetSet Travel" |
 

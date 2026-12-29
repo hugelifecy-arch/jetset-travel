@@ -2,9 +2,14 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Clock, Users, HeartHandshake, Award } from "lucide-react";
+import { Clock, Users, Star, Award } from "lucide-react";
 
-export default function TrustCredentialsBar() {
+export default function TrustCredentialsBar({
+  googleRating,
+}: {
+  /** The rating as the page's language writes it (reviewAggregateFor). */
+  googleRating: string;
+}) {
   const t = useTranslations("credentialsBar");
   const tCommon = useTranslations("common");
 
@@ -67,13 +72,17 @@ export default function TrustCredentialsBar() {
             </span>
           </div>
 
-          {/* 98% Satisfaction */}
-          <div className="flex items-center gap-2.5">
-            <HeartHandshake className="h-6 w-6 flex-none text-brand-gold" />
-            <span className="text-sm font-medium text-brand-navy/80">
-              {t("satisfaction")}
+          {/* Rating on Google: leads to the section with the number of
+              reviews, the date and the link to the profile. */}
+          <a
+            href="#google-rating"
+            className="group flex min-h-11 items-center gap-2.5"
+          >
+            <Star className="h-6 w-6 flex-none text-brand-gold" />
+            <span className="text-sm font-medium text-brand-navy/80 underline decoration-brand-gold/60 underline-offset-4 group-hover:text-brand-navy">
+              {t("googleRating", { rating: googleRating })}
             </span>
-          </div>
+          </a>
         </div>
       </div>
     </section>

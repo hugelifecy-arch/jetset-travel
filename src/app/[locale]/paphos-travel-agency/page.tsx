@@ -38,7 +38,7 @@ export async function generateMetadata({
         : "Paphos Travel Agent: Visit Our Office on Agapinoros St",
     description:
       locale === "ru"
-        ? "Ищете надёжное туристическое агентство в Пафосе? JetSet Travel — аккредитация IATA, 20+ лет опыта. Корпоративные поездки, авиабилеты, отели, визовые услуги. Посетите нас: Агапинорос 26А."
+        ? "Турагентство в Пафосе с аккредитацией IATA, основано в 2006 году. Командировки, авиабилеты, отели и визы. Ждём вас в офисе: улица Агапинорос, 26А."
         : "Visit JetSet Travel at 26A Agapinoros, Paphos: face-to-face help with flights, holidays and visas in English, Russian and Greek. No appointment needed.",
     keywords:
       locale === "ru"
@@ -329,7 +329,7 @@ export default async function PaphosTravelAgencyPage({
       <ServiceSchema
         locale={locale}
         name="Travel Agency in Paphos, Cyprus"
-        description="IATA-accredited travel agency in Paphos, Cyprus with 20+ years experience. Corporate travel management, luxury holidays, hotel reservations, visa services, and cruise bookings. Located at 26A Agapinoros Street, 8049 Paphos."
+        description="Travel agency in Paphos, Cyprus, founded in 2006 and IATA-accredited. Corporate travel management, luxury holidays, hotel reservations, visa services, and cruise bookings. Located at 26A Agapinoros Street, 8049 Paphos."
         url={`https://www.jetset-travel.com/${locale}/paphos-travel-agency`}
         serviceType="Travel Agency Services"
         dateModified={pageLastModified("/paphos-travel-agency", locale)}

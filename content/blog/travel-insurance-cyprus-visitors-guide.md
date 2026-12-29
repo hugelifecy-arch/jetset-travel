@@ -24,7 +24,7 @@ status: "published"
 
 It is one of the most common questions we hear at JetSet Travel, usually asked in a tone that hopes the answer is no. Cyprus is in the EU, the healthcare is good, and plenty of visitors carry a European Health Insurance Card — so is a policy really necessary?
 
-One thing to be clear about up front: **we are a travel agency, not an insurance company**. Where we arrange cover, we do so as sub-agents of licensed Cyprus insurance providers — the policy itself is always issued and underwritten by the insurer, never by us, and you are always free to buy your cover elsewhere. What follows is the same practical advice we give every client after 20 years of watching trips go right — and occasionally very wrong — as an IATA-accredited agency (Tourism Licence 7775) based in Paphos.
+One thing to be clear about up front: **we are a travel agency, not an insurance company**. Where we arrange cover, we do so as sub-agents of licensed Cyprus insurance providers — the policy itself is always issued and underwritten by the insurer, never by us, and you are always free to buy your cover elsewhere. We have worked in Paphos since 2006 and are an IATA-accredited agency (Tourism Licence 7775). What follows is the practical advice we give our clients.
 
 ## The Short Answer
 

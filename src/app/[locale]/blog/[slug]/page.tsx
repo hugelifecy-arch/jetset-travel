@@ -489,8 +489,8 @@ export default async function BlogPostPage({
                   </h3>
                   <p className="text-sm text-brand-navy/70 mb-3">
                     {locale === "ru"
-                      ? "Часть команды JetSet Travel Cyprus — аккредитованного IATA турагентства в Пафосе (лицензия 7775, IATA 14200130). Более 20 лет опыта в корпоративных и премиальных путешествиях."
-                      : "Part of the JetSet Travel Cyprus team — an IATA-accredited travel agency in Paphos (License 7775, IATA 14200130) with 20+ years of corporate and luxury travel experience."}
+                      ? "Часть команды JetSet Travel Cyprus. Агентство работает в Пафосе с 2006 года, имеет аккредитацию IATA (14200130) и туристическую лицензию Кипра 7775."
+                      : "Part of the JetSet Travel Cyprus team. The agency has worked in Paphos since 2006, is IATA-accredited (14200130) and holds Cyprus tourism licence 7775."}
                   </p>
                   <Link
                     href={`/${locale}/about`}

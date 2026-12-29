@@ -27,7 +27,7 @@ status: "published"
 
 When the summer season ends in Cyprus, thousands of people who work here start planning the same trip: home to the Philippines, Nepal, Bangladesh or India for annual leave, Christmas, a family celebration or the gap between two contracts, and then back to Cyprus for the next season. This guide covers what you need to know for winter 2026/27: which airlines fly the routes, how special Labour and VFR fares work, when to book, and how to plan the return.
 
-We are JetSet Travel, an IATA-accredited travel agency in Paphos (IATA 14200130, Cyprus Tourism Licence 7775), booking flights from Cyprus since 2006. We have commercial access to special Labour and VFR fares with Qatar Airways, Emirates and Gulf Air, and check them for people travelling home from Cyprus throughout the year.
+We are JetSet Travel, a travel agency founded in Paphos in 2006, IATA-accredited (14200130) and licensed in Cyprus (Tourism Licence 7775). We have commercial access to special Labour and VFR fares with Qatar Airways, Emirates and Gulf Air, and check them for people travelling home from Cyprus throughout the year.
 
 ## The Short Answer
 

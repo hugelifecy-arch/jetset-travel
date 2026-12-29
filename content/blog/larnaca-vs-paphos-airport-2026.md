@@ -24,7 +24,7 @@ status: "published"
 
 Almost every trip to or from Cyprus starts with the same practical question: **Larnaca or Paphos?** The island has two international airports, about 130 km apart by road (roughly an hour and a half's drive), and the right answer depends on where you are staying, which airline you are flying, what time of year it is, and — increasingly — what the fare difference looks like once bags and transfers are added in.
 
-At JetSet Travel we book flights out of both airports. As a Paphos-based, IATA-accredited agency (Tourism Licence 7775, IATA 14200130), we have spent 20 years watching clients pick the wrong airport for the right reasons — usually because they compared headline fares and forgot the 90-minute transfer at the other end. This guide sets out how we actually make the choice for our clients in 2026.
+At JetSet Travel we book flights out of both airports. We have worked in Paphos since 2006 and are an IATA-accredited agency (Tourism Licence 7775, IATA 14200130). Over those years we have often seen clients pick the wrong airport for the right reasons — usually because they compared headline fares and forgot the 90-minute transfer at the other end. This guide sets out how we actually make the choice for our clients in 2026.
 
 ## The Short Answer
 

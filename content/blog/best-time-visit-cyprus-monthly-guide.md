@@ -27,7 +27,7 @@ It is one of the questions we hear most frequently at JetSet Travel: "When is th
 
 Cyprus enjoys one of the warmest climates in the Mediterranean. Paphos and Larnaca each average roughly 3,350–3,400 hours of sunshine a year, and winters are mild: average daytime highs on the coast are around 17°C even in January, although nights can drop to 7–9°C. Temperatures below are average daytime highs on the coast from the Cyprus Department of Meteorology's long-term records; inland Nicosia is several degrees hotter in summer and cooler in winter. But the island's character shifts dramatically with the seasons, and each month brings its own combination of weather, events, pricing, and crowd levels.
 
-As a Cyprus-based, IATA-accredited travel agency (Tourism Licence 7775) that has been advising travellers since 2006, we have a detailed understanding of how the island performs throughout the year. This month-by-month guide gives you everything you need to choose the perfect time for your visit.
+JetSet Travel is an IATA-accredited travel agency (Tourism Licence 7775). We have worked in Paphos since 2006, so we know how the island changes throughout the year. This month-by-month guide gives you everything you need to choose the perfect time for your visit.
 
 ## January
 

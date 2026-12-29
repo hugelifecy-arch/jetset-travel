@@ -40,8 +40,33 @@ export const NOINDEX_LOCALE_PATHS: ReadonlySet<string> = new Set([
  */
 export const REVIEW_AGGREGATE = {
   ratingValue: "4.9",
-  reviewCount: "66", // Google Business Profile, checked 22 Oct 2026
+  reviewCount: "66",
+  /** The day both figures were read on the profile; shown next to them. */
+  checkedOn: "2026-10-22",
 } as const;
+
+/**
+ * The rating as each language writes it: "4.9" / "4,9", and the date in words.
+ * The date keeps day and month, and the Russian year and "г.", on one line.
+ */
+export function reviewAggregateFor(locale: string) {
+  const ru = locale === "ru";
+  return {
+    rating: ru
+      ? REVIEW_AGGREGATE.ratingValue.replace(".", ",")
+      : REVIEW_AGGREGATE.ratingValue,
+    count: REVIEW_AGGREGATE.reviewCount,
+    date: new Intl.DateTimeFormat(ru ? "ru-RU" : "en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    })
+      .format(new Date(REVIEW_AGGREGATE.checkedOn))
+      .replace(/^(\d+) /, "$1\u00a0")
+      .replace(/ г\.$/, "\u00a0г."),
+  };
+}
 
 /**
  * Build the Metadata `alternates` object for a page.
