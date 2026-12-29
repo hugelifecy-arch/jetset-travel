@@ -1,11 +1,9 @@
 import { readJsonObject } from "@/lib/json-body";
-import { sendResendEmail } from "@/lib/email/resend";
-import { FROM_EMAIL, TO_EMAIL } from "@/lib/email/config";
-import { logLeadDeliveryFailure } from "@/lib/email/lead-log";
-import { emailRow, notificationEmail, emailLocale, visitorAutoReply } from "@/lib/email/templates";
-import { runAntiSpamChecks } from "@/lib/anti-spam";
+import { deliverEnquiry } from "@/lib/email/deliver-enquiry";
+import { emailRow, notificationEmail, emailLocale } from "@/lib/email/templates";
+import { runAntiSpamChecks, type SpamDoubt } from "@/lib/anti-spam";
 import { getClientIp } from "@/lib/client-ip";
-import { ok, fail, rateLimitGuard, stripMetaFields } from "@/lib/api-response";
+import { fail, rateLimitGuard, stripMetaFields } from "@/lib/api-response";
 import {
   QuoteSchema,
   formatTripTypes,
@@ -21,11 +19,15 @@ export const runtime = "nodejs";
 /*  Helpers                                                            */
 /* ------------------------------------------------------------------ */
 
-function buildNotification(data: QuoteData, attribution: unknown): string {
+function isCorporate(data: QuoteData): data is Extract<QuoteData, { type: "corporate" }> {
+  return "type" in data && data.type === "corporate";
+}
+
+function buildNotification(data: QuoteData, attribution: unknown, doubts: SpamDoubt[]): string {
   let heading: string;
   let rows: string;
 
-  if ("type" in data && data.type === "corporate") {
+  if (isCorporate(data)) {
     heading = "New Corporate Quote Request";
     rows =
       emailRow("Company", data.companyName) +
@@ -68,12 +70,11 @@ function buildNotification(data: QuoteData, attribution: unknown): string {
       emailRow("Route / Details", data.route);
   }
 
-  return notificationEmail(heading, rows, attribution);
+  return notificationEmail(heading, rows, attribution, doubts);
 }
 
 function getContactName(data: QuoteData): string {
-  if ("type" in data && data.type === "corporate") return data.companyName;
-  return data.name;
+  return isCorporate(data) ? data.companyName : data.name;
 }
 
 function getEmail(data: QuoteData): string | undefined {
@@ -98,11 +99,8 @@ export async function POST(req: Request) {
   const locale = emailLocale(rawBody.locale);
 
   /* ---- Anti-spam checks (honeypot, timestamp, reCAPTCHA, gibberish) ---- */
-  const spam = await runAntiSpamChecks(rawBody, "quote");
+  const spam = await runAntiSpamChecks(rawBody, "quote", req.headers.get("origin"));
   if (spam.blocked) {
-    if (spam.silentReject) {
-      return ok(); // honeypot — fake success
-    }
     console.log(`[quote] Spam blocked: ${spam.reason}`, ip);
     return fail("Submission rejected.", 400);
   }
@@ -113,47 +111,14 @@ export async function POST(req: Request) {
   }
 
   const data = parsed.data;
-  const contactName = getContactName(data);
-  const email = getEmail(data);
-  const quoteType = quoteTypeLabel(data);
-
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-
-  if (!apiKey || apiKey === "re_your_key_here") {
-    logLeadDeliveryFailure("quote", "RESEND_API_KEY not configured");
-    return fail("Unable to deliver your enquiry. Please try again or contact us directly.", 503);
-  }
-
-  // Acknowledgement requires provider acceptance; logs are not durable lead storage.
-  try {
-    await sendResendEmail(apiKey, {
-      from: FROM_EMAIL,
-      to: TO_EMAIL,
-      reply_to: email,
-      subject: `New ${quoteType} Quote Request — ${contactName}`,
-      html: buildNotification(data, rawBody._attribution),
-    });
-  } catch (err) {
-    logLeadDeliveryFailure("quote", err);
-    return fail("Unable to deliver your enquiry. Please try again or contact us directly.", 503);
-  }
-
-  if (email) {
-    try {
-      const reply = visitorAutoReply("quote", locale, contactName);
-      await sendResendEmail(apiKey, {
-        from: FROM_EMAIL,
-        to: email,
-        // Replies to the acknowledgement must reach the monitored office inbox,
-        // not the sending address (audit F-11).
-        reply_to: TO_EMAIL,
-        subject: reply.subject,
-        html: reply.html,
-      });
-    } catch (err) {
-      logLeadDeliveryFailure("quote-auto-reply", err);
-    }
-  }
-
-  return ok();
+  return deliverEnquiry({
+    scope: "quote",
+    doubts: spam.doubts,
+    subject: `New ${quoteTypeLabel(data)} Quote Request — ${getContactName(data)}`,
+    html: buildNotification(data, rawBody._attribution, spam.doubts),
+    kind: "quote",
+    locale,
+    // A corporate request has no person's name, and a company is not greeted.
+    visitor: { email: getEmail(data), name: isCorporate(data) ? undefined : data.name },
+  });
 }

@@ -60,6 +60,7 @@ export function stripMetaFields(
   const rest = { ...body };
   delete rest.website;
   delete rest._formLoadedAt;
+  delete rest._formSentAt;
   delete rest._recaptchaToken;
   delete rest.locale;
   delete rest._attribution;

@@ -1,12 +1,10 @@
 import { z } from "zod";
 import { readJsonObject } from "@/lib/json-body";
-import { sendResendEmail } from "@/lib/email/resend";
-import { FROM_EMAIL, TO_EMAIL } from "@/lib/email/config";
-import { logLeadDeliveryFailure } from "@/lib/email/lead-log";
-import { emailRow, notificationEmail, emailLocale, visitorAutoReply } from "@/lib/email/templates";
-import { runAntiSpamChecks } from "@/lib/anti-spam";
+import { deliverEnquiry } from "@/lib/email/deliver-enquiry";
+import { emailRow, notificationEmail, emailLocale } from "@/lib/email/templates";
+import { runAntiSpamChecks, type SpamDoubt } from "@/lib/anti-spam";
 import { getClientIp } from "@/lib/client-ip";
-import { ok, fail, rateLimitGuard, stripMetaFields } from "@/lib/api-response";
+import { fail, rateLimitGuard, stripMetaFields } from "@/lib/api-response";
 
 export const runtime = "nodejs";
 
@@ -33,7 +31,7 @@ const cruiseEnquirySchema = z.object({
   requirements: z.string().max(2000).optional(),
 });
 
-function buildNotification(data: z.infer<typeof cruiseEnquirySchema>, attribution: unknown): string {
+function buildNotification(data: z.infer<typeof cruiseEnquirySchema>, attribution: unknown, doubts: SpamDoubt[]): string {
   const rows = [
     ["Name", data.name],
     ["Email", data.email],
@@ -55,6 +53,7 @@ function buildNotification(data: z.infer<typeof cruiseEnquirySchema>, attributio
     "New Cruise Enquiry",
     rows.map(([label, value]) => emailRow(label, value)).join(""),
     attribution,
+    doubts,
   );
 }
 
@@ -75,11 +74,8 @@ export async function POST(request: Request) {
   const locale = emailLocale(body.locale);
 
   /* Anti-spam checks */
-  const spam = await runAntiSpamChecks(body, "cruise_enquiry");
+  const spam = await runAntiSpamChecks(body, "cruise_enquiry", request.headers.get("origin"));
   if (spam.blocked) {
-    if (spam.silentReject) {
-      return ok();
-    }
     console.log(`[cruise-enquiry] Spam blocked: ${spam.reason}`, ip);
     return fail("Submission rejected.", 400);
   }
@@ -91,41 +87,13 @@ export async function POST(request: Request) {
 
   const data = result.data;
 
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-
-  if (!apiKey || apiKey === "re_your_key_here") {
-    logLeadDeliveryFailure("cruise-enquiry", "RESEND_API_KEY not configured");
-    return fail("Unable to deliver your enquiry. Please try again or contact us directly.", 503);
-  }
-
-  // Acknowledgement requires provider acceptance; logs are not durable lead storage.
-  try {
-    await sendResendEmail(apiKey, {
-      from: FROM_EMAIL,
-      to: TO_EMAIL,
-      reply_to: data.email,
-      subject: `New Cruise Enquiry — ${data.name}${data.destination ? ` (${data.destination})` : ""}`,
-      html: buildNotification(data, body._attribution),
-    });
-  } catch (err) {
-    logLeadDeliveryFailure("cruise-enquiry", err);
-    return fail("Unable to deliver your enquiry. Please try again or contact us directly.", 503);
-  }
-
-  try {
-    const reply = visitorAutoReply("cruise", locale, data.name);
-    await sendResendEmail(apiKey, {
-      from: FROM_EMAIL,
-      to: data.email,
-      // Replies to the acknowledgement must reach the monitored office inbox,
-      // not the sending address (audit F-11).
-      reply_to: TO_EMAIL,
-      subject: reply.subject,
-      html: reply.html,
-    });
-  } catch (err) {
-    logLeadDeliveryFailure("cruise-enquiry-auto-reply", err);
-  }
-
-  return ok();
+  return deliverEnquiry({
+    scope: "cruise-enquiry",
+    doubts: spam.doubts,
+    subject: `New Cruise Enquiry — ${data.name}${data.destination ? ` (${data.destination})` : ""}`,
+    html: buildNotification(data, body._attribution, spam.doubts),
+    kind: "cruise",
+    locale,
+    visitor: { email: data.email, name: data.name },
+  });
 }

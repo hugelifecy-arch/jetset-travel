@@ -8,6 +8,7 @@ import { createLazyResolver } from "@/components/forms/lazyResolver";
 import { useFormMessages } from "@/components/forms/useFormMessages";
 import { Input, Textarea } from "@/components/ui/Input";
 import { cn } from "@/lib/utils/cn";
+import HoneypotField from "@/components/forms/HoneypotField";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import FormTrustElements from "@/components/forms/FormTrustElements";
 import {
@@ -25,6 +26,7 @@ export default function CTALeadForm() {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const formLoadedAt = useRef(Date.now());
+  const honeypotRef = useRef<HTMLInputElement>(null);
 
   const formMessages = useFormMessages();
   // zod is fetched on first focus/submit, not with the page.
@@ -57,7 +59,9 @@ export default function CTALeadForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...data,
+          website: honeypotRef.current?.value || "",
           _formLoadedAt: formLoadedAt.current,
+          _formSentAt: Date.now(),
           _recaptchaToken: recaptchaToken,
           locale: document.documentElement.lang,
           _attribution: enquiryAttribution(),
@@ -119,15 +123,7 @@ export default function CTALeadForm() {
       }}
       className="mx-auto max-w-3xl rounded-2xl bg-white/5 p-4 backdrop-blur-sm sm:p-6 md:p-8"
     >
-      {/* Honeypot */}
-      <div className="absolute -left-[9999px]" aria-hidden="true">
-        <input
-          type="text"
-          {...register("website")}
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </div>
+      <HoneypotField ref={honeypotRef} />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {/* Full Name */}

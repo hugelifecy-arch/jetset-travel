@@ -23,7 +23,6 @@ export const buildCtaLeadFormSchema = (m: FormMessages) =>
     budget: z.string().optional(),
     dates: z.string().optional(),
     message: z.string().optional(),
-    website: z.string().optional(),
   });
 
 export type CTALeadFormValues = z.infer<ReturnType<typeof buildCtaLeadFormSchema>>;
@@ -33,7 +32,6 @@ export const buildExitIntentSchema = (m: FormMessages) =>
     name: z.string().min(2, m.required),
     email: z.string().email(m.invalidEmail),
     travelType: z.enum(["Corporate", "Leisure", "Visa"]).optional(),
-    website: z.string().optional(),
   });
 
 export type ExitIntentFormValues = z.infer<ReturnType<typeof buildExitIntentSchema>>;

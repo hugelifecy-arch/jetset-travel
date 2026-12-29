@@ -16,6 +16,7 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import HoneypotField from "@/components/forms/HoneypotField";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { useFormMessages } from "@/components/forms/useFormMessages";
 import { trackLead } from "@/lib/analytics/fbpixel";
@@ -181,6 +182,7 @@ export default function LuxuryForm({
           ...data,
           website: honeypotRef.current?.value || "",
           _formLoadedAt: formLoadedAt.current,
+          _formSentAt: Date.now(),
           _recaptchaToken: recaptchaToken,
           locale: document.documentElement.lang,
           _attribution: enquiryAttribution(),
@@ -228,16 +230,7 @@ export default function LuxuryForm({
       noValidate
       className="space-y-6"
     >
-      {/* Honeypot — hidden from real users */}
-      <div className="absolute -left-[9999px]" aria-hidden="true">
-        <input
-          type="text"
-          ref={honeypotRef}
-          name="website"
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </div>
+      <HoneypotField ref={honeypotRef} />
 
       {/* Progress */}
       <div ref={stepTopRef} className="scroll-mt-28">
