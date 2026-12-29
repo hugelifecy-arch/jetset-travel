@@ -32,7 +32,7 @@ describe("production reCAPTCHA verification", () => {
   });
   it("rejects a forged old timestamp without CAPTCHA evidence", async () => {
     assert.deepEqual(await runAntiSpamChecks({ name: "John Smith", _formLoadedAt: 1 }, "contact"), {
-      blocked: true, reason: "recaptcha_failed",
+      blocked: true, reason: "recaptcha",
     });
   });
   for (const patch of [

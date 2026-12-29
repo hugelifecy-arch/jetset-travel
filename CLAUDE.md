@@ -6,6 +6,8 @@
 # Corrected: 2026-12-17 — tasks 1, 10 and 18 brought in line with current
 # Google documentation; rating markup (task 10) removed from the site
 # (see docs/audits/2026-12-17/)
+# Corrected: 2026-12-29 — task 7: a filled hidden box marks an enquiry, it no
+# longer refuses it on its own
 
 ## Project Context
 
@@ -166,20 +168,22 @@ Currently 6 articles with pagination active, creating a thin second page.
 Found 2 honeypot inputs including one named "Website". Verify:
 
 ```tsx
-<input
-  type="text"
-  name="b_website"              // or whatever the honeypot name is
-  tabIndex={-1}
-  autoComplete="off"
-  aria-hidden="true"
-  style={{ position: 'absolute', left: '-9999px', opacity: 0, height: 0 }}
-/>
+<HoneypotField ref={honeypotRef} />
 ```
 
 - Must be invisible to visual users AND screen readers (`aria-hidden="true"`)
 - Must not be autofilled by browsers (`autoComplete="off"`)
 - Must be outside of tab order (`tabIndex={-1}`)
-- Server-side: reject submission if this field has any value
+- Must have a label of its own (`aria-label`): without one Chrome can take the
+  box for the email field and fill it
+- Server-side: a filled box is a doubt, not a verdict, because a password
+  manager can fill it too. The enquiry is delivered with "[Check: possible
+  spam]" in the subject. It is refused together with another doubt, or when
+  the 30 marked enquiries of that day are used up (see `runAntiSpamChecks` in
+  `src/lib/anti-spam.ts` and `src/lib/daily-limits.ts`). Never answer "sent"
+  to an enquiry that is thrown away
+- All forms use the shared `src/components/forms/HoneypotField.tsx`;
+  `tests/enquiry-form-fields.test.js` guards it
 
 ---
 

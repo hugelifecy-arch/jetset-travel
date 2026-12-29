@@ -14,7 +14,8 @@ if (!isConfigured) {
   );
 }
 
-async function callPipeline(commands: unknown[][]) {
+/** Send commands to the shared store. Null when no store is configured; throws when it fails. */
+export async function callPipeline(commands: unknown[][]) {
   if (!redisUrl || !redisToken) {
     return null;
   }

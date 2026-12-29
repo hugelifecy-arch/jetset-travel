@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
+import HoneypotField from "@/components/forms/HoneypotField";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { useFormMessages } from "@/components/forms/useFormMessages";
 import { trackLead } from "@/lib/analytics/fbpixel";
@@ -70,6 +71,7 @@ export default function CorporateForm({
           ...data,
           website: honeypotRef.current?.value || "",
           _formLoadedAt: formLoadedAt.current,
+          _formSentAt: Date.now(),
           _recaptchaToken: recaptchaToken,
           locale: document.documentElement.lang,
           _attribution: enquiryAttribution(),
@@ -94,16 +96,7 @@ export default function CorporateForm({
       onSubmit={handleSubmit(onSubmit)}
       className="space-y-5"
     >
-      {/* Honeypot — hidden from real users */}
-      <div className="absolute -left-[9999px]" aria-hidden="true">
-        <input
-          type="text"
-          ref={honeypotRef}
-          name="website"
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </div>
+      <HoneypotField ref={honeypotRef} />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>

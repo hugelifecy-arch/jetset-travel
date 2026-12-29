@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
+import HoneypotField from "@/components/forms/HoneypotField";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { trackContact, trackLead } from "@/lib/analytics/fbpixel";
 import { trackFormError, trackFormSuccess } from "@/lib/analytics/gtag";
@@ -72,6 +73,7 @@ export default function ContactContent() {
           ...data,
           website: honeypotRef.current?.value || "",
           _formLoadedAt: formLoadedAt.current,
+          _formSentAt: Date.now(),
           _recaptchaToken: recaptchaToken,
           locale: document.documentElement.lang,
           _attribution: enquiryAttribution(),
@@ -206,16 +208,7 @@ export default function ContactContent() {
                   onSubmit={handleSubmit(onSubmit)}
                   className="space-y-5"
                 >
-                  {/* Honeypot — hidden from real users */}
-                  <div className="absolute -left-[9999px]" aria-hidden="true">
-                    <input
-                      type="text"
-                      ref={honeypotRef}
-                      name="website"
-                      tabIndex={-1}
-                      autoComplete="off"
-                    />
-                  </div>
+                  <HoneypotField ref={honeypotRef} />
 
                   <div>
                     <h2 className="text-2xl font-bold text-brand-navy mb-2">

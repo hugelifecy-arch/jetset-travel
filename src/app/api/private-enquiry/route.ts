@@ -1,13 +1,11 @@
 import { z } from "zod";
 import { createPrivateEnquirySchema } from "@/lib/private-enquiry-schema";
 import { readJsonObject } from "@/lib/json-body";
-import { sendResendEmail } from "@/lib/email/resend";
-import { FROM_EMAIL, TO_EMAIL } from "@/lib/email/config";
-import { logLeadDeliveryFailure } from "@/lib/email/lead-log";
-import { emailRow, notificationEmail, emailLocale, visitorAutoReply } from "@/lib/email/templates";
-import { runAntiSpamChecks } from "@/lib/anti-spam";
+import { deliverEnquiry } from "@/lib/email/deliver-enquiry";
+import { emailRow, notificationEmail, emailLocale } from "@/lib/email/templates";
+import { runAntiSpamChecks, type SpamDoubt } from "@/lib/anti-spam";
 import { getClientIp } from "@/lib/client-ip";
-import { ok, fail, rateLimitGuard, stripMetaFields } from "@/lib/api-response";
+import { fail, rateLimitGuard, stripMetaFields } from "@/lib/api-response";
 
 export const runtime = "nodejs";
 
@@ -23,7 +21,7 @@ const privateEnquirySchema = createPrivateEnquirySchema({
   required: "Required", invalidEmail: "Invalid email", invalidPhone: "Invalid phone",
 });
 
-function buildNotification(data: z.infer<typeof privateEnquirySchema>, attribution: unknown): string {
+function buildNotification(data: z.infer<typeof privateEnquirySchema>, attribution: unknown, doubts: SpamDoubt[]): string {
   const rows = [
     ["Name", data.name],
     data.organisation ? ["Organisation / Family Office", data.organisation] : null,
@@ -37,6 +35,7 @@ function buildNotification(data: z.infer<typeof privateEnquirySchema>, attributi
     "Private Clients — Introduction Request",
     rows.map(([label, value]) => emailRow(label, value)).join(""),
     attribution,
+    doubts,
   );
 }
 
@@ -57,11 +56,8 @@ export async function POST(request: Request) {
   const locale = emailLocale(body.locale);
 
   /* Anti-spam checks */
-  const spam = await runAntiSpamChecks(body, "private_enquiry");
+  const spam = await runAntiSpamChecks(body, "private_enquiry", request.headers.get("origin"));
   if (spam.blocked) {
-    if (spam.silentReject) {
-      return ok();
-    }
     console.log(`[private-enquiry] Spam blocked: ${spam.reason}`, ip);
     return fail("Submission rejected.", 400);
   }
@@ -73,41 +69,13 @@ export async function POST(request: Request) {
 
   const data = result.data;
 
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-
-  if (!apiKey || apiKey === "re_your_key_here") {
-    logLeadDeliveryFailure("private-enquiry", "RESEND_API_KEY not configured");
-    return fail("Unable to deliver your enquiry. Please try again or contact us directly.", 503);
-  }
-
-  // Acknowledgement requires provider acceptance; logs are not durable lead storage.
-  try {
-    await sendResendEmail(apiKey, {
-      from: FROM_EMAIL,
-      to: TO_EMAIL,
-      reply_to: data.email,
-      subject: "Private Clients — Introduction Request",
-      html: buildNotification(data, body._attribution),
-    });
-  } catch (err) {
-    logLeadDeliveryFailure("private-enquiry", err);
-    return fail("Unable to deliver your enquiry. Please try again or contact us directly.", 503);
-  }
-
-  try {
-    const reply = visitorAutoReply("private", locale, data.name);
-    await sendResendEmail(apiKey, {
-      from: FROM_EMAIL,
-      to: data.email,
-      // Replies to the acknowledgement must reach the monitored office inbox,
-      // not the sending address (audit F-11).
-      reply_to: TO_EMAIL,
-      subject: reply.subject,
-      html: reply.html,
-    });
-  } catch (err) {
-    logLeadDeliveryFailure("private-enquiry-auto-reply", err);
-  }
-
-  return ok();
+  return deliverEnquiry({
+    scope: "private-enquiry",
+    doubts: spam.doubts,
+    subject: "Private Clients — Introduction Request",
+    html: buildNotification(data, body._attribution, spam.doubts),
+    kind: "private",
+    locale,
+    visitor: { email: data.email, name: data.name },
+  });
 }

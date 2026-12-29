@@ -24,6 +24,7 @@ import {
   Send,
   Check,
 } from "lucide-react";
+import HoneypotField from "@/components/forms/HoneypotField";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { trackFormError, trackFormSuccess } from "@/lib/analytics/gtag";
 import Accordion from "@/components/ui/Accordion";
@@ -162,6 +163,7 @@ export default function CruisesContent({ locale }: { locale: string }) {
   const shipContainerRef = useRef<HTMLDivElement>(null);
 
   const formLoadedAt = useRef(0);
+  const honeypotRef = useRef<HTMLInputElement>(null);
   useEffect(() => { formLoadedAt.current = Date.now(); }, []);
 
   // Form state
@@ -180,7 +182,6 @@ export default function CruisesContent({ locale }: { locale: string }) {
     budget: "",
     occasion: "",
     requirements: "",
-    website: "", // honeypot
   });
   const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
@@ -207,7 +208,15 @@ export default function CruisesContent({ locale }: { locale: string }) {
       const res = await fetch("/api/cruise-enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, _formLoadedAt: formLoadedAt.current, _recaptchaToken: recaptchaToken, locale: document.documentElement.lang, _attribution: enquiryAttribution() }),
+        body: JSON.stringify({
+          ...formData,
+          website: honeypotRef.current?.value || "",
+          _formLoadedAt: formLoadedAt.current,
+          _formSentAt: Date.now(),
+          _recaptchaToken: recaptchaToken,
+          locale: document.documentElement.lang,
+          _attribution: enquiryAttribution(),
+        }),
       });
       if (res.ok) {
         trackFormSuccess("cruise_enquiry");
@@ -629,17 +638,7 @@ export default function CruisesContent({ locale }: { locale: string }) {
             </div>
           ) : (
             <form onFocus={markEnquiryStart} onSubmit={handleSubmit} className="space-y-6">
-              {/* Honeypot */}
-              <div className="hidden" aria-hidden="true">
-                <input
-                  type="text"
-                  name="website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={formData.website}
-                  onChange={handleFormChange}
-                />
-              </div>
+              <HoneypotField ref={honeypotRef} />
 
               {/* Personal details */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

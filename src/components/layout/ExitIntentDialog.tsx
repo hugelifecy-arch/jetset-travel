@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/Input";
 import type { ExitIntentFormValues } from "@/components/forms/schemas";
 import { createLazyResolver } from "@/components/forms/lazyResolver";
 import { useFormMessages } from "@/components/forms/useFormMessages";
+import HoneypotField from "@/components/forms/HoneypotField";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { trackFormError, trackFormSuccess } from "@/lib/analytics/gtag";
 import { cn } from "@/lib/utils/cn";
@@ -136,6 +137,7 @@ export default function ExitIntentDialog({
         travelType: data.travelType,
         website: honeypotRef.current?.value || "",
         _formLoadedAt: formLoadedAt.current,
+        _formSentAt: Date.now(),
         _recaptchaToken: recaptchaToken,
         locale: document.documentElement.lang,
         _attribution: enquiryAttribution(),
@@ -237,20 +239,7 @@ export default function ExitIntentDialog({
               }}
               className="mt-5 space-y-3"
             >
-              {/* Honeypot */}
-              <div
-                className="absolute -left-[9999px]"
-                aria-hidden="true"
-                style={{ opacity: 0, height: 0, overflow: "hidden" }}
-              >
-                <input
-                  type="text"
-                  ref={honeypotRef}
-                  name="b_website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
-              </div>
+              <HoneypotField ref={honeypotRef} />
 
               {/* Name */}
               <div className="space-y-1">

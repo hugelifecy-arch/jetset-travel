@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import HoneypotField from "@/components/forms/HoneypotField";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { trackFormError, trackFormSuccess } from "@/lib/analytics/gtag";
 import { enquiryAttribution } from "@/lib/attribution";
@@ -85,6 +86,7 @@ export default function PrivateIntroductionForm({
           ...data,
           website: honeypotRef.current?.value || "",
           _formLoadedAt: formLoadedAt.current,
+          _formSentAt: Date.now(),
           _recaptchaToken: recaptchaToken,
           locale: document.documentElement.lang,
           _attribution: enquiryAttribution(),
@@ -126,16 +128,7 @@ export default function PrivateIntroductionForm({
       className="space-y-6"
       noValidate
     >
-      {/* Honeypot — hidden from real users */}
-      <div className="absolute -left-[9999px]" aria-hidden="true">
-        <input
-          type="text"
-          ref={honeypotRef}
-          name="website"
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </div>
+      <HoneypotField ref={honeypotRef} />
 
       <div>
         <label

@@ -71,6 +71,18 @@ describe("CSP lets GA4 collect hits through (connect-src)", () => {
   });
 });
 
+describe("CSP lets the spam check run from Google's second address", () => {
+  // Google's FAQ names www.recaptcha.net for networks where www.google.com
+  // does not open: https://developers.google.com/recaptcha/docs/faq
+  for (const [name, path] of [["script-src", "api.js"], ["frame-src", "api2/anchor"], ["connect-src", "api2/clr"]]) {
+    for (const host of ["www.google.com", "www.recaptcha.net"]) {
+      it(`${name} allows ${host}`, () => {
+        assert.ok(allows(directive(name), `https://${host}/recaptcha/${path}`));
+      });
+    }
+  }
+});
+
 describe("GA config does not call Ads endpoints (no console error after consent)", () => {
   // With Google Signals on, gtag sends a request to stats.g.doubleclick.net,
   // which connect-src blocks on purpose: one console error on every page
