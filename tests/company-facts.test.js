@@ -136,6 +136,70 @@ describe("company facts", () => {
   });
 });
 
+describe("service promises, as confirmed by the owners in December 2026", () => {
+  it("requests group rates for each trip instead of having them ready", () => {
+    assert.deepEqual(
+      places(
+        /(we|they|and) negotiate (group|directly)|negotiated (group |corporate )?rates|with special group fares|group rates and perks are often|групповых тарифах|согласованн\p{L}+ групповы|групповые скидки|позволяет получить специальные тарифы/giu,
+      ),
+      [],
+    );
+    for (const { hotelPage, faq, flightsCyprusPage } of [EN, RU]) {
+      for (const text of [hotelPage.groupDesc, hotelPage.faq4A, faq.booking.a3, flightsCyprusPage.groupP1]) {
+        assert.match(text, /\brequest\b|запрашиваем/u);
+      }
+    }
+  });
+
+  it("books travel agent hotel rates and requests corporate or consortium rates", () => {
+    assert.deepEqual(
+      places(
+        /access to the best available corporate|rates exist, your travellers get them automatically|лучшим доступным корпоративным|получают их автоматически/giu,
+      ),
+      [],
+    );
+    for (const { hotelPage } of [EN, RU]) {
+      for (const text of [hotelPage.corpProgramP1, hotelPage.corpProgramFeature1Desc, hotelPage.faq6A]) {
+        assert.match(text, /travel agent rates|агентски/iu);
+        assert.match(text, /\brequest\b|запрос|запрашиваем/u);
+      }
+    }
+  });
+
+  it("does not say that every recommended hotel was checked", () => {
+    assert.deepEqual(
+      places(
+        /(every|each) (hotel|property) we recommend|no surprises on arrival|vetted propert|кажд\p{L}+ рекомендуем\p{L}+ отел|никаких сюрпризов по прибытии|проверенные объекты/giu,
+      ),
+      [],
+    );
+  });
+
+  it("tells the client first and rebooks only with their agreement", () => {
+    assert.deepEqual(
+      places(
+        /before you(?:['’]re| are)? (even )?(know|aware)|before the queue forms|proactively rebook|begin rebooking immediately|до того, как вы узнаете|проактивно перебронир/giu,
+      ),
+      [],
+    );
+    for (const text of [
+      EN.corporatePage.faq3A,
+      EN.servicesPage.flightsP2,
+      EN.flightsCyprusPage.iata4Desc,
+      EN.flightsCyprusPage.faq3A,
+    ]) {
+      assert.match(text, /tell you first[^.]*\byou agree/);
+    }
+    for (const text of [
+      RU.corporatePage.faq3A,
+      RU.servicesPage.flightsP2,
+      RU.flightsCyprusPage.iata4Desc,
+    ]) {
+      assert.match(text, /сначала сообщаем вам[^.]*с вашего согласия/u);
+    }
+  });
+});
+
 describe("rating on Google", () => {
   it("is written the way each language writes it, with the date", () => {
     const [year, month, day] = REVIEW_AGGREGATE.checkedOn.split("-").map(Number);

@@ -439,7 +439,7 @@ SCHEMA 7 — FAQPage (on /en/faq and /ru/faq):
       "name": "Can JetSet Travel help with corporate travel for my company?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Absolutely. We provide full corporate travel management including policy-compliant bookings, consolidated invoicing, duty of care compliance, negotiated corporate rates, and 24/7 disruption handling. We serve 520+ clients, including 250+ companies."
+        "text": "Absolutely. We provide full corporate travel management including policy-compliant bookings, consolidated invoicing, duty of care compliance, corporate rates on request, and 24/7 disruption handling. We serve 520+ clients, including 250+ companies."
       }
     }
   ]
@@ -492,7 +492,7 @@ PAGE: /en (Homepage)
 
 PAGE: /en/corporate-travel
   title: "Corporate Travel Management Cyprus | Business Travel — JetSet Travel"
-  description: "Corporate travel management for Cyprus businesses. Policy-compliant bookings, clean invoicing, 24/7 disruption support, negotiated rates. IATA accredited. Paphos, Limassol, Nicosia."
+  description: "Corporate travel management for Cyprus businesses. Policy-compliant bookings, clean invoicing, 24/7 disruption support. IATA accredited. Paphos, Limassol, Nicosia."
   og:title: "Corporate Travel Management Cyprus — JetSet Travel"
   og:description: "Policy-compliant itineraries, clean invoicing, 24/7 rebooking. IATA accredited corporate TMC serving all Cyprus."
 
@@ -504,7 +504,7 @@ PAGE: /en/luxury-travel
 
 PAGE: /en/hotel-reservations
   title: "Hotel Reservations Cyprus | Corporate & Leisure Rates — JetSet Travel"
-  description: "Hotel reservations worldwide with negotiated corporate rates. Luxury hotels, business hotels, resort bookings. Clean invoicing. JetSet Travel Paphos, Cyprus."
+  description: "Hotel reservations worldwide, with corporate rates on request. Luxury hotels, business hotels, resort bookings. Clean invoicing. JetSet Travel Paphos, Cyprus."
   og:title: "Hotel Reservations — JetSet Travel Cyprus"
   og:description: "Negotiated hotel rates for corporate and leisure. Worldwide booking with compliant invoicing."
 
@@ -679,7 +679,7 @@ SECTION 7 — FAQ
   A: "You can request a free quote through our website, WhatsApp (+357 99 478 073), or by visiting our Paphos office at 26A Agapinoros. Our average response time is under 2 hours."
 
   Q: "Why should I use a travel agency instead of booking online?"
-  A: "A professional travel agency like JetSet saves you time (we compare all options for you), money (IATA negotiated rates + corporate deals), and stress (24/7 support when things go wrong). Plus you get one clean invoice instead of receipts from multiple platforms."
+  A: "A professional travel agency like JetSet saves you time (we compare all options for you), money (agent and corporate fares where airlines offer them), and stress (24/7 support when things go wrong). Plus you get one clean invoice instead of receipts from multiple platforms."
 
   Add FAQPage schema for these questions (see Schema prompt above).
 
@@ -733,7 +733,7 @@ H2: "Cities We Serve Across Cyprus"
 H2: "How Corporate Travel Management Works"
   5-step process:
   1. Tell us your route, dates, and policy requirements
-  2. We search GDS + negotiated rates for best options
+  2. We search the GDS and any corporate rates your company has
   3. You approve — we book and issue tickets
   4. We send one clean invoice to your finance team
   5. 24/7 support — if anything changes, we handle it
@@ -826,7 +826,7 @@ PAGE 2: /en/flight-tickets-cyprus
 
 PAGE 3: /en/hotel-booking-cyprus
   title: "Hotel Booking Cyprus | Corporate & Leisure Rates — JetSet Travel"
-  description: "Hotel reservations in Cyprus and worldwide. Negotiated corporate rates, luxury hotel partners. Clean invoicing. JetSet Travel Paphos."
+  description: "Hotel reservations in Cyprus and worldwide. Corporate rates on request, luxury hotels. Clean invoicing. JetSet Travel Paphos."
   H1: "Hotel Booking in Cyprus — Corporate & Leisure Rates"
   Sections: Why book through agent, Hotels in Paphos, Hotels in Limassol, Corporate hotel programs, Luxury hotel partners, FAQs, CTA
   Internal links: /en/corporate-travel, /en/luxury-travel, /en/paphos-travel-agency
