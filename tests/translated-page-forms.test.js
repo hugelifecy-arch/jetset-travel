@@ -133,7 +133,7 @@ describe("enquiry forms on a translated page", () => {
     .map(String)
     .filter((file) => file.endsWith(".tsx"))
     .map((file) => [file, readFileSync(join(src, file), "utf8")])
-    .filter(([, code]) => /fetch\("\/api\/(contact|quote|cruise-enquiry|private-enquiry)"/.test(code));
+    .filter(([, code]) => /postEnquiry\("\/api\/(contact|quote|cruise-enquiry|private-enquiry)"/.test(code));
 
   it("finds all eight forms", () => assert.equal(forms.length, 8, forms.map(([file]) => file).join(", ")));
 

@@ -9,10 +9,13 @@ import type { ExitIntentFormValues } from "@/components/forms/schemas";
 import { createLazyResolver } from "@/components/forms/lazyResolver";
 import { useFormMessages } from "@/components/forms/useFormMessages";
 import HoneypotField from "@/components/forms/HoneypotField";
+import SubmitError from "@/components/forms/SubmitError";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { trackFormError, trackFormSuccess } from "@/lib/analytics/gtag";
 import { cn } from "@/lib/utils/cn";
 import { enquiryAttribution } from "@/lib/attribution";
+import { focusAndReveal } from "@/lib/focus-reveal";
+import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 
 const FOCUSABLE_SELECTOR =
@@ -30,19 +33,24 @@ export default function ExitIntentDialog({
 }: {
   /** Visitor closed the dialog (button, backdrop or Escape). */
   onDismiss: () => void;
-  /** Enquiry accepted by the server; the parent closes the dialog later. */
+  /** Enquiry accepted by the server; the thank-you stays until it is closed. */
   onSubmitted: () => void;
 }) {
   const markEnquiryStart = useEnquiryStart("exit_intent_form");
   const t = useTranslations("exitIntent");
 
   const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [failure, setFailure] = useState<SendFailure | null>(null);
 
   // Timing check: the form "loads" when the dialog opens.
   const formLoadedAt = useRef(0);
   useEffect(() => { formLoadedAt.current = Date.now(); }, []);
   const honeypotRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const sentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (submitted) focusAndReveal(sentRef.current);
+  }, [submitted]);
   const dialogRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
@@ -86,8 +94,7 @@ export default function ExitIntentDialog({
   }, [close]);
 
   /* ---- Focus management: move focus into the dialog while it is open,
-          return it to the previously focused element when it closes
-          (covers both manual dismissal and the post-submit auto-close) ---- */
+          return it to the previously focused element when it closes ---- */
   useEffect(() => {
     previousFocusRef.current = document.activeElement as HTMLElement | null;
     const frame = requestAnimationFrame(() => {
@@ -107,48 +114,35 @@ export default function ExitIntentDialog({
       if (e.key !== "Tab") return;
       const dialog = dialogRef.current;
       if (!dialog) return;
-      const focusables = dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
-      if (focusables.length === 0) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
+      const focusables = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+      // The focus can also be on a message, which is not in this list.
+      const side = e.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
+      const active = document.activeElement;
+      if (!active || focusables.some((item) => active.compareDocumentPosition(item) & side)) return;
+      e.preventDefault();
+      focusables[e.shiftKey ? focusables.length - 1 : 0]?.focus();
     },
     [],
   );
 
   /* ---- Form submit ---- */
   const onSubmit = async (data: ExitIntentFormValues) => {
-    setSubmitError(null);
-
+    setFailure(null);
     const recaptchaToken = await getRecaptchaToken("contact");
-
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: data.name,
-        email: data.email,
-        travelType: data.travelType,
-        website: honeypotRef.current?.value || "",
-        _formLoadedAt: formLoadedAt.current,
-        _formSentAt: Date.now(),
-        _recaptchaToken: recaptchaToken,
-        locale: document.documentElement.lang,
-        _attribution: enquiryAttribution(),
-      }),
+    const problem = await postEnquiry("/api/contact", {
+      ...data,
+      website: honeypotRef.current?.value || "",
+      _formLoadedAt: formLoadedAt.current,
+      _formSentAt: Date.now(),
+      _recaptchaToken: recaptchaToken,
+      locale: document.documentElement.lang,
+      _attribution: enquiryAttribution(),
     });
-
-    if (!res.ok) {
-      trackFormError("exit_intent_form", `http_${res.status}`);
-      throw new Error("Submission failed");
+    if (problem) {
+      trackFormError("exit_intent_form", problem);
+      setFailure(problem);
+      return;
     }
-
     trackFormSuccess("exit_intent_form", { travel_type: data.travelType });
     setSubmitted(true);
     onSubmitted();
@@ -193,7 +187,7 @@ export default function ExitIntentDialog({
 
         {submitted ? (
           /* ---- Thank-you state ---- */
-          <div className="py-8 text-center">
+          <div ref={sentRef} role="status" tabIndex={-1} className="py-8 text-center outline-none">
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-green-100">
               <svg
                 width="28"
@@ -224,19 +218,13 @@ export default function ExitIntentDialog({
             </p>
 
             <form
+              ref={formRef}
               onFocus={() => {
                 markEnquiryStart();
                 validation.preload();
               }}
-              onSubmit={(e) => {
-                void handleSubmit(async (data) => {
-                  try {
-                    await onSubmit(data);
-                  } catch {
-                    setSubmitError(t("error"));
-                  }
-                })(e);
-              }}
+              onSubmit={handleSubmit(onSubmit)}
+              noValidate
               className="mt-5 space-y-3"
             >
               <HoneypotField ref={honeypotRef} />
@@ -338,9 +326,7 @@ export default function ExitIntentDialog({
                 </div>
               </div>
 
-              {submitError && (
-                <p role="alert" className="text-xs text-red-600">{submitError}</p>
-              )}
+              <SubmitError failure={failure} form={formRef} />
 
               <Button
                 type="submit"

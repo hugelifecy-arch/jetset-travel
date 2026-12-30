@@ -84,6 +84,11 @@ describe("with the text size doubled on a phone", () => {
     assert.match(large, /main form \.grid-cols-2 > \* \{\s*grid-column: auto;/);
   });
 
+  it("the message of a form that was not sent has room for the word WhatsApp", () => {
+    const large = block("@media (max-width: 16rem)");
+    assert.match(large, /\[data-track-region="form_error"\] \{\s*padding-inline: 0\.25rem;/);
+  });
+
   it("the map box grows with its text, and the opened map is brought into view", () => {
     const map = read("src/app/[locale]/contact/OfficeMap.tsx");
     assert.match(map, /relative flex min-h-\[400px\]/);

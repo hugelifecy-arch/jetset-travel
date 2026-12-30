@@ -31,6 +31,7 @@ function buildNotification(data: QuoteData, attribution: unknown, doubts: SpamDo
     heading = "New Corporate Quote Request";
     rows =
       emailRow("Company", data.companyName) +
+      (data.name ? emailRow("Contact Person", data.name) : "") +
       emailRow("Email", data.email) +
       emailRow("Phone", data.phone) +
       emailRow("Travellers", data.travellers) +
@@ -118,7 +119,7 @@ export async function POST(req: Request) {
     html: buildNotification(data, rawBody._attribution, spam.doubts),
     kind: "quote",
     locale,
-    // A corporate request has no person's name, and a company is not greeted.
-    visitor: { email: getEmail(data), name: isCorporate(data) ? undefined : data.name },
+    // A company is not greeted, only a person.
+    visitor: { email: getEmail(data), name: data.name },
   });
 }

@@ -4,7 +4,9 @@ import { useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
+import { FieldError, fieldAria } from "@/components/forms/FieldError";
 import HoneypotField from "@/components/forms/HoneypotField";
+import SubmitError from "@/components/forms/SubmitError";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { useFormMessages } from "@/components/forms/useFormMessages";
 import { trackLead } from "@/lib/analytics/fbpixel";
@@ -13,10 +15,11 @@ import FormTrustElements from "@/components/forms/FormTrustElements";
 import {
   inputClasses,
   labelClasses,
-  errorClasses,
+  helpClasses,
   type QuoteTFunction,
 } from "./shared";
 import { enquiryAttribution } from "@/lib/attribution";
+import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 import { createLazyResolver } from "@/components/forms/lazyResolver";
 import type { CorporateFormData } from "./validation";
@@ -30,9 +33,10 @@ export default function CorporateForm({
 }) {
   const markEnquiryStart = useEnquiryStart("corporate_quote");
   const tCommon = useTranslations("common");
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [failure, setFailure] = useState<SendFailure | null>(null);
   const formLoadedAt = useRef(Date.now());
   const honeypotRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const formMessages = useFormMessages();
   // zod (in ./validation) is fetched on first focus/submit, not with the page.
@@ -60,40 +64,37 @@ export default function CorporateForm({
   const invoiceRequired = useWatch({ control, name: "invoiceRequired" });
 
   const onSubmit = async (data: CorporateFormData) => {
-    setSubmitError(null);
-    try {
-      const recaptchaToken = await getRecaptchaToken("quote");
-      const res = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "corporate",
-          ...data,
-          website: honeypotRef.current?.value || "",
-          _formLoadedAt: formLoadedAt.current,
-          _formSentAt: Date.now(),
-          _recaptchaToken: recaptchaToken,
-          locale: document.documentElement.lang,
-          _attribution: enquiryAttribution(),
-        }),
-      });
-      if (!res.ok) throw new Error("Failed to submit");
-      trackFormSuccess("corporate_quote");
-      trackLead({ content_name: "Corporate Quote", content_category: "corporate" });
-      onSuccess();
-    } catch {
-      trackFormError("corporate_quote", "network_or_server");
-      setSubmitError(t("submitError"));
+    setFailure(null);
+    const recaptchaToken = await getRecaptchaToken("quote");
+    const problem = await postEnquiry("/api/quote", {
+      type: "corporate",
+      ...data,
+      website: honeypotRef.current?.value || "",
+      _formLoadedAt: formLoadedAt.current,
+      _formSentAt: Date.now(),
+      _recaptchaToken: recaptchaToken,
+      locale: document.documentElement.lang,
+      _attribution: enquiryAttribution(),
+    });
+    if (problem) {
+      trackFormError("corporate_quote", problem);
+      setFailure(problem);
+      return;
     }
+    trackFormSuccess("corporate_quote");
+    trackLead({ content_name: "Corporate Quote", content_category: "corporate" });
+    onSuccess();
   };
 
   return (
     <form
+      ref={formRef}
       onFocus={() => {
         markEnquiryStart();
         validation.preload();
       }}
       onSubmit={handleSubmit(onSubmit)}
+      noValidate
       className="space-y-5"
     >
       <HoneypotField ref={honeypotRef} />
@@ -106,14 +107,32 @@ export default function CorporateForm({
           <input
             id="companyName"
             type="text"
+            autoComplete="organization"
+            aria-required="true"
             {...register("companyName")}
+            {...fieldAria("companyName", errors.companyName)}
             className={inputClasses}
             placeholder={t("companyPlaceholder")}
           />
-          {errors.companyName && (
-            <p className={errorClasses}>{errors.companyName.message}</p>
-          )}
+          <FieldError id="companyName" error={errors.companyName} />
         </div>
+        <div>
+          <label htmlFor="corp-name" className={labelClasses}>
+            {t("contactName")}
+          </label>
+          <input
+            id="corp-name"
+            type="text"
+            autoComplete="name"
+            {...register("name")}
+            {...fieldAria("corp-name", errors.name)}
+            className={inputClasses}
+          />
+          <FieldError id="corp-name" error={errors.name} />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="corp-email" className={labelClasses}>
             {t("businessEmail")} *
@@ -121,17 +140,15 @@ export default function CorporateForm({
           <input
             id="corp-email"
             type="email"
+            autoComplete="email"
+            aria-required="true"
             {...register("email")}
+            {...fieldAria("corp-email", errors.email)}
             className={inputClasses}
             placeholder={t("businessEmailPlaceholder")}
           />
-          {errors.email && (
-            <p className={errorClasses}>{errors.email.message}</p>
-          )}
+          <FieldError id="corp-email" error={errors.email} />
         </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="corp-phone" className={labelClasses}>
             {t("phone")} *
@@ -139,14 +156,18 @@ export default function CorporateForm({
           <input
             id="corp-phone"
             type="tel"
+            autoComplete="tel"
+            aria-required="true"
             {...register("phone")}
+            {...fieldAria("corp-phone", errors.phone)}
             className={inputClasses}
             placeholder={t("phonePlaceholder")}
           />
-          {errors.phone && (
-            <p className={errorClasses}>{errors.phone.message}</p>
-          )}
+          <FieldError id="corp-phone" error={errors.phone} />
         </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="travellers" className={labelClasses}>
             {t("travellers")} *
@@ -154,17 +175,14 @@ export default function CorporateForm({
           <input
             id="travellers"
             type="text"
+            aria-required="true"
             {...register("travellers")}
+            {...fieldAria("travellers", errors.travellers)}
             className={inputClasses}
             placeholder={t("travellersPlaceholder")}
           />
-          {errors.travellers && (
-            <p className={errorClasses}>{errors.travellers.message}</p>
-          )}
+          <FieldError id="travellers" error={errors.travellers} />
         </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div>
           <label htmlFor="travelDates" className={labelClasses}>
             {t("travelDates")} *
@@ -172,29 +190,31 @@ export default function CorporateForm({
           <input
             id="travelDates"
             type="text"
+            aria-required="true"
             {...register("travelDates")}
+            {...fieldAria("travelDates", errors.travelDates)}
             className={inputClasses}
             placeholder={t("datesPlaceholder")}
           />
-          {errors.travelDates && (
-            <p className={errorClasses}>{errors.travelDates.message}</p>
-          )}
+          <FieldError id="travelDates" error={errors.travelDates} />
         </div>
-        <div>
-          <label htmlFor="corp-destinations" className={labelClasses}>
-            {t("destinations")} *
-          </label>
-          <input
-            id="corp-destinations"
-            type="text"
-            {...register("destinations")}
-            className={inputClasses}
-            placeholder={t("destPlaceholder")}
-          />
-          {errors.destinations && (
-            <p className={errorClasses}>{errors.destinations.message}</p>
-          )}
-        </div>
+      </div>
+
+      <div>
+        <label htmlFor="corp-destinations" className={labelClasses}>
+          {t("destinations")} *
+        </label>
+        <textarea
+          id="corp-destinations"
+          rows={3}
+          aria-required="true"
+          {...register("destinations")}
+          {...fieldAria("corp-destinations", errors.destinations, "corp-destinations-help")}
+          className={inputClasses}
+          placeholder={t("destPlaceholder")}
+        />
+        <p id="corp-destinations-help" className={helpClasses}>{t("itineraryHelp")}</p>
+        <FieldError id="corp-destinations" error={errors.destinations} />
       </div>
 
       <div className="flex items-center gap-3">
@@ -235,12 +255,19 @@ export default function CorporateForm({
           id="corp-notes"
           rows={4}
           {...register("notes")}
-          className={`${inputClasses} resize-none`}
+          {...fieldAria("corp-notes", errors.notes, "corp-notes-help")}
+          className={inputClasses}
           placeholder={t("notesPlaceholder")}
         />
+        <p id="corp-notes-help" className={helpClasses}>
+          {t.rich("notesHelp", {
+            email: (text) => <a href="mailto:info@jetset.com.cy" className="underline">{text}</a>,
+          })}
+        </p>
+        <FieldError id="corp-notes" error={errors.notes} />
       </div>
 
-      {submitError && <p className="text-sm text-red-700">{submitError}</p>}
+      <SubmitError failure={failure} form={formRef} />
 
       <button
         type="submit"

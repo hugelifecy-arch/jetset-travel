@@ -126,8 +126,6 @@ export default function ExitIntentPopup() {
 
   const handleSubmitted = useCallback(() => {
     setSessionCookie(COOKIE_SUBMITTED);
-    // Auto-close after 3 seconds
-    window.setTimeout(() => setVisible(false), 3000);
   }, []);
 
   /* ---- Don't render on excluded pages, or while hidden. Rendering

@@ -2,9 +2,10 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useForm, type FieldErrors } from "react-hook-form";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import HoneypotField from "@/components/forms/HoneypotField";
+import SubmitError from "@/components/forms/SubmitError";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { useFormMessages } from "@/components/forms/useFormMessages";
 import { trackLead } from "@/lib/analytics/fbpixel";
@@ -15,6 +16,7 @@ import { createLazyResolver } from "@/components/forms/lazyResolver";
 import type { VipFormData } from "./vip-validation";
 import { VIP_AIRPORTS, VIP_SERVICES } from "@/lib/quote-constants";
 import { focusAndReveal } from "@/lib/focus-reveal";
+import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 
 /*
  * VIP airport quick request: meet & assist at Larnaca (LCA) or Paphos (PFO).
@@ -42,10 +44,11 @@ const FIELD_ORDER: ReadonlyArray<keyof VipFormData> = [
 
 export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }) {
   const t = useTranslations("vipForm");
+  const locale = useLocale();
   const markEnquiryStart = useEnquiryStart("vip_airport_request");
   const id = useId();
   const fid = (name: string) => `${id}-${name}`;
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [failure, setFailure] = useState<SendFailure | null>(null);
   const [sent, setSent] = useState(false);
   const formLoadedAt = useRef(Date.now());
   const honeypotRef = useRef<HTMLInputElement>(null);
@@ -103,32 +106,27 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
     ) : null;
 
   const onSubmit = async (data: VipFormData) => {
-    setSubmitError(null);
-    try {
-      const recaptchaToken = await getRecaptchaToken("quote");
-      const res = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "vip",
-          ...data,
-          website: honeypotRef.current?.value || "",
-          _formLoadedAt: formLoadedAt.current,
-          _formSentAt: Date.now(),
-          _recaptchaToken: recaptchaToken,
-          locale: document.documentElement.lang,
-          _attribution: enquiryAttribution(),
-        }),
-      });
-      if (!res.ok) throw new Error("Failed to submit");
-      trackFormSuccess("vip_airport_request");
-      trackLead({ content_name: "VIP Airport Service", content_category: "vip" });
-      if (onSuccess) onSuccess();
-      else setSent(true);
-    } catch {
-      trackFormError("vip_airport_request", "network_or_server");
-      setSubmitError(t("submitError"));
+    setFailure(null);
+    const recaptchaToken = await getRecaptchaToken("quote");
+    const problem = await postEnquiry("/api/quote", {
+      type: "vip",
+      ...data,
+      website: honeypotRef.current?.value || "",
+      _formLoadedAt: formLoadedAt.current,
+      _formSentAt: Date.now(),
+      _recaptchaToken: recaptchaToken,
+      locale: document.documentElement.lang,
+      _attribution: enquiryAttribution(),
+    });
+    if (problem) {
+      trackFormError("vip_airport_request", problem);
+      setFailure(problem);
+      return;
     }
+    trackFormSuccess("vip_airport_request");
+    trackLead({ content_name: "VIP Airport Service", content_category: "vip" });
+    if (onSuccess) onSuccess();
+    else setSent(true);
   };
 
   if (sent) {
@@ -151,6 +149,9 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
   return (
     <form
       ref={formRef}
+      // Used only until the page's scripts have loaded.
+      method="post"
+      action={`/api/form-not-sent?lang=${locale}`}
       onFocus={() => {
         markEnquiryStart();
         validation.preload();
@@ -196,7 +197,6 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
           <input
             id={fid("date")}
             type="text"
-            maxLength={80}
             {...register("date")}
             {...describe("date", true)}
             className={inputClasses}
@@ -212,7 +212,6 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
           <input
             id={fid("flightNumber")}
             type="text"
-            maxLength={12}
             autoCapitalize="characters"
             autoComplete="off"
             {...register("flightNumber")}
@@ -231,7 +230,6 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
           <input
             id={fid("passengers")}
             type="text"
-            maxLength={20}
             {...register("passengers")}
             {...describe("passengers")}
             className={inputClasses}
@@ -248,7 +246,6 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
             id={fid("name")}
             type="text"
             autoComplete="name"
-            maxLength={80}
             {...register("name")}
             {...describe("name")}
             className={inputClasses}
@@ -262,7 +259,6 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
             id={fid("email")}
             type="email"
             autoComplete="email"
-            maxLength={120}
             {...register("email")}
             {...describe("email")}
             className={inputClasses}
@@ -279,7 +275,6 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
             id={fid("phone")}
             type="tel"
             autoComplete="tel"
-            maxLength={30}
             {...register("phone")}
             {...describe("phone")}
             className={inputClasses}
@@ -296,14 +291,15 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
         <textarea
           id={fid("notes")}
           rows={3}
-          maxLength={2000}
           {...register("notes")}
-          className={`${inputClasses} resize-none`}
+          {...describe("notes")}
+          className={inputClasses}
           placeholder={t("notesPlaceholder")}
         />
+        {fieldError("notes")}
       </div>
 
-      {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
+      <SubmitError failure={failure} form={formRef} />
 
       <button
         type="submit"

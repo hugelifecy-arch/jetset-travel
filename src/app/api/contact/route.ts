@@ -1,4 +1,5 @@
-import { z } from "zod";
+import type { z } from "zod";
+import { contactSchema } from "@/lib/contact-schema";
 import { readJsonObject } from "@/lib/json-body";
 import { deliverEnquiry } from "@/lib/email/deliver-enquiry";
 import { emailRow, notificationEmail, emailLocale } from "@/lib/email/templates";
@@ -7,26 +8,6 @@ import { getClientIp } from "@/lib/client-ip";
 import { fail, rateLimitGuard, stripMetaFields } from "@/lib/api-response";
 
 export const runtime = "nodejs";
-
-/* ------------------------------------------------------------------ */
-/*  Schema                                                             */
-/* ------------------------------------------------------------------ */
-
-/* Max lengths mirror the quote route's caps so an oversized payload can't
-   be relayed into a multi-megabyte staff email. */
-const contactSchema = z.object({
-  name: z.string().min(2).max(80),
-  email: z.string().email().max(120),
-  phone: z.string().max(30).optional(),
-  companyName: z.string().max(120).optional(),
-  message: z.string().max(2000).optional(),
-  travelType: z.string().max(50).optional(),
-  travelers: z.string().max(50).optional(),
-  urgency: z.string().max(50).optional(),
-  budget: z.string().max(50).optional(),
-  contactMethod: z.string().max(50).nullish(),
-  dates: z.string().max(200).optional(),
-});
 
 function buildNotification(data: z.infer<typeof contactSchema>, attribution: unknown, doubts: SpamDoubt[]): string {
   const rows = [

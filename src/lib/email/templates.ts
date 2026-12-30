@@ -18,7 +18,8 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.jetset-travel.com";
 
 const TH = 'style="padding:8px 12px;font-weight:600;border:1px solid #e5e7eb"';
-const TD = 'style="padding:8px 12px;border:1px solid #e5e7eb"';
+/** pre-line keeps the lines of a pasted itinerary. */
+const TD = 'style="padding:8px 12px;border:1px solid #e5e7eb;white-space:pre-line"';
 
 /** A single label/value table row; the value is HTML-escaped. */
 export function emailRow(label: string, value: string): string {

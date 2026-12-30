@@ -1,17 +1,20 @@
 import { z } from "zod";
+import { LIMITS } from "./enquiry-limits.ts";
 
 export function createPrivateEnquirySchema(messages: {
   required: string;
   invalidEmail: string;
   invalidPhone: string;
+  tooLong: (max: number) => string;
 }) {
+  const text = (max: number) => z.string().trim().max(max, messages.tooLong(max));
   return z.object({
-    name: z.string().trim().min(2, messages.required).max(80),
-    organisation: z.string().trim().max(120).optional(),
-    email: z.string().trim().email(messages.invalidEmail).max(120),
-    phone: z.string().trim().max(30).optional(),
+    name: text(LIMITS.name).min(2, messages.required),
+    organisation: text(LIMITS.company).optional(),
+    email: text(LIMITS.email).email(messages.invalidEmail),
+    phone: text(LIMITS.phone).optional(),
     contactMethod: z.enum(["phone", "email", "whatsapp"], { message: messages.required }),
-    message: z.string().trim().max(2000).optional(),
+    message: text(LIMITS.text).optional(),
   }).superRefine((data, ctx) => {
     if (data.contactMethod === "email" && !data.phone) return;
     if (!data.phone || !/^\+?[\d\s().-]+$/.test(data.phone) ||

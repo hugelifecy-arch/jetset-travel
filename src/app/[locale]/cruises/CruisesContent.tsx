@@ -21,15 +21,9 @@ import {
   Briefcase,
   Anchor,
   Phone,
-  Send,
-  Check,
 } from "lucide-react";
-import HoneypotField from "@/components/forms/HoneypotField";
-import { getRecaptchaToken } from "@/lib/recaptcha";
-import { trackFormError, trackFormSuccess } from "@/lib/analytics/gtag";
 import Accordion from "@/components/ui/Accordion";
-import { enquiryAttribution } from "@/lib/attribution";
-import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
+import CruiseEnquiryForm from "./CruiseEnquiryForm";
 
 /* ------------------------------------------------------------------ */
 /*  Data                                                               */
@@ -63,6 +57,9 @@ const tier3Lines = [
   { name: "P&O Cruises", logo: "/images/cruise-logos/po-cruises.png" },
   { name: "Ponant", logo: "/images/cruise-logos/ponant.png" },
 ];
+
+/** Choices in the enquiry form. */
+const ENQUIRY_LINES = [...tier1Lines, ...tier2Lines].map((line) => line.name);
 
 const destinations = [
   "caribbean", "med", "alaska", "northern", "asia",
@@ -161,32 +158,8 @@ function AnimatedCounter({ target, suffix = "" }: { target: string; suffix?: str
 /* ------------------------------------------------------------------ */
 
 export default function CruisesContent({ locale }: { locale: string }) {
-  const markEnquiryStart = useEnquiryStart("cruise_enquiry");
   const t = useTranslations("cruisesPage");
   const shipContainerRef = useRef<HTMLDivElement>(null);
-
-  const formLoadedAt = useRef(0);
-  const honeypotRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { formLoadedAt.current = Date.now(); }, []);
-
-  // Form state
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    country: "",
-    destination: "",
-    cruiseLine: "",
-    dates: "",
-    duration: "",
-    adults: "2",
-    children: "0",
-    cabin: "",
-    budget: "",
-    occasion: "",
-    requirements: "",
-  });
-  const [formStatus, setFormStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   const scrollShips = useCallback((dir: "left" | "right") => {
     const container = shipContainerRef.current;
@@ -198,41 +171,6 @@ export default function CruisesContent({ locale }: { locale: string }) {
       : Math.min(maxScroll, container.scrollLeft + cardWidth);
     container.scrollTo({ left: newScroll, behavior: "smooth" });
   }, []);
-
-  const handleFormChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormStatus("submitting");
-    try {
-      const recaptchaToken = await getRecaptchaToken("cruise_enquiry");
-      const res = await fetch("/api/cruise-enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          website: honeypotRef.current?.value || "",
-          _formLoadedAt: formLoadedAt.current,
-          _formSentAt: Date.now(),
-          _recaptchaToken: recaptchaToken,
-          locale: document.documentElement.lang,
-          _attribution: enquiryAttribution(),
-        }),
-      });
-      if (res.ok) {
-        trackFormSuccess("cruise_enquiry");
-        setFormStatus("success");
-      } else {
-        trackFormError("cruise_enquiry", `http_${res.status}`);
-        setFormStatus("error");
-      }
-    } catch {
-      trackFormError("cruise_enquiry", "network");
-      setFormStatus("error");
-    }
-  };
 
   const whyCards = [
     { key: "whyGlobal", icon: Globe },
@@ -631,256 +569,7 @@ export default function CruisesContent({ locale }: { locale: string }) {
             </p>
           </div>
 
-          {formStatus === "success" ? (
-            <div className="text-center py-12 bg-brand-light rounded-2xl">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 text-green-600 mb-6">
-                <Check className="h-8 w-8" />
-              </div>
-              <p className="text-lg font-semibold text-brand-navy mb-2">{t("formSuccess")}</p>
-              <p className="text-brand-navy/70 text-sm">{t("formPreferCall")}</p>
-            </div>
-          ) : (
-            <form onFocus={markEnquiryStart} onSubmit={handleSubmit} className="space-y-6">
-              <HoneypotField ref={honeypotRef} />
-
-              {/* Personal details */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="cruise-name" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formName")} *</label>
-                  <input
-                    id="cruise-name"
-                    name="name"
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={handleFormChange}
-                    placeholder={t("namePlaceholder")}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="cruise-email" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formEmail")} *</label>
-                  <input
-                    id="cruise-email"
-                    name="email"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={handleFormChange}
-                    placeholder={t("emailPlaceholder")}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="cruise-phone" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formPhone")}</label>
-                  <input
-                    id="cruise-phone"
-                    name="phone"
-                    type="tel"
-                    value={formData.phone}
-                    onChange={handleFormChange}
-                    placeholder={t("phonePlaceholder")}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="cruise-country" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formCountry")}</label>
-                  <input
-                    id="cruise-country"
-                    name="country"
-                    type="text"
-                    value={formData.country}
-                    onChange={handleFormChange}
-                    placeholder={t("countryPlaceholder")}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors"
-                  />
-                </div>
-              </div>
-
-              {/* Cruise preferences */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="cruise-destination" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formDestination")}</label>
-                  <select
-                    id="cruise-destination"
-                    name="destination"
-                    value={formData.destination}
-                    onChange={handleFormChange}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors bg-white"
-                  >
-                    <option value="">{t("destNotSure")}</option>
-                    {destinations.map((d) => (
-                      <option key={d} value={d}>{t(`${d}Title`)}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="cruise-line" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formCruiseLine")}</label>
-                  <select
-                    id="cruise-line"
-                    name="cruiseLine"
-                    value={formData.cruiseLine}
-                    onChange={handleFormChange}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors bg-white"
-                  >
-                    <option value="">{t("lineNotSure")}</option>
-                    <option value="any">{t("lineAny")}</option>
-                    {[...tier1Lines, ...tier2Lines].map((l) => (
-                      <option key={l.name} value={l.name}>{l.name}</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="cruise-dates" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formDates")}</label>
-                  <input
-                    id="cruise-dates"
-                    name="dates"
-                    type="text"
-                    value={formData.dates}
-                    onChange={handleFormChange}
-                    placeholder={t("datesPlaceholder")}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="cruise-duration" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formDuration")}</label>
-                  <select
-                    id="cruise-duration"
-                    name="duration"
-                    value={formData.duration}
-                    onChange={handleFormChange}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors bg-white"
-                  >
-                    <option value="">{t("lineNotSure")}</option>
-                    <option value="3-5">{t("duration3_5")}</option>
-                    <option value="7">{t("duration7")}</option>
-                    <option value="10-14">{t("duration10_14")}</option>
-                    <option value="15+">{t("duration15plus")}</option>
-                    <option value="world">{t("durationWorld")}</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Guests & cabin */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div>
-                  <label htmlFor="cruise-adults" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formAdults")}</label>
-                  <input
-                    id="cruise-adults"
-                    name="adults"
-                    type="number"
-                    min="1"
-                    max="20"
-                    value={formData.adults}
-                    onChange={handleFormChange}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="cruise-children" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formChildren")}</label>
-                  <input
-                    id="cruise-children"
-                    name="children"
-                    type="number"
-                    min="0"
-                    max="10"
-                    value={formData.children}
-                    onChange={handleFormChange}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="cruise-cabin" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formCabin")}</label>
-                  <select
-                    id="cruise-cabin"
-                    name="cabin"
-                    value={formData.cabin}
-                    onChange={handleFormChange}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors bg-white"
-                  >
-                    <option value="">{t("cabinNotSure")}</option>
-                    <option value="inside">{t("cabinInside")}</option>
-                    <option value="ocean-view">{t("cabinOceanView")}</option>
-                    <option value="balcony">{t("cabinBalcony")}</option>
-                    <option value="suite">{t("cabinSuite")}</option>
-                    <option value="haven">{t("cabinHaven")}</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="cruise-budget" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formBudget")}</label>
-                  <select
-                    id="cruise-budget"
-                    name="budget"
-                    value={formData.budget}
-                    onChange={handleFormChange}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors bg-white"
-                  >
-                    <option value="">{t("budgetFlexible")}</option>
-                    <option value="under-1k">{t("budgetUnder1k")}</option>
-                    <option value="1k-2500">{t("budget1k_2500")}</option>
-                    <option value="2500-5k">{t("budget2500_5k")}</option>
-                    <option value="5k-10k">{t("budget5k_10k")}</option>
-                    <option value="10k+">{t("budget10kPlus")}</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Occasion & requirements */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="cruise-occasion" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formOccasion")}</label>
-                  <select
-                    id="cruise-occasion"
-                    name="occasion"
-                    value={formData.occasion}
-                    onChange={handleFormChange}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors bg-white"
-                  >
-                    <option value="">{t("occasionNone")}</option>
-                    <option value="honeymoon">{t("occasionHoneymoon")}</option>
-                    <option value="anniversary">{t("occasionAnniversary")}</option>
-                    <option value="birthday">{t("occasionBirthday")}</option>
-                    <option value="group">{t("occasionGroup")}</option>
-                    <option value="other">{t("occasionOther")}</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="cruise-requirements" className="block text-sm font-semibold text-brand-navy mb-1.5">{t("formRequirements")}</label>
-                  <textarea
-                    id="cruise-requirements"
-                    name="requirements"
-                    rows={1}
-                    value={formData.requirements}
-                    onChange={handleFormChange}
-                    placeholder={t("requirementsPlaceholder")}
-                    className="w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors resize-none"
-                  />
-                </div>
-              </div>
-
-              {/* Submit */}
-              <div className="text-center">
-                <button
-                  type="submit"
-                  disabled={formStatus === "submitting"}
-                  className="inline-flex items-center rounded-full bg-brand-gold px-10 py-4 text-sm font-semibold text-brand-navy hover:bg-brand-gold/90 transition-colors disabled:opacity-60 shadow-lg"
-                >
-                  {formStatus === "submitting" ? (
-                    <span>{t("formSubmitting")}</span>
-                  ) : (
-                    <>
-                      <Send className="mr-2 h-4 w-4" />
-                      <span>{t("formSubmit")}</span>
-                    </>
-                  )}
-                </button>
-                {formStatus === "error" && (
-                  <p className="mt-4 text-red-600 text-sm">{t("formError")}</p>
-                )}
-                <p className="mt-4 text-brand-navy/70 text-sm">{t("formPreferCall")}</p>
-              </div>
-            </form>
-          )}
+          <CruiseEnquiryForm destinations={destinations} cruiseLines={ENQUIRY_LINES} />
         </div>
       </section>
 

@@ -370,6 +370,10 @@ html[data-old-browser] [aria-hidden="true"]:not(svg, svg *) {
     text-align: center;
   }
 
+  [data-track-region="form_error"] {
+    padding-inline: 0.25rem;
+  }
+
   main form .grid-cols-2 {
     grid-template-columns: minmax(0, 1fr);
   }

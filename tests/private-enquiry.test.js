@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { createPrivateEnquirySchema } from "../src/lib/private-enquiry-schema.ts";
 
-const schema = createPrivateEnquirySchema({ required: "Required", invalidEmail: "Email", invalidPhone: "Phone" });
+const schema = createPrivateEnquirySchema({ required: "Required", invalidEmail: "Email", invalidPhone: "Phone", tooLong: () => "Too long" });
 const person = { name: "John Smith", email: "john@example.com" };
 describe("preferred contact validation", () => {
   it("allows email contact without a phone", () => {
@@ -20,7 +20,7 @@ describe("preferred contact validation", () => {
   it("trims names and rejects oversized messages", () => {
     const data = schema.parse({ ...person, name: " John Smith ", contactMethod: "email" });
     assert.equal(data.name, "John Smith");
-    assert.equal(schema.safeParse({ ...person, contactMethod: "email", message: "x".repeat(2001) }).success, false);
+    assert.equal(schema.safeParse({ ...person, contactMethod: "email", message: "x".repeat(5001) }).success, false);
   });
 });
 
@@ -31,7 +31,7 @@ for (const locale of ["en", "ru"]) {
       assert.equal(typeof forms[key], "string", `${locale}: missing forms.${key}`);
       assert.ok(forms[key].trim().length > 0, `${locale}: empty forms.${key}`);
     }
-    const result = createPrivateEnquirySchema(forms).safeParse({
+    const result = createPrivateEnquirySchema({ ...forms, tooLong: () => forms.tooLong }).safeParse({
       ...person, contactMethod: "whatsapp", phone: "",
     });
     assert.equal(result.success, false);

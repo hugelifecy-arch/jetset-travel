@@ -6,7 +6,7 @@ import {
   type CTALeadFormValues,
   type ExitIntentFormValues,
   type FormMessages,
-} from "./schemas";
+} from "./schemas.ts";
 
 /* Imported only through createLazyResolver (dynamic import): this module is
    what pulls zod into the browser, so no component may import it statically. */
