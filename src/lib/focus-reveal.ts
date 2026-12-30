@@ -38,8 +38,12 @@ export function revealInvalid(box: HTMLElement | null | undefined): void {
   focusAndReveal(box, { scrollTarget: group, block: "start" });
 }
 
-/** The same for the first box with a mistake, in the order of the page. */
+/**
+ * The same for the first box with a mistake, in the order of the page. After
+ * revealView: the form may have come back into view for this mistake.
+ */
 export function revealFirstInvalid(form: HTMLFormElement | null, errors: object): void {
   const boxes = Array.from(form?.elements ?? []) as HTMLInputElement[];
-  revealInvalid(boxes.find(({ name }) => name && name in errors));
+  const first = boxes.find(({ name }) => name && name in errors);
+  setTimeout(() => revealInvalid(first), 100);
 }

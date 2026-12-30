@@ -103,8 +103,6 @@ export default function LuxuryForm({
   const formLoadedAt = useRef(Date.now());
   const honeypotRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  // Who went back to correct something reads step 3 afresh, without the old message.
-  if (failure && step < LAST_STEP) setFailure(null);
   const stepTopRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const shownStep = useRef(step);
@@ -291,6 +289,9 @@ export default function LuxuryForm({
             {stepHint}
           </p>
         )}
+        <p role="status" className="text-sm font-semibold text-brand-navy not-empty:mt-2">
+          {isSubmitting && step < LAST_STEP && t("sendingWait")}
+        </p>
       </div>
 
       {step === 0 && (
@@ -504,9 +505,8 @@ export default function LuxuryForm({
         </div>
       )}
 
-      {step === LAST_STEP && (
-        <SubmitError failure={failure} form={formRef} earlierAnswers={earlierAnswers} />
-      )}
+      {/* Always there: a new message gets the focus, one that is seen again does not. */}
+      <SubmitError failure={failure} form={formRef} earlierAnswers={earlierAnswers} hidden={step < LAST_STEP} />
 
       <div className="flex items-center gap-3 sm:justify-between">
         {step > 0 && (

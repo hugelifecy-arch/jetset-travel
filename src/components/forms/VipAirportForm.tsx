@@ -159,7 +159,10 @@ export default function VipAirportForm({
         markEnquiryStart();
         validation.preload();
       }}
-      onSubmit={handleSubmit(onSubmit, (invalid) => revealFirstInvalid(formRef.current, invalid))}
+      onSubmit={handleSubmit(onSubmit, (invalid) => {
+        onFailure?.(); // the visitor may have gone back meanwhile
+        revealFirstInvalid(formRef.current, invalid);
+      })}
       noValidate
       className="space-y-5"
     >

@@ -26,12 +26,15 @@ export default function SubmitError({
   form,
   earlierAnswers,
   onDark = false,
+  hidden = false,
 }: {
   failure: SendFailure | null;
   form: RefObject<HTMLFormElement | null>;
   /** Answers that are no longer on the screen ("Label: answer"). */
   earlierAnswers?: () => string[];
   onDark?: boolean;
+  /** Keeps the message for later, e.g. while an earlier step is shown. */
+  hidden?: boolean;
 }) {
   const t = useTranslations("forms");
   const messageRef = useRef<HTMLParagraphElement>(null);
@@ -74,6 +77,7 @@ export default function SubmitError({
   );
   return (
     <div
+      hidden={hidden}
       data-track-region="form_error"
       className={cn(
         "rounded-xl border p-4 text-left",

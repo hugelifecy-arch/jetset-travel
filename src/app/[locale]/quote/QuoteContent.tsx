@@ -20,6 +20,7 @@ import FormTrustElements from "@/components/forms/FormTrustElements";
 import type { QuoteTFunction } from "./shared";
 import { createViewHistory, type QuoteBranch, type QuoteView, type ViewHistory } from "./view-history";
 import { focusAndReveal, revealView } from "@/lib/focus-reveal";
+import { QUOTE_BUTTON } from "@/lib/quote-constants";
 
 function SuccessScreen({
   t,
@@ -136,6 +137,12 @@ export function QuoteFlow({
   useEffect(() => {
     if (success) focusAndReveal(successHeadingRef.current, { scrollTarget: viewRef.current, block: "start" });
   }, [success]);
+
+  useEffect(() => {
+    if (!success || !onAnother) return;
+    window.addEventListener(QUOTE_BUTTON, onAnother);
+    return () => window.removeEventListener(QUOTE_BUTTON, onAnother);
+  }, [success, onAnother]);
 
   const views = useRef<ViewHistory | null>(null);
   const sent = useRef(false);

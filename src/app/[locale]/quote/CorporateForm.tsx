@@ -33,6 +33,7 @@ export default function CorporateForm({
 }: {
   onSending?: (sending: boolean) => void;
   onSuccess: () => Promise<void>;
+  /** Not sent: bring this form back into view. */
   onFailure: () => void;
   t: QuoteTFunction;
 }) {
@@ -100,7 +101,10 @@ export default function CorporateForm({
         markEnquiryStart();
         validation.preload();
       }}
-      onSubmit={handleSubmit(onSubmit, (invalid) => revealFirstInvalid(formRef.current, invalid))}
+      onSubmit={handleSubmit(onSubmit, (invalid) => {
+        onFailure(); // the visitor may have gone back meanwhile
+        revealFirstInvalid(formRef.current, invalid);
+      })}
       noValidate
       className="space-y-5"
     >

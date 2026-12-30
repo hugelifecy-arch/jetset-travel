@@ -108,6 +108,10 @@ describe("what a visitor sees in every form", () => {
     const buttons = [...header.matchAll(/<Link\s+href=\{ctaHref\}[^>]*>/g)].map(([tag]) => tag);
     assert.equal(buttons.length, 2);
     for (const tag of buttons) assert.match(tag, /onNavigate=\{stayOnQuotePage\}/);
+    // After sending they start a new enquiry; both files must use the same name.
+    const page = components.find(([file]) => file.endsWith("quote/QuoteContent.tsx"))[1];
+    assert.match(header, /dispatchEvent\(new Event\(QUOTE_BUTTON\)\)/);
+    assert.match(page, /addEventListener\(QUOTE_BUTTON, onAnother\)/);
   });
 
   // A number box hides "2-3" from the enquiry without a word.

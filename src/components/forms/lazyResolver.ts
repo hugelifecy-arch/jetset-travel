@@ -1,5 +1,8 @@
 import type { FieldValues, Resolver } from "react-hook-form";
 
+/** After this time the enquiry is sent without a check in the browser. */
+const RULES_WAIT_MS = 8_000;
+
 /**
  * A react-hook-form resolver whose validation code (zod and its resolver,
  * about 41 KB) is fetched the first time it is needed instead of with the
@@ -32,12 +35,19 @@ export function createLazyResolver<T extends FieldValues>(
 
   const resolver: Resolver<T> = async (values, context, options) => {
     let validate: Resolver<T>;
+    let limit: ReturnType<typeof setTimeout> | undefined;
     try {
-      validate = await get();
+      const tooLate = new Promise<never>((_, reject) => {
+        limit = setTimeout(reject, RULES_WAIT_MS);
+      });
+      validate = await Promise.race([get(), tooLate]);
     } catch {
-      // The validation code could not be fetched (offline, blocked). Let the
-      // submission through: every API route validates the payload again.
+      // The validation code could not be fetched (offline, blocked) or takes
+      // too long. Let the submission through: every API route validates the
+      // payload again.
       return { values, errors: {} };
+    } finally {
+      clearTimeout(limit);
     }
     return validate(values, context, options);
   };
