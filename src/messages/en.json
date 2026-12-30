@@ -1157,7 +1157,7 @@
     "ctaSubtitle": "Our team is ready to help you plan the perfect journey — corporate or leisure.",
     "ctaContact": "Contact Us",
     "backToBlog": "Back to Blog",
-    "noResults": "No articles found. Try a different search or category.",
+    "noResults": "Try a different search or category.",
     "resultCount": "{count, plural, =0 {No articles} one {# article} other {# articles}}",
     "noResultsVisa": "Visa services",
     "noResultsServices": "All our services",

@@ -41,6 +41,7 @@ describe("blog search", () => {
     ["ru", "шенгенскую визу", "shengenskaya-viza-dlya-zhitelej-kipra"],
     ["ru", "горных лыж", SKI.ru],
     ["ru", "круизом", "luchshie-kruizy-iz-limassola-2026"],
+    ["ru", "лыжный отдых", SKI.ru],
   ]) {
     it(`${locale}: "${query}" finds ${slug}`, () => {
       assert.ok(find(locale, query).includes(slug), JSON.stringify(find(locale, query)));
@@ -53,6 +54,7 @@ describe("blog search", () => {
     assert.deepEqual(find("en", "UK Maldives"), []);
     assert.deepEqual(find("en", "chalet"), []);
     assert.deepEqual(find("en", "sport"), [], "\"passport\" is not \"sport\"");
+    assert.deepEqual(find("ru", "Англия"), [], "\"Бангладеш\" is not \"Англия\"");
   });
 
   it("keeps showing results while a word is being typed", () => {
@@ -70,6 +72,14 @@ describe("blog search", () => {
     assert.match(list, /matchesSearch\(searchQuery, /);
     assert.match(list, /role="status"[\s\S]*t\("resultCount"/);
     assert.match(list, /focusAndReveal\(listTopRef\.current\)/);
+  });
+
+  it("says only once that nothing was found: the count line above does it", () => {
+    for (const locale of ["en", "ru"]) {
+      const { blogPage } = JSON.parse(readFileSync(join(import.meta.dirname, `../src/messages/${locale}.json`), "utf8"));
+      assert.match(blogPage.resultCount, /=0 \{(No articles|Статей нет)\}/u);
+      assert.doesNotMatch(blogPage.noResults, /found|найден/u);
+    }
   });
 
   it("shows everything for an empty box or punctuation only", () => {

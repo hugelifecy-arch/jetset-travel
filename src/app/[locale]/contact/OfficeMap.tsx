@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ExternalLink, Map as MapIcon, MapPin } from "lucide-react";
+import { focusAndReveal } from "@/lib/focus-reveal";
 
 const MAP_EMBED_URL =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d550.9363089741603!2d32.41889941969174!3d34.76763619960539!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14e706ec2d62587f%3A0x4161901d9b64e1b4!2sJetSet%20Travel%20Agency%20-%20Paphos!5e1!3m2!1sen!2s!4v1774692196854!5m2!1sen!2s";
@@ -21,7 +22,7 @@ export default function OfficeMap() {
 
   // The button disappears when the map loads: keep keyboard focus on the map.
   useEffect(() => {
-    if (showMap) iframeRef.current?.focus();
+    if (showMap) focusAndReveal(iframeRef.current);
   }, [showMap]);
 
   if (showMap) {

@@ -154,7 +154,7 @@ describe("service promises, as confirmed by the owners in December 2026", () => 
   it("books travel agent hotel rates and requests corporate or consortium rates", () => {
     assert.deepEqual(
       places(
-        /access to the best available corporate|rates exist, your travellers get them automatically|лучшим доступным корпоративным|получают их автоматически/giu,
+        /мир\p{L}* с корпоративными тарифами\.|access to the best available corporate|rates exist, your travellers get them automatically|лучшим доступным корпоративным|получают их автоматически/giu,
       ),
       [],
     );
@@ -180,7 +180,7 @@ describe("service promises, as confirmed by the owners in December 2026", () => 
   it("tells the client first and rebooks only with their agreement", () => {
     assert.deepEqual(
       places(
-        /before you(?:['’]re| are)? (even )?(know|aware)|before the queue forms|proactively rebook|begin rebooking immediately|до того, как вы узнаете|проактивно перебронир|instant rebooking|мгновенного перебронирования|подтвердит новый маршрут до того|manage the disruption so your team|управляем ситуацией, чтобы/giu,
+        /before you(?:['’]re| are)? (even )?(know|aware)|before the queue forms|proactively rebook|begin rebooking|cancelled or your plans change, you contact|отменили или планы изменились, вы обращаетесь|до того, как вы узнаете|проактивно перебронир|instant rebooking|мгновенного перебронирования|подтвердит новый маршрут до того|manage the disruption so your team|управляем ситуацией, чтобы/giu,
       ),
       [],
     );

@@ -47,9 +47,10 @@ describe("on paper", () => {
     assert.match(print, /main \.overflow-x-auto \{\s*flex-wrap: wrap;\s*overflow: visible !important;/);
   });
 
+  // aria-hidden also hides the printed copy on phones without the site's styles.
   it("figures that count up while scrolling are printed with their full value", () => {
     const page = read("src/app/[locale]/cruises/CruisesContent.tsx");
-    assert.match(page, /className="print:hidden"[\s\S]{0,120}\{count\}[\s\S]{0,120}className="hidden print:inline">\{target\}/);
+    assert.match(page, /className="print:hidden"[\s\S]{0,120}\{count\}[\s\S]{0,120}aria-hidden="true" className="hidden print:inline">\{target\}/);
   });
 
   it("address and phone are at the end, in the language of the page", () => {
@@ -70,8 +71,23 @@ describe("with the text size doubled on a phone", () => {
     assert.match(large, /table \{\s*overflow-wrap: normal;\s*hyphens: manual;/);
   });
 
-  it("the map box grows with its text", () => {
-    assert.match(read("src/app/[locale]/contact/OfficeMap.tsx"), /relative flex min-h-\[400px\]/);
+  it("buttons keep room for whole words, and the knob of a switch stays in its place", () => {
+    const large = block("@media (max-width: 16rem)");
+    assert.match(large, /main \.inline-flex:not\(\[role="switch"\]\) \{\s*justify-content: center;/);
+    assert.match(large, /main :is\(a, button\)\.rounded-full:not\(\[role="switch"\]\) \{\s*padding-inline: 0\.125rem;\s*text-align: center;/);
+  });
+
+  it("the cookie settings and the cards in the forms use the full width", () => {
+    const large = block("@media (max-width: 16rem)");
+    assert.match(large, /\[data-cookie-banner\] \.flex-1 \{\s*flex-basis: 100%;/);
+    assert.match(large, /main form \.grid-cols-2 \{\s*grid-template-columns: minmax\(0, 1fr\);/);
+    assert.match(large, /main form \.grid-cols-2 > \* \{\s*grid-column: auto;/);
+  });
+
+  it("the map box grows with its text, and the opened map is brought into view", () => {
+    const map = read("src/app/[locale]/contact/OfficeMap.tsx");
+    assert.match(map, /relative flex min-h-\[400px\]/);
+    assert.match(map, /if \(showMap\) focusAndReveal\(iframeRef\.current\)/);
   });
 });
 

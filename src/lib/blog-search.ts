@@ -24,8 +24,12 @@ export function matchesSearch(query: string, fields: readonly string[]): boolean
   return words.every((word, i) => {
     if (word.length > 3) {
       const root = stem(word);
-      // Russian joins words: "билеты" also means "авиабилеты".
-      return text.includes(/^[а-я]{5}/.test(root) ? root : ` ${root}`);
+      // Russian joins words: "билеты" also means "авиабилеты". A shorter stem
+      // ("лыжн") fits too many words, so there the whole word has to be inside.
+      return (
+        text.includes(/^[а-я]{5}/.test(root) ? root : ` ${root}`) ||
+        (/^[а-я]{6}/.test(word) && text.includes(word))
+      );
     }
     // "us" is the country, not the start of "use".
     const typing = i === words.length - 1 && word !== "us";

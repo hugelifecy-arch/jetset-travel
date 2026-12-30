@@ -151,7 +151,7 @@ function AnimatedCounter({ target, suffix = "" }: { target: string; suffix?: str
         {count}
         {suffix}
       </span>
-      <span className="hidden print:inline">{target}</span>
+      <span aria-hidden="true" className="hidden print:inline">{target}</span>
     </span>
   );
 }

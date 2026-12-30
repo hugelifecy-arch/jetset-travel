@@ -43,7 +43,7 @@ export const PAGE_LAST_MODIFIED: Readonly<Record<string, LastModified>> = {
   "/flight-tickets-cyprus": "2026-12-30",
   "/aviabilety-kipr": "2026-12-30",
   // Service landing pages (src/lib/landing-pages), added 12 Dec 2026.
-  "/business-class-flights-cyprus": "2026-12-12",
+  "/business-class-flights-cyprus": "2026-12-30",
   "/private-jet-charter-cyprus": "2026-12-12",
   "/group-flight-bookings-cyprus": "2026-12-12",
   "/corporate-travel-management-limassol": "2026-12-29",

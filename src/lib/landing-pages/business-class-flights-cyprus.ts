@@ -51,7 +51,7 @@ export const businessClassFlights: LandingPageDef = {
         },
         {
           title: "Changes and disruption",
-          text: "If a flight is cancelled or your plans change, you contact our office, not a call centre. We reissue the ticket under its fare rules.",
+          text: "If a flight is cancelled, we tell you first, suggest alternatives and rebook once you agree. If your plans change, you contact our office, not a call centre, and we reissue the ticket under its fare rules.",
         },
       ],
       factsTitle: "Good to know",
@@ -133,7 +133,7 @@ export const businessClassFlights: LandingPageDef = {
         },
         {
           title: "Изменения и сбои",
-          text: "Если рейс отменили или планы изменились, вы обращаетесь в наш офис, а не в колл-центр. Мы переоформляем билет по правилам тарифа.",
+          text: "Если рейс отменили, мы сначала сообщаем вам, предлагаем варианты и перебронируем с вашего согласия. Если изменились ваши планы, вы обращаетесь в наш офис, а не в колл-центр, и мы переоформляем билет по правилам тарифа.",
         },
       ],
       factsTitle: "Полезно знать",

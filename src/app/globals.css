@@ -356,8 +356,26 @@ html[data-old-browser] [aria-hidden="true"]:not(svg, svg *) {
     flex-wrap: wrap;
   }
 
-  main .inline-flex {
+  [data-cookie-banner] .flex-1 {
+    flex-basis: 100%;
+  }
+
+  /* A switch keeps its own spacing: its knob is moved by a fixed distance */
+  main .inline-flex:not([role="switch"]) {
     justify-content: center;
+  }
+
+  main :is(a, button).rounded-full:not([role="switch"]) {
+    padding-inline: 0.125rem;
+    text-align: center;
+  }
+
+  main form .grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  main form .grid-cols-2 > * {
+    grid-column: auto;
   }
 
   /* Tables in the articles scroll sideways */

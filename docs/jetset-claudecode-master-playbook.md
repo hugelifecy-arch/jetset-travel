@@ -566,7 +566,7 @@ PAGE: /ru/luxury-travel
 
 PAGE: /ru/hotel-reservations
   title: "Бронирование Отелей Кипр | Корпоративные Тарифы — JetSet Travel"
-  description: "Бронирование отелей по всему миру с корпоративными тарифами. Люкс отели, бизнес отели. Чистые счета. JetSet Travel Пафос, Кипр."
+  description: "Бронирование отелей по всему миру, корпоративные тарифы — по запросу. Люкс отели, бизнес отели. Чистые счета. JetSet Travel Пафос, Кипр."
 
 PAGE: /ru/visa-services
   title: "Визовые Услуги Кипр | Шенген, UK, US Виза — JetSet Travel Пафос"
@@ -1090,7 +1090,7 @@ Q: "Do you provide consolidated invoicing?"
 A: "Absolutely. One of our core corporate services is clean, finance-ready documentation. You receive consolidated invoices that align with your company's compliance requirements — no more chasing receipts across platforms."
 
 Q: "What happens if a flight is cancelled?"
-A: "Our 24/7 disruption support kicks in immediately. We proactively monitor flights and begin rebooking before you even call. We handle alternative flights, hotel adjustments, and ground transport — and keep you updated via WhatsApp in real-time."
+A: "We monitor your flights. If one is disrupted, we tell you first, suggest alternatives, and rebook flights, hotels and ground transport once you agree. Reach us 24/7 on WhatsApp."
 
 CATEGORY: Visa Services
 Q: "Which visas do you help with?"
