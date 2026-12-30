@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type Ref } from "react";
+import { flushSync } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import {
   Building2,
@@ -140,8 +141,12 @@ export function QuoteFlow({
 
   useEffect(() => {
     if (!success || !onAnother) return;
-    window.addEventListener(QUOTE_BUTTON, onAnother);
-    return () => window.removeEventListener(QUOTE_BUTTON, onAnother);
+    // Not at once: a press meant for the form must not remove the thank-you text.
+    const timer = setTimeout(() => window.addEventListener(QUOTE_BUTTON, onAnother), 1_000);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener(QUOTE_BUTTON, onAnother);
+    };
   }, [success, onAnother]);
 
   const views = useRef<ViewHistory | null>(null);
@@ -173,8 +178,12 @@ export function QuoteFlow({
     await views.current.toStart();
     setSuccess(true);
   };
-  /** An enquiry that was not sent comes back into view, with its message. */
-  const failed = (view: QuoteView) => views.current?.bring(view);
+  /**
+   * An enquiry that was not sent comes back into view, with its message. At
+   * once, so that on a slow phone the focus goes to the heading first and then
+   * to the message or the box to correct.
+   */
+  const failed = (view: QuoteView) => flushSync(() => views.current?.bring(view));
 
   return (
     <>
