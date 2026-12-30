@@ -16,6 +16,7 @@ import { CANONICAL_ORIGIN, LOCALE_ALTERNATES } from "../src/lib/canonical.ts";
 import { PAGE_LAST_MODIFIED } from "../src/lib/page-dates.ts";
 import { discoverPageRoutes, indexableStaticPages } from "../src/lib/page-routes.ts";
 import { resolvePathRedirect } from "../src/lib/redirects.ts";
+import { resolveAlternateUrls } from "../src/lib/i18n-route-resolver.ts";
 import { NOINDEX_LOCALE_PATHS } from "../src/lib/seo.ts";
 import { getPublishedPosts } from "../src/lib/blog.ts";
 
@@ -147,6 +148,17 @@ describe("sitemap: hreflang derived from routes agrees with LOCALE_ALTERNATES", 
         assert.equal(langs[l], want, `${key} hreflang=${l}`);
       }
       assert.equal(langs["x-default"], langs.en ?? langs.ru);
+    });
+  }
+});
+
+describe("language switch: every translated page offers the other language", () => {
+  for (const e of entries) {
+    const { en, ru } = e.alternates?.languages ?? {};
+    if (!en || !ru) continue;
+    const path = new URL(e.url).pathname;
+    it(path, () => {
+      assert.deepEqual(resolveAlternateUrls(path), { en, ru }, "add the page to LOCALE_ALTERNATES in src/lib/canonical.ts");
     });
   }
 });

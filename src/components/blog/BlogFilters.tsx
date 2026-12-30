@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Calendar, Clock, ArrowRight, Search } from "lucide-react";
 import type { BlogCategory } from "@/lib/blog";
+import { matchesSearch } from "@/lib/blog-search";
+import { focusAndReveal } from "@/lib/focus-reveal";
 
 interface BlogPost {
   frontmatter: {
@@ -76,12 +78,8 @@ export function BlogFiltersView({
     }
 
     if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase();
-      result = result.filter(
-        (p) =>
-          p.frontmatter.title.toLowerCase().includes(query) ||
-          p.frontmatter.description.toLowerCase().includes(query) ||
-          p.frontmatter.tags.some((tag) => tag.toLowerCase().includes(query)),
+      result = result.filter(({ frontmatter }) =>
+        matchesSearch(searchQuery, [frontmatter.title, frontmatter.description, ...frontmatter.tags]),
       );
     }
 
@@ -93,6 +91,21 @@ export function BlogFiltersView({
     (currentPage - 1) * POSTS_PER_PAGE,
     currentPage * POSTS_PER_PAGE,
   );
+
+  // Next, Previous and the page numbers lead back to the top of the list.
+  const listTopRef = useRef<HTMLParagraphElement>(null);
+  const pageTurnedRef = useRef(false);
+  useEffect(() => {
+    if (!pageTurnedRef.current) return;
+    pageTurnedRef.current = false;
+    focusAndReveal(listTopRef.current);
+  }, [currentPage]);
+
+  const turnTo = (page: number) => {
+    if (page === currentPage) return;
+    pageTurnedRef.current = true;
+    setCurrentPage(page);
+  };
 
   const handleCategoryChange = (category: BlogCategory) => {
     setActiveCategory(category);
@@ -116,6 +129,7 @@ export function BlogFiltersView({
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
             placeholder={t("searchPlaceholder")}
+            aria-label={t("searchPlaceholder")}
             className="w-full pl-10 pr-4 py-3 rounded-xl border border-brand-navy/10 bg-white text-sm text-brand-navy placeholder:text-brand-navy/70 focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold transition-colors"
           />
         </div>
@@ -125,6 +139,8 @@ export function BlogFiltersView({
           {categories.map((category) => (
             <button
               key={category}
+              type="button"
+              aria-pressed={activeCategory === category}
               onClick={() => handleCategoryChange(category)}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                 activeCategory === category
@@ -137,6 +153,15 @@ export function BlogFiltersView({
           ))}
         </div>
       </div>
+
+      <p
+        ref={listTopRef}
+        tabIndex={-1}
+        role="status"
+        className="mb-6 text-center text-sm text-brand-navy/70 outline-none"
+      >
+        {t("resultCount", { count: filteredPosts.length })}
+      </p>
 
       {/* Posts Grid */}
       {paginatedPosts.length > 0 ? (
@@ -203,6 +228,14 @@ export function BlogFiltersView({
       ) : (
         <div className="text-center py-16">
           <p className="text-brand-navy/70 text-lg">{t("noResults")}</p>
+          <p className="mt-4 flex flex-wrap justify-center gap-x-8 text-brand-gold-ink">
+            <Link href={`/${locale}/visa-services`} className="py-3 font-medium underline underline-offset-2">
+              {t("noResultsVisa")}
+            </Link>
+            <Link href={`/${locale}/services`} className="py-3 font-medium underline underline-offset-2">
+              {t("noResultsServices")}
+            </Link>
+          </p>
         </div>
       )}
 
@@ -210,7 +243,7 @@ export function BlogFiltersView({
       {totalPages > 1 && (
         <div className="flex justify-center items-center gap-2 mt-12">
           <button
-            onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+            onClick={() => turnTo(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
             className="px-4 py-2 rounded-lg text-sm font-medium text-brand-navy/70 hover:text-brand-navy hover:bg-brand-navy/5 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
           >
@@ -219,7 +252,7 @@ export function BlogFiltersView({
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
             <button
               key={page}
-              onClick={() => setCurrentPage(page)}
+              onClick={() => turnTo(page)}
               className={`w-10 h-10 rounded-lg text-sm font-medium transition-colors ${
                 currentPage === page
                   ? "bg-brand-gold text-brand-navy"
@@ -230,7 +263,7 @@ export function BlogFiltersView({
             </button>
           ))}
           <button
-            onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+            onClick={() => turnTo(Math.min(totalPages, currentPage + 1))}
             disabled={currentPage === totalPages}
             className="px-4 py-2 rounded-lg text-sm font-medium text-brand-navy/70 hover:text-brand-navy hover:bg-brand-navy/5 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
           >

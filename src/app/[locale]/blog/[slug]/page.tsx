@@ -61,6 +61,7 @@ export async function generateMetadata({
   if (!post) {
     return {
       title: locale === "ru" ? "Запись не найдена" : "Post Not Found",
+      alternates: {},
     };
   }
 

@@ -147,12 +147,12 @@ describe("middleware: no-trailing-slash canonicalization", () => {
     );
   });
 
-  it("/quote special-case resolves to /en/contact?type=quote in one hop", () => {
-    const result = canonicalize("https://www.jetset-travel.com/quote");
+  it("/quote keeps its query and resolves to /en/quote in one hop", () => {
+    const result = canonicalize("https://www.jetset-travel.com/quote?type=luxury");
     assert.equal(result.action, "redirect");
     assert.equal(
       result.url,
-      "https://www.jetset-travel.com/en/contact?type=quote",
+      "https://www.jetset-travel.com/en/quote?type=luxury",
     );
   });
 

@@ -191,7 +191,7 @@ export default function CorporateTravelContent() {
               <p className="text-brand-gold font-semibold text-sm uppercase tracking-wider mb-4">
                 {t("heroLabel")}
               </p>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+              <h1 className="text-4xl max-[359px]:text-3xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
                 {t("heroTitle")}
               </h1>
               <p className="text-lg text-white/70 mb-8 max-w-2xl">
@@ -404,12 +404,12 @@ export default function CorporateTravelContent() {
             {industries.map((industry) => (
               <div
                 key={industry.titleKey}
-                className="flex flex-col items-center p-6 rounded-2xl border border-brand-navy/10 bg-white hover:shadow-luxury hover:border-brand-gold/30 transition-all"
+                className="flex flex-col items-center p-6 max-[359px]:px-2 rounded-2xl border border-brand-navy/10 bg-white hover:shadow-luxury hover:border-brand-gold/30 transition-all"
               >
                 <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-gold/10 text-brand-gold mb-4">
                   <industry.icon className="h-6 w-6" />
                 </div>
-                <h3 className="text-sm font-bold text-brand-navy text-center">
+                <h3 className="text-sm max-[359px]:text-xs font-bold text-brand-navy text-center">
                   {t(industry.titleKey)}
                 </h3>
               </div>

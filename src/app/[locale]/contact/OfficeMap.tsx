@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ExternalLink, Map as MapIcon, MapPin } from "lucide-react";
+import { focusAndReveal } from "@/lib/focus-reveal";
 
 const MAP_EMBED_URL =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d550.9363089741603!2d32.41889941969174!3d34.76763619960539!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14e706ec2d62587f%3A0x4161901d9b64e1b4!2sJetSet%20Travel%20Agency%20-%20Paphos!5e1!3m2!1sen!2s!4v1774692196854!5m2!1sen!2s";
@@ -21,7 +22,7 @@ export default function OfficeMap() {
 
   // The button disappears when the map loads: keep keyboard focus on the map.
   useEffect(() => {
-    if (showMap) iframeRef.current?.focus();
+    if (showMap) focusAndReveal(iframeRef.current);
   }, [showMap]);
 
   if (showMap) {
@@ -42,7 +43,7 @@ export default function OfficeMap() {
   }
 
   return (
-    <div className="relative flex h-[400px] items-center justify-center overflow-hidden rounded-2xl border border-brand-navy/10 bg-white shadow-sm">
+    <div className="relative flex min-h-[400px] items-center justify-center overflow-hidden rounded-2xl border border-brand-navy/10 bg-white shadow-sm">
       {/* Decorative street-grid pattern drawn in CSS: no image request. */}
       <div
         aria-hidden="true"
@@ -57,7 +58,7 @@ export default function OfficeMap() {
         className="absolute inset-x-0 top-[58%] h-3 -skew-y-3 bg-brand-navy/[0.04]"
       />
 
-      <div className="relative mx-4 flex max-w-lg flex-col items-center rounded-2xl bg-white/95 px-6 py-7 text-center shadow-luxury">
+      <div className="relative mx-4 flex max-w-lg flex-col items-center rounded-2xl bg-white/95 px-6 py-7 max-[16rem]:mx-1 max-[16rem]:px-2 text-center shadow-luxury">
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold/15">
           <MapPin className="h-6 w-6 text-brand-gold-ink" aria-hidden="true" />
         </span>
@@ -71,7 +72,7 @@ export default function OfficeMap() {
           <button
             type="button"
             onClick={() => setShowMap(true)}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-semibold text-white sm:whitespace-nowrap transition-colors hover:bg-brand-navy/90"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand-navy px-5 max-[16rem]:px-3 py-2.5 text-sm font-semibold text-white sm:whitespace-nowrap transition-colors hover:bg-brand-navy/90"
           >
             <MapIcon className="h-4 w-4" aria-hidden="true" />
             {t("showMap")}
@@ -80,7 +81,7 @@ export default function OfficeMap() {
             href={MAP_LINK_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-brand-navy/20 px-5 py-2.5 text-sm font-semibold text-brand-navy sm:whitespace-nowrap transition-colors hover:bg-brand-light"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-brand-navy/20 px-5 max-[16rem]:px-3 py-2.5 text-sm font-semibold text-brand-navy sm:whitespace-nowrap transition-colors hover:bg-brand-light"
           >
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
             {t("openInGoogleMaps")}

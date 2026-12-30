@@ -42,6 +42,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
 
+  // Addresses such as /feed.xml arrive here as a "language" and answer 404.
+  if (locale !== "en" && locale !== "ru") {
+    return { title: "Page not found", alternates: {} };
+  }
+
   // 1 Nov 2026 snippet rewrite. GSC: 3,369 impressions at an average
   // position of 13.7, and the homepage and the Paphos page both targeted
   // "travel agency in Paphos". Split the intent: the homepage owns

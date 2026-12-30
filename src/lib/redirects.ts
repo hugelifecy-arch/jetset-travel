@@ -53,6 +53,25 @@ const STATIC_REDIRECTS: Pair[] = [
   ...bothLocales("hotel-booking-cyprus", "hotel-reservations"),
   ...bothLocales("luxury-travel-cyprus", "luxury-travel"),
   ...bothLocales("corporate-travel-cyprus", "corporate-travel"),
+
+  // 30 Dec 2026: short addresses people type or link to.
+  ...["visa", "visas", "uk-visa", "us-visa", "usa-visa", "esta"].flatMap((typed) =>
+    bothLocales(typed, "visa-services"),
+  ),
+  ...bothLocales("vizy", "visa-services"),
+  ...bothLocales("hotels", "hotel-reservations"),
+  ["/en/flights", "/en/flight-tickets-cyprus"],
+  ["/ru/flights", "/ru/aviabilety-kipr"],
+  ...bothLocales("corporate", "corporate-travel"),
+  ...bothLocales("about-us", "about"),
+  ...bothLocales("contact-us", "contact"),
+  ...bothLocales("cruise", "cruises"),
+  ...bothLocales("luxury-cruises", "luxury-cruises-from-cyprus"),
+  ...bothLocales("vip", "vip-services"),
+  ...bothLocales("st-moritz", "switzerland-luxury-ski-holidays"),
+  ...bothLocales("labour-fares", "labour-vfr-flights-cyprus"),
+  ["/en/privacy-policy", "/en/privacy"],
+  ["/en/terms-and-conditions", "/en/terms"],
 ];
 
 /**

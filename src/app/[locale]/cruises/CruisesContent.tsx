@@ -147,8 +147,11 @@ function AnimatedCounter({ target, suffix = "" }: { target: string; suffix?: str
 
   return (
     <span ref={ref}>
-      {count}
-      {suffix}
+      <span className="print:hidden">
+        {count}
+        {suffix}
+      </span>
+      <span aria-hidden="true" className="hidden print:inline">{target}</span>
     </span>
   );
 }

@@ -768,30 +768,11 @@ Run `npm run build` to verify.
 
 ### Prompt 18 🟢 — Add Preconnect/DNS-Prefetch for External Resources
 
-**Context:** The locale layout has preconnect for `wa.me` and dns-prefetch for `maps.google.com`, but is missing preconnects for other critical external resources that will be loaded (Google Analytics, Yandex Metrica, Google Fonts if any, reCAPTCHA).
+**Status (30 December 2026): do not add these hints to the layout.** A `preconnect` or `dns-prefetch` in the layout contacts the other company before the visitor agrees to anything, and WhatsApp and Google Maps open only after a click anyway.
 
-**File to edit:**
-- `src/app/[locale]/layout.tsx`
-
-```
-Add preconnect and dns-prefetch hints for all external resources used by the site.
-
-In `src/app/[locale]/layout.tsx`, inside the <head> tag, add these resource hints:
-
-<!-- Analytics preconnects -->
-<link rel="preconnect" href="https://www.googletagmanager.com" />
-<link rel="preconnect" href="https://www.google-analytics.com" />
-<link rel="dns-prefetch" href="https://mc.yandex.ru" />
-
-<!-- reCAPTCHA (if used) -->
-<link rel="dns-prefetch" href="https://www.google.com" />
-
-Keep the existing preconnect for wa.me and dns-prefetch for maps.google.com.
-
-Order them logically: analytics first, then maps, then messaging.
-
-Run `npm run build` to verify.
-```
+- The hints for analytics sit inside the components that ask for consent (`src/components/analytics/`).
+- The Google map loads only after a click (`src/app/[locale]/contact/OfficeMap.tsx`).
+- `tests/no-contact-before-consent.test.js` guards both.
 
 ---
 

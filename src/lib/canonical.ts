@@ -66,6 +66,24 @@ export function getCanonicalUrlFromLocalePath(localePath: string): string {
 }
 
 /**
+ * Landing pages with the same address in both languages. A page that is
+ * missing here has no EN/RU switch (tests/sitemap-routes.test.js).
+ */
+const SAME_SLUG_PAGES = [
+  "business-class-flights-cyprus",
+  "corporate-travel-management-limassol",
+  "group-flight-bookings-cyprus",
+  "luxury-cruises-from-cyprus",
+  "luxury-honeymoons-cyprus",
+  "maldives-holidays-from-cyprus",
+  "private-jet-charter-cyprus",
+  "seychelles-holidays-from-cyprus",
+  "switzerland-luxury-ski-holidays",
+  "vip-airport-services-larnaca",
+  "vip-airport-services-paphos",
+];
+
+/**
  * Hreflang alternates source of truth.
  *
  * Keys are canonical locale-prefixed paths (NO trailing slash).
@@ -198,6 +216,13 @@ export const LOCALE_ALTERNATES: Record<
     en: "/en/flight-tickets-cyprus",
     ru: "/ru/aviabilety-kipr",
   },
+
+  ...Object.fromEntries(
+    SAME_SLUG_PAGES.flatMap((slug) => {
+      const pair = { en: `/en/${slug}`, ru: `/ru/${slug}` };
+      return [[pair.en, pair], [pair.ru, pair]];
+    }),
+  ),
 };
 
 /**
