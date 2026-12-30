@@ -7,10 +7,11 @@ import { FieldError, fieldAria } from "@/components/forms/FieldError";
 import HoneypotField from "@/components/forms/HoneypotField";
 import SubmitError from "@/components/forms/SubmitError";
 import { useFormMessages } from "@/components/forms/useFormMessages";
+import { useKeepTicked } from "@/components/forms/useKeepTicked";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { trackFormError, trackFormSuccess } from "@/lib/analytics/gtag";
 import { enquiryAttribution } from "@/lib/attribution";
-import { focusAndReveal } from "@/lib/focus-reveal";
+import { focusAndReveal, revealFirstInvalid } from "@/lib/focus-reveal";
 import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 import { createLazyResolver } from "@/components/forms/lazyResolver";
@@ -79,11 +80,15 @@ export default function PrivateIntroductionForm({
   const {
     register,
     handleSubmit,
+    setValue,
     control,
     formState: { errors, isSubmitting },
   } = useForm<PrivateFormData>({
     resolver: validation.resolver,
+    shouldFocusError: false,
   });
+  const formId = "private-form";
+  useKeepTicked(formId, ["contactMethod"], setValue as (name: "contactMethod", value: string) => void);
 
   const method = useWatch({ control, name: "contactMethod" });
   const needsPhone = method === "phone" || method === "whatsapp";
@@ -95,7 +100,6 @@ export default function PrivateIntroductionForm({
       ...data,
       website: honeypotRef.current?.value || "",
       _formLoadedAt: formLoadedAt.current,
-      _formSentAt: Date.now(),
       _recaptchaToken: recaptchaToken,
       locale: document.documentElement.lang,
       _attribution: enquiryAttribution(),
@@ -131,6 +135,7 @@ export default function PrivateIntroductionForm({
   return (
     <form
       ref={formRef}
+      id={formId}
       // Used only until the page's scripts have loaded.
       method="post"
       action={`/api/form-not-sent?lang=${locale}`}
@@ -138,7 +143,7 @@ export default function PrivateIntroductionForm({
         markEnquiryStart();
         validation.preload();
       }}
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, (invalid) => revealFirstInvalid(formRef.current, invalid))}
       className="space-y-6"
       noValidate
     >

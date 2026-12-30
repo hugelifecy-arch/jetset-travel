@@ -8,6 +8,7 @@ import { FieldError, fieldAria } from "@/components/forms/FieldError";
 import HoneypotField from "@/components/forms/HoneypotField";
 import SubmitError from "@/components/forms/SubmitError";
 import { useFormMessages } from "@/components/forms/useFormMessages";
+import { useKeepTicked } from "@/components/forms/useKeepTicked";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { trackContact, trackLead } from "@/lib/analytics/fbpixel";
 import { trackFormError, trackFormSuccess } from "@/lib/analytics/gtag";
@@ -23,7 +24,7 @@ import {
 } from "lucide-react";
 import FormTrustElements from "@/components/forms/FormTrustElements";
 import { enquiryAttribution } from "@/lib/attribution";
-import { focusAndReveal } from "@/lib/focus-reveal";
+import { focusAndReveal, revealFirstInvalid } from "@/lib/focus-reveal";
 import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 import { createLazyResolver } from "@/components/forms/lazyResolver";
@@ -65,11 +66,15 @@ export default function ContactContent() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
     // No default values: they would replace what was typed before the page was ready.
     resolver: validation.resolver,
+    shouldFocusError: false,
   });
+  const formId = "contact-form";
+  useKeepTicked(formId, ["contactMethod"], setValue as (name: "contactMethod", value: string) => void);
 
   const onSubmit = async (data: ContactFormData) => {
     setFailure(null);
@@ -78,7 +83,6 @@ export default function ContactContent() {
       ...data,
       website: honeypotRef.current?.value || "",
       _formLoadedAt: formLoadedAt.current,
-      _formSentAt: Date.now(),
       _recaptchaToken: recaptchaToken,
       locale: document.documentElement.lang,
       _attribution: enquiryAttribution(),
@@ -211,6 +215,7 @@ export default function ContactContent() {
               ) : (
                 <form
                   ref={formRef}
+                  id={formId}
                   // Used only until the page's scripts have loaded.
                   method="post"
                   action={`/api/form-not-sent?lang=${locale}`}
@@ -218,7 +223,7 @@ export default function ContactContent() {
                     markEnquiryStart();
                     validation.preload();
                   }}
-                  onSubmit={handleSubmit(onSubmit)}
+                  onSubmit={handleSubmit(onSubmit, (invalid) => revealFirstInvalid(formRef.current, invalid))}
                   noValidate
                   className="space-y-5"
                 >

@@ -35,7 +35,7 @@ import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 import { TRIP_TYPES, type TripType } from "@/lib/quote-constants";
 import { createLazyResolver } from "@/components/forms/lazyResolver";
 import type { LuxuryFormData } from "./validation";
-import { focusAndReveal } from "@/lib/focus-reveal";
+import { focusAndReveal, revealView } from "@/lib/focus-reveal";
 import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 
 /*
@@ -81,15 +81,18 @@ const secondaryButton =
 export default function LuxuryForm({
   step,
   onNextStep,
-  onStepsBack,
+  onBackTo,
   onSuccess,
+  onFailure,
   t,
 }: {
   /** Shown step (0-2). It belongs to the browser history, see QuoteContent. */
   step: number;
-  onNextStep: () => void;
-  onStepsBack: (steps: number) => void;
-  onSuccess: () => void;
+  onNextStep: (from: number) => void;
+  onBackTo: (step: number) => void;
+  onSuccess: () => Promise<void>;
+  /** The enquiry was not sent; `step` holds the message. */
+  onFailure: (step: number) => void;
   t: QuoteTFunction;
 }) {
   const markEnquiryStart = useEnquiryStart("luxury_quote");
@@ -143,7 +146,7 @@ export default function LuxuryForm({
   useEffect(() => {
     if (shownStep.current === step) return;
     shownStep.current = step;
-    focusAndReveal(headingRef.current, { scrollTarget: stepTopRef.current, block: "start" });
+    return revealView(headingRef.current, stepTopRef.current);
   }, [step]);
 
   /** Focus the first invalid field of the given names (in step order). */
@@ -158,7 +161,7 @@ export default function LuxuryForm({
 
   const goNext = async () => {
     const fields = STEP_FIELDS[step];
-    if (await trigger([...fields])) onNextStep();
+    if (await trigger([...fields])) onNextStep(step);
     else revealFirstError(fields);
   };
 
@@ -190,19 +193,19 @@ export default function LuxuryForm({
       ...data,
       website: honeypotRef.current?.value || "",
       _formLoadedAt: formLoadedAt.current,
-      _formSentAt: Date.now(),
       _recaptchaToken: recaptchaToken,
       locale: document.documentElement.lang,
       _attribution: enquiryAttribution(),
     });
     if (problem) {
       trackFormError("luxury_quote", problem);
+      onFailure(LAST_STEP);
       setFailure(problem);
       return;
     }
     trackFormSuccess("luxury_quote");
     trackLead({ content_name: "Luxury Quote", content_category: "luxury" });
-    onSuccess();
+    await onSuccess();
   };
 
   /** Steps 1 and 2 as text; their boxes are gone when the enquiry is sent. */
@@ -223,7 +226,7 @@ export default function LuxuryForm({
   // that step was passed; take the visitor back to it.
   const onInvalid = (invalid: FieldErrors<LuxuryFormData>) => {
     const target = STEP_FIELDS.findIndex((fields) => fields.some((name) => invalid[name]));
-    if (target !== -1 && target !== step) onStepsBack(step - target);
+    if (target !== -1 && target !== step) onBackTo(target);
     else revealFirstError(STEP_FIELDS[step]);
   };
 
@@ -501,7 +504,7 @@ export default function LuxuryForm({
 
       <div className="flex items-center gap-3 sm:justify-between">
         {step > 0 && (
-          <button type="button" onClick={() => onStepsBack(1)} className={secondaryButton}>
+          <button type="button" onClick={() => onBackTo(step - 1)} className={secondaryButton}>
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             {t("back")}
           </button>

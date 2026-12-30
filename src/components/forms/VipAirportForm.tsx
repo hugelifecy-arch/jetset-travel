@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { useForm, type FieldErrors } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import HoneypotField from "@/components/forms/HoneypotField";
 import SubmitError from "@/components/forms/SubmitError";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { useFormMessages } from "@/components/forms/useFormMessages";
+import { useKeepTicked } from "@/components/forms/useKeepTicked";
 import { trackLead } from "@/lib/analytics/fbpixel";
 import { trackFormError, trackFormSuccess } from "@/lib/analytics/gtag";
 import { enquiryAttribution } from "@/lib/attribution";
@@ -15,7 +16,7 @@ import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 import { createLazyResolver } from "@/components/forms/lazyResolver";
 import type { VipFormData } from "./vip-validation";
 import { VIP_AIRPORTS, VIP_SERVICES } from "@/lib/quote-constants";
-import { focusAndReveal } from "@/lib/focus-reveal";
+import { focusAndReveal, revealFirstInvalid } from "@/lib/focus-reveal";
 import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 
 /*
@@ -37,12 +38,13 @@ const choiceClasses =
 const radioClasses = "h-4 w-4 shrink-0 accent-brand-gold-ink";
 
 
-/** Visual (DOM) order, used to focus the first field with an error. */
-const FIELD_ORDER: ReadonlyArray<keyof VipFormData> = [
-  "airport", "service", "date", "flightNumber", "passengers", "name", "email", "phone", "notes",
-];
-
-export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }) {
+export default function VipAirportForm({
+  onSuccess,
+  onFailure,
+}: {
+  onSuccess?: () => Promise<void>;
+  onFailure?: () => void;
+}) {
   const t = useTranslations("vipForm");
   const locale = useLocale();
   const markEnquiryStart = useEnquiryStart("vip_airport_request");
@@ -69,21 +71,18 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<VipFormData>({
     resolver: validation.resolver,
-    // onInvalid moves focus so the field isn't left under the sticky header.
     shouldFocusError: false,
   });
+  const formId = fid("form");
+  useKeepTicked(formId, ["airport", "service"], setValue as (name: "airport" | "service", value: string) => void);
 
   useEffect(() => {
     if (sent) focusAndReveal(sentRef.current);
   }, [sent]);
-
-  const onInvalid = (invalid: FieldErrors<VipFormData>) => {
-    const first = FIELD_ORDER.find((name) => invalid[name]);
-    if (first) focusAndReveal(formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`));
-  };
 
   /** aria wiring for a field: invalid flag plus help/error descriptions. */
   const describe = (name: keyof VipFormData, help?: boolean) => {
@@ -113,19 +112,19 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
       ...data,
       website: honeypotRef.current?.value || "",
       _formLoadedAt: formLoadedAt.current,
-      _formSentAt: Date.now(),
       _recaptchaToken: recaptchaToken,
       locale: document.documentElement.lang,
       _attribution: enquiryAttribution(),
     });
     if (problem) {
       trackFormError("vip_airport_request", problem);
+      onFailure?.();
       setFailure(problem);
       return;
     }
     trackFormSuccess("vip_airport_request");
     trackLead({ content_name: "VIP Airport Service", content_category: "vip" });
-    if (onSuccess) onSuccess();
+    if (onSuccess) await onSuccess();
     else setSent(true);
   };
 
@@ -149,6 +148,7 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
   return (
     <form
       ref={formRef}
+      id={formId}
       // Used only until the page's scripts have loaded.
       method="post"
       action={`/api/form-not-sent?lang=${locale}`}
@@ -156,7 +156,7 @@ export default function VipAirportForm({ onSuccess }: { onSuccess?: () => void }
         markEnquiryStart();
         validation.preload();
       }}
-      onSubmit={handleSubmit(onSubmit, onInvalid)}
+      onSubmit={handleSubmit(onSubmit, (invalid) => revealFirstInvalid(formRef.current, invalid))}
       noValidate
       className="space-y-5"
     >

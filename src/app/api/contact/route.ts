@@ -18,7 +18,7 @@ function buildNotification(data: z.infer<typeof contactSchema>, attribution: unk
     data.travelType ? emailRow("Travel Type", data.travelType) : "",
     data.travelers ? emailRow("Travelers", data.travelers) : "",
     data.urgency ? emailRow("Urgency", data.urgency) : "",
-    data.budget ? emailRow("Budget Band", data.budget) : "",
+    data.budget ? emailRow("Budget (per traveller)", data.budget) : "",
     data.contactMethod ? emailRow("Preferred Contact", data.contactMethod) : "",
     data.dates ? emailRow("Dates", data.dates) : "",
     data.message ? emailRow("Message", data.message) : "",

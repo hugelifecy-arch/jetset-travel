@@ -12,7 +12,7 @@ import { useFormMessages } from "@/components/forms/useFormMessages";
 import { trackFormError, trackFormSuccess } from "@/lib/analytics/gtag";
 import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 import { enquiryAttribution } from "@/lib/attribution";
-import { focusAndReveal } from "@/lib/focus-reveal";
+import { focusAndReveal, revealFirstInvalid } from "@/lib/focus-reveal";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 import { whatsAppHref } from "@/lib/whatsapp-message";
@@ -20,7 +20,7 @@ import type { CruiseFormData } from "./validation";
 
 const labelClass = "block text-sm font-semibold text-brand-navy mb-1.5";
 const inputClass =
-  "w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors";
+  "w-full rounded-xl border border-brand-navy/20 px-4 py-3 text-sm text-brand-navy placeholder:text-brand-navy/70 focus:border-brand-gold focus:ring-1 focus:ring-brand-gold outline-none transition-colors";
 const selectClass = `${inputClass} bg-white`;
 
 export default function CruiseEnquiryForm({
@@ -59,6 +59,7 @@ export default function CruiseEnquiryForm({
   } = useForm<CruiseFormData>({
     // No default values: they would replace what was typed before the page was ready.
     resolver: validation.resolver,
+    shouldFocusError: false,
   });
 
   const onSubmit = async (data: CruiseFormData) => {
@@ -68,7 +69,6 @@ export default function CruiseEnquiryForm({
       ...data,
       website: honeypotRef.current?.value || "",
       _formLoadedAt: formLoadedAt.current,
-      _formSentAt: Date.now(),
       _recaptchaToken: recaptchaToken,
       locale: document.documentElement.lang,
       _attribution: enquiryAttribution(),
@@ -136,7 +136,7 @@ export default function CruiseEnquiryForm({
         markEnquiryStart();
         validation.preload();
       }}
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, (invalid) => revealFirstInvalid(formRef.current, invalid))}
       noValidate
       className="space-y-6"
     >
@@ -242,9 +242,8 @@ export default function CruiseEnquiryForm({
           <label htmlFor="cruise-adults" className={labelClass}>{t("formAdults")}</label>
           <input
             {...box("adults", "cruise-adults")}
-            type="number"
-            min="1"
-            max="20"
+            type="text"
+            inputMode="numeric"
             defaultValue="2"
             className={inputClass}
           />
@@ -254,9 +253,8 @@ export default function CruiseEnquiryForm({
           <label htmlFor="cruise-children" className={labelClass}>{t("formChildren")}</label>
           <input
             {...box("children", "cruise-children")}
-            type="number"
-            min="0"
-            max="10"
+            type="text"
+            inputMode="numeric"
             defaultValue="0"
             className={inputClass}
           />

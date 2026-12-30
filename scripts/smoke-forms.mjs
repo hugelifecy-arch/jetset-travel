@@ -160,6 +160,18 @@ try {
   assert.match(trip.html, /Contact Person<\/td><td [^>]*>Smoke Example</);
   assert.doesNotMatch(trip.subject + trip.html, /possible spam|Spam check/);
   checks++;
+  // The office reads whether a budget is for one person or for everybody.
+  for (const [route, action, extras, row] of [
+    ["quote", "quote", { type: "luxury", tripTypes: ["villa"], destinations: "Santorini", dates: "June 2027", groupSize: "8 adults", budget: "5k-10k" }, "Budget (whole group)"],
+    ["cruise-enquiry", "cruise_enquiry", { adults: "2-3", budget: "5k-10k" }, "Budget (per person)"],
+    ["contact", "contact", { budget: "5k-10k" }, "Budget (per traveller)"],
+  ]) {
+    writeFileSync(recordFile, "");
+    await check(server, route, payload(action, extras), 200);
+    assert.ok(officeMails()[0]?.html.includes(row), `${route}: ${row} missing`);
+    if (extras.adults) assert.match(officeMails()[0].html, /Adults<\/td><td [^>]*>2-3</);
+    checks++;
+  }
   // A form that was sent before the page was ready.
   for (const [lang, title] of [["en", "Your enquiry has not been sent"], ["ru", "Ваш запрос не отправлен"]]) {
     const early = await fetch(`${server.origin}/api/form-not-sent?lang=${lang}`, {

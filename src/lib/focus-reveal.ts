@@ -16,3 +16,19 @@ export function focusAndReveal(
     behavior: reduce ? "auto" : "smooth",
   });
 }
+
+/**
+ * Show a view from its top after it has replaced another one, a moment later:
+ * after a press of Back the browser first restores the old scroll position.
+ * Returns the clean-up for an effect.
+ */
+export function revealView(heading: HTMLElement | null, top: HTMLElement | null): () => void {
+  const timer = setTimeout(() => focusAndReveal(heading, { scrollTarget: top, block: "start" }), 50);
+  return () => clearTimeout(timer);
+}
+
+/** Bring the first box with a mistake into view, in the order of the page. */
+export function revealFirstInvalid(form: HTMLFormElement | null, errors: object): void {
+  const boxes = Array.from(form?.elements ?? []) as HTMLInputElement[];
+  focusAndReveal(boxes.find(({ name }) => name && name in errors));
+}

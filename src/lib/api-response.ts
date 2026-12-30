@@ -5,9 +5,8 @@
  * the same JSON envelope so clients can treat them uniformly:
  *   success → { success: true }
  *   failure → { success: false, error: string } with an HTTP status
- * In practice the form clients only read `res.ok` (the HTTP status), but a
- * consistent body keeps the contract predictable and avoids leaking
- * validation internals.
+ * The forms read the HTTP status and `success` (see send-enquiry.ts). The body
+ * never repeats validation details.
  */
 import { NextResponse } from "next/server";
 import { enforceRateLimit } from "./rate-limit";

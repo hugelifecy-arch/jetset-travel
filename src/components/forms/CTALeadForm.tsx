@@ -19,7 +19,7 @@ import {
   trackFormSuccess,
 } from "@/lib/analytics/gtag";
 import { enquiryAttribution } from "@/lib/attribution";
-import { focusAndReveal } from "@/lib/focus-reveal";
+import { focusAndReveal, revealFirstInvalid } from "@/lib/focus-reveal";
 import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 
@@ -56,6 +56,7 @@ export default function CTALeadForm() {
     formState: { errors, isSubmitting },
   } = useForm<CTALeadFormValues>({
     resolver: validation.resolver,
+    shouldFocusError: false,
   });
 
   const onSubmit = async (data: CTALeadFormValues) => {
@@ -66,7 +67,6 @@ export default function CTALeadForm() {
       ...data,
       website: honeypotRef.current?.value || "",
       _formLoadedAt: formLoadedAt.current,
-      _formSentAt: Date.now(),
       _recaptchaToken: recaptchaToken,
       locale: document.documentElement.lang,
       _attribution: enquiryAttribution(),
@@ -119,7 +119,7 @@ export default function CTALeadForm() {
 
   // Visible labels for every field; placeholders are only hints.
   const labelClass = "block text-sm font-medium text-white/90";
-  const errorClass = "text-sm text-red-400";
+  const errorClass = "text-sm text-red-300";
 
   const selectClass =
     "w-full rounded-xl border border-white/20 bg-white px-4 py-3 text-sm text-brand-navy outline-none transition-colors focus:border-brand-gold focus:ring-1 focus:ring-brand-gold";
@@ -127,7 +127,7 @@ export default function CTALeadForm() {
   return (
     <form
       ref={formRef}
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, (invalid) => revealFirstInvalid(formRef.current, invalid))}
       onFocus={() => {
         markEnquiryStart();
         validation.preload();
@@ -151,7 +151,7 @@ export default function CTALeadForm() {
             aria-describedby={errors.name ? "cta-name-error" : undefined}
           />
           {errors.name && (
-            <span id="cta-name-error" role="alert" className="text-sm text-red-400">{errors.name.message}</span>
+            <span id="cta-name-error" role="alert" className="text-sm text-red-300">{errors.name.message}</span>
           )}
         </div>
 
@@ -170,7 +170,7 @@ export default function CTALeadForm() {
             aria-describedby={errors.email ? "cta-email-error" : undefined}
           />
           {errors.email && (
-            <span id="cta-email-error" role="alert" className="text-sm text-red-400">
+            <span id="cta-email-error" role="alert" className="text-sm text-red-300">
               {errors.email.message}
             </span>
           )}

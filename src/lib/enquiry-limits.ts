@@ -22,3 +22,6 @@ export const LIMITS = {
   /** Messages, notes and wishes. */
   text: 5000,
 } as const;
+
+/** Robots fill in forms at once: the server refuses anything sent sooner after the form appeared. */
+export const MIN_FILL_MS = 3000;

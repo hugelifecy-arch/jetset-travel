@@ -49,7 +49,7 @@ function buildNotification(data: QuoteData, attribution: unknown, doubts: SpamDo
       emailRow("Destinations", data.destinations) +
       emailRow("Dates", data.dates) +
       emailRow("Group Size", data.groupSize) +
-      emailRow("Budget", data.budget) +
+      emailRow("Budget (whole group)", data.budget) +
       (data.specialRequirements ? emailRow("Special Requirements", data.specialRequirements) : "");
   } else if ("type" in data && data.type === "vip") {
     heading = "New VIP Airport Service Request";

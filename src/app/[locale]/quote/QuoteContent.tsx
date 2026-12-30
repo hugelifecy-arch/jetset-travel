@@ -18,7 +18,8 @@ import NoScriptContact from "@/components/forms/NoScriptContact";
 import VipAirportForm from "@/components/forms/VipAirportForm";
 import FormTrustElements from "@/components/forms/FormTrustElements";
 import type { QuoteTFunction } from "./shared";
-import { focusAndReveal } from "@/lib/focus-reveal";
+import { createViewHistory, type QuoteBranch, type QuoteView, type ViewHistory } from "./view-history";
+import { focusAndReveal, revealView } from "@/lib/focus-reveal";
 
 function SuccessScreen({
   t,
@@ -56,8 +57,6 @@ function SuccessScreen({
   );
 }
 
-type QuoteBranch = "corporate" | "luxury" | "vip" | null;
-
 const BRANCHES: ReadonlyArray<{
   id: Exclude<QuoteBranch, null>;
   Icon: LucideIcon;
@@ -69,6 +68,9 @@ const BRANCHES: ReadonlyArray<{
   { id: "luxury", Icon: Palmtree, title: "luxuryTitle", desc: "luxuryDesc", enquiry: "luxuryEnquiry" },
   { id: "vip", Icon: PlaneLanding, title: "vipTitle", desc: "vipDesc", enquiry: "vipEnquiry" },
 ];
+
+/** The three trip types to choose from. */
+const CHOICE: QuoteView = { branch: null, step: 0 };
 
 export default function QuoteContent() {
   const type = useSearchParams().get("type");
@@ -82,76 +84,54 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
   const [branch, setBranch] = useState<QuoteBranch>(initialBranch);
   /** Step of the luxury form (0-2). */
   const [step, setStep] = useState(0);
-  // The last chosen form stays on the page, hidden, while the visitor looks at
-  // the trip types again, so that nothing typed is lost.
-  const [chosen, setChosen] = useState<QuoteBranch>(initialBranch);
+  // Every form that was opened stays on the page, hidden while the visitor
+  // looks at something else, so that nothing typed is lost.
+  const [opened, setOpened] = useState<QuoteBranch[]>([initialBranch]);
   const [success, setSuccess] = useState(false);
-  const active = BRANCHES.find((option) => option.id === chosen);
 
-  // The option cards, the form and the success message replace each other in
+  // The option cards, the forms and the success message replace each other in
   // place; move focus to the new view's heading (instead of letting it fall
   // back to the page body) and scroll the view's top into sight.
   const viewRef = useRef<HTMLDivElement>(null);
   const formHeadingRef = useRef<HTMLHeadingElement>(null);
   const selectionHeadingRef = useRef<HTMLHeadingElement>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
-  const branchChanged = useRef(false);
+  const shownBranch = useRef(initialBranch);
   useEffect(() => {
-    if (!branchChanged.current) return;
+    if (shownBranch.current === branch) return;
+    shownBranch.current = branch;
     const heading = (branch ? formHeadingRef : selectionHeadingRef).current;
-    focusAndReveal(heading, { scrollTarget: viewRef.current, block: "start" });
+    return revealView(heading, viewRef.current);
   }, [branch]);
   useEffect(() => {
     if (success) focusAndReveal(successHeadingRef.current, { scrollTarget: viewRef.current, block: "start" });
   }, [success]);
 
-  /* Every view (trip types, form, steps of the luxury form) is an entry of its
-     own in the browser history: the Back key of a phone goes one view back
-     instead of leaving the page. The address stays the same. */
-  /** How many of our entries lie before the present view. */
-  const depth = useRef(0);
+  const views = useRef<ViewHistory | null>(null);
   const sent = useRef(false);
-  const show = (next: QuoteBranch, nextStep: number) => {
-    if (next !== branch) branchChanged.current = true;
-    setBranch(next);
-    if (next) setChosen(next);
-    setStep(nextStep);
-  };
-  const open = (next: QuoteBranch, nextStep: number) => {
-    depth.current += 1;
-    window.history.pushState(
-      { ...window.history.state, quoteView: { branch: next, step: nextStep, depth: depth.current } },
-      "",
-    );
-    show(next, nextStep);
-  };
-  const back = (views: number) => window.history.go(-views);
   useEffect(() => {
-    // Back from another page: the form starts again, so its old entry does too.
-    if (window.history.state?.quoteView) {
-      window.history.replaceState({ ...window.history.state, quoteView: undefined }, "");
-    }
-  }, []);
-  useEffect(() => {
-    const onPopState = (event: PopStateEvent) => {
+    const history = createViewHistory(window, { branch: initialBranch, step: 0 }, (view) => {
       if (sent.current) return;
-      const view = event.state?.quoteView;
-      depth.current = view?.depth ?? 0;
-      show(view ? view.branch : initialBranch, view?.step ?? 0);
+      setBranch(view.branch);
+      setOpened((before) => (before.includes(view.branch) ? before : [...before, view.branch]));
+      if (view.branch === "luxury") setStep(view.step);
+    });
+    views.current = history;
+    return () => {
+      history.close();
+      views.current = null;
     };
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  });
-  /** After sending, one press of Back leaves the page: our own entries go. */
-  const finish = () => {
+  }, [initialBranch]);
+
+  /** After sending, one press of Back leaves the page. Nothing happens if the visitor has left it already. */
+  const finish = async () => {
+    if (!views.current || sent.current) return;
     sent.current = true;
-    const thank = () => setSuccess(true);
-    if (depth.current === 0) return thank();
-    // The browser first puts the page back to where it was scrolled before.
-    window.addEventListener("popstate", () => window.setTimeout(thank, 50), { once: true });
-    window.setTimeout(thank, 1000);
-    back(depth.current);
+    await views.current.toStart();
+    setSuccess(true);
   };
+  /** An enquiry that was not sent comes back into view, with its message. */
+  const failed = (view: QuoteView) => views.current?.bring(view);
 
   return (
     <>
@@ -203,7 +183,7 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
                     <button
                       key={id}
                       type="button"
-                      onClick={() => open(id, 0)}
+                      onClick={() => views.current?.open({ branch: id, step: 0 }, CHOICE)}
                       className="group flex items-start gap-4 text-left p-5 sm:flex-col sm:items-center sm:text-center sm:p-8 rounded-2xl border-2 border-brand-navy/10 hover:border-brand-gold hover:shadow-luxury transition-all"
                     >
                       <span
@@ -225,11 +205,11 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
                 </div>
               </div>
               {/* Step 2: Form */}
-              {active && (
-                <div hidden={branch === null}>
+              {BRANCHES.filter(({ id }) => opened.includes(id)).map(({ id, Icon, title, enquiry }) => (
+                <div key={id} hidden={branch !== id}>
                   <button
                     type="button"
-                    onClick={() => (depth.current > step ? back(step + 1) : open(null, 0))}
+                    onClick={() => views.current?.returnTo(CHOICE)}
                     className="inline-flex min-h-[44px] items-center gap-2 text-sm text-brand-navy/70 hover:text-brand-gold-ink transition-colors mb-6"
                   >
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -238,34 +218,35 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
 
                   <div className="mb-8">
                     <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-gold-ink mb-3">
-                      <active.Icon className="h-4 w-4" aria-hidden="true" />
-                      {t(active.title)}
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      {t(title)}
                     </div>
                     <h2
-                      ref={formHeadingRef}
+                      ref={branch === id ? formHeadingRef : undefined}
                       tabIndex={-1}
                       className="text-2xl md:text-3xl font-bold text-brand-navy mb-2"
                     >
-                      {t(active.enquiry)}
+                      {t(enquiry)}
                     </h2>
                     <p className="text-brand-navy/70 text-sm">
-                      {active.id === "vip" ? t("vipFormSubtitle") : t("formSubtitle")}
+                      {id === "vip" ? t("vipFormSubtitle") : t("formSubtitle")}
                     </p>
                   </div>
 
-                  {active.id === "corporate" ? (
-                    <CorporateForm onSuccess={finish} t={t} />
-                  ) : active.id === "luxury" ? (
+                  {id === "corporate" ? (
+                    <CorporateForm onSuccess={finish} onFailure={() => failed({ branch: id, step: 0 })} t={t} />
+                  ) : id === "luxury" ? (
                     <LuxuryForm
                       step={step}
-                      onNextStep={() => open("luxury", step + 1)}
-                      onStepsBack={back}
+                      onNextStep={(from) => views.current?.open({ branch: id, step: from + 1 }, { branch: id, step: from })}
+                      onBackTo={(to) => views.current?.returnTo({ branch: id, step: to })}
                       onSuccess={finish}
+                      onFailure={(at) => failed({ branch: id, step: at })}
                       t={t}
                     />
                   ) : (
                     <>
-                      <VipAirportForm onSuccess={finish} />
+                      <VipAirportForm onSuccess={finish} onFailure={() => failed({ branch: id, step: 0 })} />
                       <div className="mt-6">
                         <FormTrustElements
                           responseTime={t("responseTime")}
@@ -279,7 +260,7 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
                     </>
                   )}
                 </div>
-              )}
+              ))}
             </>
           )}
         </div>

@@ -1,3 +1,5 @@
+import { MIN_FILL_MS } from "./enquiry-limits.ts";
+
 /** Why an enquiry was not confirmed; each has its own sentence in the form. */
 export type SendFailure = "busy" | "refused" | "unconfirmed";
 
@@ -9,17 +11,25 @@ export async function postEnquiry(
   path: string,
   enquiry: Record<string, unknown>,
 ): Promise<SendFailure | null> {
+  // Someone who filled in the boxes before the page was ready can press Send
+  // at once. Wait instead of being refused as a robot (see anti-spam.ts).
+  const loadedAt = Number(enquiry._formLoadedAt) || 0;
+  const early = Math.min(loadedAt + MIN_FILL_MS - Date.now(), MIN_FILL_MS);
+  if (early > 0) await new Promise((resolve) => setTimeout(resolve, early));
+
   // Chrome before 103 and Safari 15 have no ready-made signal with a time limit.
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ANSWER_WAIT_MS);
   try {
-    const { ok, status } = await fetch(path, {
+    const response = await fetch(path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(enquiry),
+      body: JSON.stringify({ ...enquiry, _formSentAt: Date.now() }),
       signal: controller.signal,
     });
-    if (ok) return null;
+    const { ok, status } = response;
+    // Something between the visitor and our server can answer in its place.
+    if (ok) return (await response.json())?.success === true ? null : "unconfirmed";
     if (status === 429) return "busy";
     return status < 500 ? "refused" : "unconfirmed";
   } catch {

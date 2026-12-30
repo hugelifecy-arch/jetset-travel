@@ -22,7 +22,7 @@ function buildNotification(data: z.infer<typeof cruiseSchema>, attribution: unkn
     data.adults ? ["Adults", data.adults] : null,
     data.children ? ["Children", data.children] : null,
     data.cabin ? ["Cabin Preference", data.cabin] : null,
-    data.budget ? ["Budget", data.budget] : null,
+    data.budget ? ["Budget (per person)", data.budget] : null,
     data.occasion ? ["Special Occasion", data.occasion] : null,
     data.requirements ? ["Requirements", data.requirements] : null,
   ].filter(Boolean) as [string, string][];

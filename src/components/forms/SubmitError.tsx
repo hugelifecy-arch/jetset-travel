@@ -36,7 +36,10 @@ export default function SubmitError({
   const t = useTranslations("forms");
   const messageRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
-    if (failure) focusAndReveal(messageRef.current);
+    if (!failure) return;
+    // After revealView: the form may have come back into view for this message.
+    const timer = setTimeout(() => focusAndReveal(messageRef.current), 100);
+    return () => clearTimeout(timer);
   }, [failure]);
 
   if (!failure) return null;

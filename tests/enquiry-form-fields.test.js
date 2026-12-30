@@ -1,9 +1,9 @@
 /**
  * Every enquiry form must send the same protection fields: the shared hidden
- * box, the two times from the visitor's own clock, and Google's token.
- * Without the load time an enquiry is refused and without the token it is
- * marked. A missing hidden box goes unnoticed, and without the sent time a
- * visitor whose clock runs fast can be refused, so this test looks for all.
+ * box, the time the form appeared, and Google's token. Without the time an
+ * enquiry is refused and without the token it is marked. A missing hidden box
+ * goes unnoticed, so this test looks for all. postEnquiry adds the time of
+ * sending (see send-enquiry.test.js).
  */
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
@@ -26,7 +26,6 @@ describe("protection fields in the enquiry forms", () => {
       assert.match(code, /<HoneypotField ref=\{honeypotRef\} \/>/);
       assert.match(code, /website: honeypotRef\.current\?\.value \|\| ""/);
       assert.match(code, /_formLoadedAt: formLoadedAt\.current/);
-      assert.match(code, /_formSentAt: Date\.now\(\)/);
       assert.match(code, /_recaptchaToken: recaptchaToken/);
     });
   }
@@ -39,9 +38,15 @@ describe("what a visitor sees in every form", () => {
       assert.match(code, /<form\s+ref=\{formRef\}/);
     });
 
+    // The browser's own way can leave the box under the header of the page.
+    it(`${file}: brings the first box with a mistake into view`, () => {
+      assert.match(code, /shouldFocusError: false/);
+      assert.match(code, /revealFirstInvalid\(formRef\.current, |revealFirstError\(/);
+    });
+
     it(`${file}: moves to the thank-you text`, () => {
       // The quote page shows the thank-you for the two forms it holds.
-      const shownBy = code.includes("onSuccess: () => void;") ? "app/[locale]/quote/QuoteContent.tsx" : file;
+      const shownBy = code.includes("onSuccess: () => Promise<void>;") ? "app/[locale]/quote/QuoteContent.tsx" : file;
       assert.match(components.find(([name]) => name === shownBy)[1], /focusAndReveal\(/);
     });
 
@@ -62,6 +67,32 @@ describe("what a visitor sees in every form", () => {
       assert.match(code, /method="post"\s+action=\{`\/api\/form-not-sent\?lang=\$\{locale\}`\}/);
     });
   }
+
+  // react-hook-form clears a ticked button when it takes over the form.
+  for (const page of ["contact/ContactContent.tsx", "private/PrivateIntroductionForm.tsx", "VipAirportForm.tsx"]) {
+    it(`${page}: keeps a choice made before the page was ready`, () => {
+      const code = forms.find(([file]) => file.endsWith(page))?.[1] ?? "";
+      const groups = new Set([...code.matchAll(/type="radio"[^>]*?register\("(\w+)"\)/gs)].map(([, name]) => name));
+      const kept = code.match(/useKeepTicked\(formId, \[([^\]]+)\]/)?.[1] ?? "";
+      assert.ok(groups.size > 0);
+      for (const name of groups) assert.ok(kept.includes(`"${name}"`), name);
+      assert.match(code, /<form\s+ref=\{formRef\}\s+id=\{formId\}/);
+    });
+  }
+
+  it("the quote page keeps every opened form and blocks the button until the thank-you is there", () => {
+    const code = (name) => components.find(([file]) => file.endsWith(name))[1];
+    assert.match(code("quote/QuoteContent.tsx"), /hidden=\{branch !== id\}/);
+    for (const name of ["quote/CorporateForm.tsx", "quote/LuxuryForm.tsx", "forms/VipAirportForm.tsx"]) {
+      assert.match(code(name), /await onSuccess\(\)/, name);
+      assert.match(code(name), /onFailure\??\.?\(/, name);
+    }
+  });
+
+  // A number box hides "2-3" from the enquiry without a word.
+  it("the cruise form sends the number of people as it was typed", () => {
+    assert.doesNotMatch(forms.find(([file]) => file.endsWith("CruiseEnquiryForm.tsx"))[1], /type="number"/);
+  });
 
   it("keeps what was typed out of links, where statistics programs read it", () => {
     const code = readFileSync(join(src, "components/forms/SubmitError.tsx"), "utf8");

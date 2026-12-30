@@ -96,6 +96,19 @@ describe("with the text size doubled on a phone", () => {
   });
 });
 
+describe("forms on a touch screen", () => {
+  // Safari on iPhone zooms into the page at a box with smaller text.
+  it("boxes have text of at least 16 pixels", () => {
+    assert.match(block("@media (pointer: coarse)"), /input,\s*select,\s*textarea \{\s*font-size: max\(1rem, 16px\);/);
+  });
+
+  it("the exit window scrolls inside and keeps its close button in place", () => {
+    const dialog = read("src/components/layout/ExitIntentDialog.tsx");
+    assert.match(dialog, /max-h-\[calc\(100vh-2rem\)\]/);
+    assert.ok(dialog.indexOf('aria-label={t("close")}') < dialog.indexOf("overflow-y-auto"));
+  });
+});
+
 describe("on a very old phone", () => {
   // iOS 15 is the last system of the iPhone 6s and 7. Older targets make the
   // build add every language of the form library (zod), 53 KB more to load.

@@ -7,6 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { FieldError, fieldAria } from "@/components/forms/FieldError";
 import HoneypotField from "@/components/forms/HoneypotField";
 import SubmitError from "@/components/forms/SubmitError";
+import { revealFirstInvalid } from "@/lib/focus-reveal";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { useFormMessages } from "@/components/forms/useFormMessages";
 import { trackLead } from "@/lib/analytics/fbpixel";
@@ -26,9 +27,11 @@ import type { CorporateFormData } from "./validation";
 
 export default function CorporateForm({
   onSuccess,
+  onFailure,
   t,
 }: {
-  onSuccess: () => void;
+  onSuccess: () => Promise<void>;
+  onFailure: () => void;
   t: QuoteTFunction;
 }) {
   const markEnquiryStart = useEnquiryStart("corporate_quote");
@@ -56,6 +59,7 @@ export default function CorporateForm({
     formState: { errors, isSubmitting },
   } = useForm<CorporateFormData>({
     resolver: validation.resolver,
+    shouldFocusError: false,
     defaultValues: { invoiceRequired: false },
   });
   // Single source of truth for the VAT switch: the form value. The previous
@@ -71,19 +75,19 @@ export default function CorporateForm({
       ...data,
       website: honeypotRef.current?.value || "",
       _formLoadedAt: formLoadedAt.current,
-      _formSentAt: Date.now(),
       _recaptchaToken: recaptchaToken,
       locale: document.documentElement.lang,
       _attribution: enquiryAttribution(),
     });
     if (problem) {
       trackFormError("corporate_quote", problem);
+      onFailure();
       setFailure(problem);
       return;
     }
     trackFormSuccess("corporate_quote");
     trackLead({ content_name: "Corporate Quote", content_category: "corporate" });
-    onSuccess();
+    await onSuccess();
   };
 
   return (
@@ -93,7 +97,7 @@ export default function CorporateForm({
         markEnquiryStart();
         validation.preload();
       }}
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, (invalid) => revealFirstInvalid(formRef.current, invalid))}
       noValidate
       className="space-y-5"
     >

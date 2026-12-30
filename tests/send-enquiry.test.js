@@ -8,17 +8,46 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { postEnquiry, ANSWER_WAIT_MS } from "../src/lib/send-enquiry.ts";
+import { isSubmittedTooFast } from "../src/lib/anti-spam.ts";
 import { fitEnquiryText, typedAnswers } from "../src/lib/enquiry-text.ts";
 
 afterEach(() => mock.restoreAll());
-const answer = (status) => mock.method(globalThis, "fetch", async () => new Response("{}", { status }));
+const answer = (status, body = status === 200 ? '{"success":true}' : "{}") => mock.method(globalThis, "fetch", async () => new Response(body, { status }));
 
 describe("sending an enquiry", () => {
   it("posts JSON and reports nothing when the server accepts it", async () => {
     const sent = answer(200);
     assert.equal(await postEnquiry("/api/contact", { name: "Anna" }), null);
     const [path, init] = sent.mock.calls[0].arguments;
-    assert.deepEqual([path, init.method, init.headers["Content-Type"], init.body], ["/api/contact", "POST", "application/json", '{"name":"Anna"}']);
+    assert.deepEqual([path, init.method, init.headers["Content-Type"], JSON.parse(init.body).name], ["/api/contact", "POST", "application/json", "Anna"]);
+  });
+
+  // For example a company network that answers in the place of our server.
+  for (const body of ["<html>Welcome</html>", "", "{}", '{"success":false}']) {
+    it(`does not call it sent when the answer is ${body || "empty"}`, async () => {
+      answer(200, body);
+      assert.equal(await postEnquiry("/api/contact", {}), "unconfirmed");
+    });
+  }
+
+  // Who fills in the boxes before the page is ready can press Send at once.
+  it("waits until the server no longer takes the visitor for a robot", async () => {
+    mock.timers.enable({ apis: ["setTimeout", "Date"], now: 1_800_000_000_000 });
+    const sent = answer(200);
+    const result = postEnquiry("/api/contact", { _formLoadedAt: Date.now() - 500 });
+    await Promise.resolve();
+    assert.equal(sent.mock.callCount(), 0);
+    mock.timers.tick(3_000);
+    assert.equal(await result, null);
+    const { _formLoadedAt, _formSentAt } = JSON.parse(sent.mock.calls[0].arguments[1].body);
+    assert.equal(isSubmittedTooFast(_formLoadedAt, _formSentAt), false);
+    mock.timers.reset();
+  });
+
+  it("sends at once when the form has been open for longer", () => {
+    const sent = answer(200);
+    void postEnquiry("/api/contact", { _formLoadedAt: Date.now() - 5_000 });
+    assert.equal(sent.mock.callCount(), 1);
   });
 
   for (const [status, failure] of [[429, "busy"], [400, "refused"], [403, "refused"], [413, "refused"], [500, "unconfirmed"], [503, "unconfirmed"], [504, "unconfirmed"]]) {
