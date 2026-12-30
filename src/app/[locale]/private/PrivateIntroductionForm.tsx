@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useLocale } from "next-intl";
 import { FieldError, fieldAria } from "@/components/forms/FieldError";
@@ -81,13 +81,14 @@ export default function PrivateIntroductionForm({
     register,
     handleSubmit,
     setValue,
+    trigger,
     control,
     formState: { errors, isSubmitting },
   } = useForm<PrivateFormData>({
     resolver: validation.resolver,
     shouldFocusError: false,
   });
-  const formId = "private-form";
+  const formId = useId();
   useKeepTicked(formId, ["contactMethod"], setValue as (name: "contactMethod", value: string) => void);
 
   const method = useWatch({ control, name: "contactMethod" });
@@ -261,7 +262,12 @@ export default function PrivateIntroductionForm({
                 aria-describedby={
                   errors.contactMethod ? "private-method-error" : undefined
                 }
-                {...register("contactMethod")}
+                {...register("contactMethod", {
+                  // With another choice the phone may no longer be needed.
+                  onChange: () => {
+                    if (errors.phone) void trigger("phone");
+                  },
+                })}
                 className="h-4 w-4 accent-brand-gold focus:ring-brand-gold"
               />
               <span className="text-sm text-white/80">{method.label}</span>

@@ -237,7 +237,7 @@ export default function CruiseEnquiryForm({
       </div>
 
       {/* Guests & cabin */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 gap-4">
         <div>
           <label htmlFor="cruise-adults" className={labelClass}>{t("formAdults")}</label>
           <input
@@ -260,7 +260,7 @@ export default function CruiseEnquiryForm({
           />
           <FieldError id="cruise-children" error={errors.children} />
         </div>
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <label htmlFor="cruise-cabin" className={labelClass}>{t("formCabin")}</label>
           <select {...box("cabin", "cruise-cabin")} className={selectClass}>
             <option value="">{t("cabinNotSure")}</option>
@@ -271,7 +271,7 @@ export default function CruiseEnquiryForm({
             <option value="haven">{t("cabinHaven")}</option>
           </select>
         </div>
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <label htmlFor="cruise-budget" className={labelClass}>{t("formBudget")}</label>
           <select {...box("budget", "cruise-budget")} className={selectClass}>
             <option value="">{t("budgetFlexible")}</option>

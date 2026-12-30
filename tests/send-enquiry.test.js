@@ -35,19 +35,26 @@ describe("sending an enquiry", () => {
     mock.timers.enable({ apis: ["setTimeout", "Date"], now: 1_800_000_000_000 });
     const sent = answer(200);
     const result = postEnquiry("/api/contact", { _formLoadedAt: Date.now() - 500 });
+    mock.timers.tick(2_499);
     await Promise.resolve();
     assert.equal(sent.mock.callCount(), 0);
-    mock.timers.tick(3_000);
+    mock.timers.tick(1);
     assert.equal(await result, null);
     const { _formLoadedAt, _formSentAt } = JSON.parse(sent.mock.calls[0].arguments[1].body);
+    assert.equal(_formSentAt, Date.now());
     assert.equal(isSubmittedTooFast(_formLoadedAt, _formSentAt), false);
     mock.timers.reset();
   });
 
-  it("sends at once when the form has been open for longer", () => {
-    const sent = answer(200);
-    void postEnquiry("/api/contact", { _formLoadedAt: Date.now() - 5_000 });
-    assert.equal(sent.mock.callCount(), 1);
+  it("sends at once when the form has been open for longer, also after the clock was set back", () => {
+    for (const age of [5_000, 3_000, -1, -2_000, -60_000]) {
+      const sent = answer(200);
+      void postEnquiry("/api/contact", { _formLoadedAt: Date.now() - age });
+      assert.equal(sent.mock.callCount(), 1, `${age} ms`);
+      const { _formLoadedAt, _formSentAt } = JSON.parse(sent.mock.calls[0].arguments[1].body);
+      assert.equal(isSubmittedTooFast(_formLoadedAt, _formSentAt), false, `${age} ms`);
+      mock.restoreAll();
+    }
   });
 
   for (const [status, failure] of [[429, "busy"], [400, "refused"], [403, "refused"], [413, "refused"], [500, "unconfirmed"], [503, "unconfirmed"], [504, "unconfirmed"]]) {

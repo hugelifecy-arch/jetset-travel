@@ -35,7 +35,7 @@ import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 import { TRIP_TYPES, type TripType } from "@/lib/quote-constants";
 import { createLazyResolver } from "@/components/forms/lazyResolver";
 import type { LuxuryFormData } from "./validation";
-import { focusAndReveal, revealView } from "@/lib/focus-reveal";
+import { focusAndReveal, revealInvalid, revealView } from "@/lib/focus-reveal";
 import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 
 /*
@@ -82,6 +82,7 @@ export default function LuxuryForm({
   step,
   onNextStep,
   onBackTo,
+  onSending,
   onSuccess,
   onFailure,
   t,
@@ -90,6 +91,7 @@ export default function LuxuryForm({
   step: number;
   onNextStep: (from: number) => void;
   onBackTo: (step: number) => void;
+  onSending?: (sending: boolean) => void;
   onSuccess: () => Promise<void>;
   /** The enquiry was not sent; `step` holds the message. */
   onFailure: (step: number) => void;
@@ -101,6 +103,8 @@ export default function LuxuryForm({
   const formLoadedAt = useRef(Date.now());
   const honeypotRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  // Who went back to correct something reads step 3 afresh, without the old message.
+  if (failure && step < LAST_STEP) setFailure(null);
   const stepTopRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const shownStep = useRef(step);
@@ -141,6 +145,8 @@ export default function LuxuryForm({
     },
   });
 
+  useEffect(() => onSending?.(isSubmitting), [isSubmitting, onSending]);
+
   // Move focus to the new step's heading (it announces "Step 2 of 3 …") so
   // keyboard and screen-reader users land at the top of the new content.
   useEffect(() => {
@@ -156,7 +162,7 @@ export default function LuxuryForm({
     const control = formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`);
     // The trip-type error sits under the step heading: show the step from its top.
     if (first === "tripTypes") focusAndReveal(control, { scrollTarget: stepTopRef.current, block: "start" });
-    else focusAndReveal(control);
+    else revealInvalid(control);
   };
 
   const goNext = async () => {

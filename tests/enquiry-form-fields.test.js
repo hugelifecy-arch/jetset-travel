@@ -72,11 +72,13 @@ describe("what a visitor sees in every form", () => {
   for (const page of ["contact/ContactContent.tsx", "private/PrivateIntroductionForm.tsx", "VipAirportForm.tsx"]) {
     it(`${page}: keeps a choice made before the page was ready`, () => {
       const code = forms.find(([file]) => file.endsWith(page))?.[1] ?? "";
-      const groups = new Set([...code.matchAll(/type="radio"[^>]*?register\("(\w+)"\)/gs)].map(([, name]) => name));
+      const groups = new Set([...code.matchAll(/type="radio".*?register\("(\w+)"/gs)].map(([, name]) => name));
       const kept = code.match(/useKeepTicked\(formId, \[([^\]]+)\]/)?.[1] ?? "";
       assert.ok(groups.size > 0);
       for (const name of groups) assert.ok(kept.includes(`"${name}"`), name);
       assert.match(code, /<form\s+ref=\{formRef\}\s+id=\{formId\}/);
+      // A fixed id would also find the form of the other language, which is still there.
+      assert.match(code, /const (formId|id) = useId\(\);/);
     });
   }
 
@@ -87,6 +89,25 @@ describe("what a visitor sees in every form", () => {
       assert.match(code(name), /await onSuccess\(\)/, name);
       assert.match(code(name), /onFailure\??\.?\(/, name);
     }
+  });
+
+  it("the quote page sends one enquiry at a time, and offers another one afterwards", () => {
+    const code = (name) => components.find(([file]) => file.endsWith(name))[1];
+    const page = code("quote/QuoteContent.tsx");
+    assert.match(page, /disabled=\{sending !== null\}/);
+    assert.match(page, /inert=\{sending !== null && sending !== id\}/);
+    assert.match(page, /t\("sendAnother"\)/);
+    for (const name of ["quote/CorporateForm.tsx", "quote/LuxuryForm.tsx", "forms/VipAirportForm.tsx"]) {
+      assert.match(code(name), /onSending\?\.\(isSubmitting\)/, name);
+    }
+  });
+
+  // The address would lose its ?type=, and with it everything typed.
+  it("the header's quote buttons do nothing to a quote form that is open", () => {
+    const header = readFileSync(join(src, "components/layout/HeaderClient.tsx"), "utf8");
+    const buttons = [...header.matchAll(/<Link\s+href=\{ctaHref\}[^>]*>/g)].map(([tag]) => tag);
+    assert.equal(buttons.length, 2);
+    for (const tag of buttons) assert.match(tag, /onNavigate=\{stayOnQuotePage\}/);
   });
 
   // A number box hides "2-3" from the enquiry without a word.

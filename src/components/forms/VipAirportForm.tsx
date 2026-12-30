@@ -39,9 +39,11 @@ const radioClasses = "h-4 w-4 shrink-0 accent-brand-gold-ink";
 
 
 export default function VipAirportForm({
+  onSending,
   onSuccess,
   onFailure,
 }: {
+  onSending?: (sending: boolean) => void;
   onSuccess?: () => Promise<void>;
   onFailure?: () => void;
 }) {
@@ -77,6 +79,7 @@ export default function VipAirportForm({
     resolver: validation.resolver,
     shouldFocusError: false,
   });
+  useEffect(() => onSending?.(isSubmitting), [isSubmitting, onSending]);
   const formId = fid("form");
   useKeepTicked(formId, ["airport", "service"], setValue as (name: "airport" | "service", value: string) => void);
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { FieldError, fieldAria } from "@/components/forms/FieldError";
@@ -73,7 +73,7 @@ export default function ContactContent() {
     resolver: validation.resolver,
     shouldFocusError: false,
   });
-  const formId = "contact-form";
+  const formId = useId();
   useKeepTicked(formId, ["contactMethod"], setValue as (name: "contactMethod", value: string) => void);
 
   const onSubmit = async (data: ContactFormData) => {

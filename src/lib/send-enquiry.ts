@@ -14,8 +14,9 @@ export async function postEnquiry(
   // Someone who filled in the boxes before the page was ready can press Send
   // at once. Wait instead of being refused as a robot (see anti-spam.ts).
   const loadedAt = Number(enquiry._formLoadedAt) || 0;
-  const early = Math.min(loadedAt + MIN_FILL_MS - Date.now(), MIN_FILL_MS);
-  if (early > 0) await new Promise((resolve) => setTimeout(resolve, early));
+  const early = loadedAt + MIN_FILL_MS - Date.now();
+  // A longer wait means that the clock was set back; the server accepts that.
+  if (early > 0 && early <= MIN_FILL_MS) await new Promise((resolve) => setTimeout(resolve, early));
 
   // Chrome before 103 and Safari 15 have no ready-made signal with a time limit.
   const controller = new AbortController();

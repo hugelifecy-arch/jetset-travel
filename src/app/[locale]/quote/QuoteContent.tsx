@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, type Ref } from "react";
+import { useEffect, useMemo, useRef, useState, type Ref } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   Building2,
@@ -24,9 +24,11 @@ import { focusAndReveal, revealView } from "@/lib/focus-reveal";
 function SuccessScreen({
   t,
   headingRef,
+  onAnother,
 }: {
   t: QuoteTFunction;
   headingRef: Ref<HTMLHeadingElement>;
+  onAnother?: () => void;
 }) {
   const locale = useLocale();
   const whatsAppText =
@@ -53,6 +55,13 @@ function SuccessScreen({
         <MessageCircle className="h-5 w-5" />
         {t("successWhatsApp")}
       </a>
+      <button
+        type="button"
+        onClick={onAnother}
+        className="mt-6 min-h-[44px] text-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-gold-ink transition-colors"
+      >
+        {t("sendAnother")}
+      </button>
     </div>
   );
 }
@@ -75,10 +84,28 @@ const CHOICE: QuoteView = { branch: null, step: 0 };
 export default function QuoteContent() {
   const type = useSearchParams().get("type");
   const initialBranch = type === "corporate" || type === "luxury" || type === "vip" ? type : null;
-  return <QuoteFlow key={initialBranch ?? "selection"} initialBranch={initialBranch} />;
+  /** Rises with every further enquiry; each one starts with empty forms. */
+  const [round, setRound] = useState(0);
+  return (
+    <QuoteFlow
+      key={`${initialBranch}-${round}`}
+      initialBranch={round > 0 ? null : initialBranch}
+      isAnother={round > 0}
+      onAnother={() => setRound(round + 1)}
+    />
+  );
 }
 
-export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
+export function QuoteFlow({
+  initialBranch,
+  isAnother = false,
+  onAnother,
+}: {
+  initialBranch: QuoteBranch;
+  /** Opened with "Send another enquiry". */
+  isAnother?: boolean;
+  onAnother?: () => void;
+}) {
   const t = useTranslations("quotePage");
   const tCommon = useTranslations("common");
   const [branch, setBranch] = useState<QuoteBranch>(initialBranch);
@@ -88,6 +115,8 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
   // looks at something else, so that nothing typed is lost.
   const [opened, setOpened] = useState<QuoteBranch[]>([initialBranch]);
   const [success, setSuccess] = useState(false);
+  /** The form being sent. Only one at a time, or its answer would hide the other. */
+  const [sending, setSending] = useState<QuoteBranch>(null);
 
   // The option cards, the forms and the success message replace each other in
   // place; move focus to the new view's heading (instead of letting it fall
@@ -96,7 +125,8 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
   const formHeadingRef = useRef<HTMLHeadingElement>(null);
   const selectionHeadingRef = useRef<HTMLHeadingElement>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
-  const shownBranch = useRef(initialBranch);
+  // After "Send another enquiry" the trip types are a new view as well.
+  const shownBranch = useRef<QuoteBranch | undefined>(isAnother ? undefined : initialBranch);
   useEffect(() => {
     if (shownBranch.current === branch) return;
     shownBranch.current = branch;
@@ -122,6 +152,12 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
       views.current = null;
     };
   }, [initialBranch]);
+
+  const reportSending = useMemo(() => {
+    const report = (id: QuoteBranch) => (isSending: boolean) =>
+      setSending((before) => (isSending ? id : before === id ? null : before));
+    return { corporate: report("corporate"), luxury: report("luxury"), vip: report("vip") };
+  }, []);
 
   /** After sending, one press of Back leaves the page. Nothing happens if the visitor has left it already. */
   const finish = async () => {
@@ -160,9 +196,12 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
           }`}
         >
           {success ? (
-            <SuccessScreen t={t} headingRef={successHeadingRef} />
+            <SuccessScreen t={t} headingRef={successHeadingRef} onAnother={onAnother} />
           ) : (
             <>
+              <p role="status" className="text-center font-semibold text-brand-navy not-empty:mb-6">
+                {sending !== null && sending !== branch && t("sendingWait")}
+              </p>
               {/* Step 1: Choose Branch */}
               <div hidden={branch !== null}>
                 <div className="text-center mb-8 sm:mb-12">
@@ -183,8 +222,9 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
                     <button
                       key={id}
                       type="button"
+                      disabled={sending !== null}
                       onClick={() => views.current?.open({ branch: id, step: 0 }, CHOICE)}
-                      className="group flex items-start gap-4 text-left p-5 sm:flex-col sm:items-center sm:text-center sm:p-8 rounded-2xl border-2 border-brand-navy/10 hover:border-brand-gold hover:shadow-luxury transition-all"
+                      className="group flex items-start gap-4 text-left p-5 sm:flex-col sm:items-center sm:text-center sm:p-8 rounded-2xl border-2 border-brand-navy/10 hover:border-brand-gold hover:shadow-luxury transition-all disabled:pointer-events-none disabled:opacity-60"
                     >
                       <span
                         aria-hidden="true"
@@ -206,7 +246,7 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
               </div>
               {/* Step 2: Form */}
               {BRANCHES.filter(({ id }) => opened.includes(id)).map(({ id, Icon, title, enquiry }) => (
-                <div key={id} hidden={branch !== id}>
+                <div key={id} hidden={branch !== id} inert={sending !== null && sending !== id}>
                   <button
                     type="button"
                     onClick={() => views.current?.returnTo(CHOICE)}
@@ -234,19 +274,20 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
                   </div>
 
                   {id === "corporate" ? (
-                    <CorporateForm onSuccess={finish} onFailure={() => failed({ branch: id, step: 0 })} t={t} />
+                    <CorporateForm onSending={reportSending.corporate} onSuccess={finish} onFailure={() => failed({ branch: id, step: 0 })} t={t} />
                   ) : id === "luxury" ? (
                     <LuxuryForm
                       step={step}
                       onNextStep={(from) => views.current?.open({ branch: id, step: from + 1 }, { branch: id, step: from })}
                       onBackTo={(to) => views.current?.returnTo({ branch: id, step: to })}
+                      onSending={reportSending.luxury}
                       onSuccess={finish}
                       onFailure={(at) => failed({ branch: id, step: at })}
                       t={t}
                     />
                   ) : (
                     <>
-                      <VipAirportForm onSuccess={finish} onFailure={() => failed({ branch: id, step: 0 })} />
+                      <VipAirportForm onSending={reportSending.vip} onSuccess={finish} onFailure={() => failed({ branch: id, step: 0 })} />
                       <div className="mt-6">
                         <FormTrustElements
                           responseTime={t("responseTime")}

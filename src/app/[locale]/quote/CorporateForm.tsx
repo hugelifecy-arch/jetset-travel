@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
@@ -26,10 +26,12 @@ import { createLazyResolver } from "@/components/forms/lazyResolver";
 import type { CorporateFormData } from "./validation";
 
 export default function CorporateForm({
+  onSending,
   onSuccess,
   onFailure,
   t,
 }: {
+  onSending?: (sending: boolean) => void;
   onSuccess: () => Promise<void>;
   onFailure: () => void;
   t: QuoteTFunction;
@@ -62,6 +64,7 @@ export default function CorporateForm({
     shouldFocusError: false,
     defaultValues: { invoiceRequired: false },
   });
+  useEffect(() => onSending?.(isSubmitting), [isSubmitting, onSending]);
   // Single source of truth for the VAT switch: the form value. The previous
   // version flipped aria-checked by hand, so clicking the label toggled the
   // checkbox without updating the switch (audit F-15).
