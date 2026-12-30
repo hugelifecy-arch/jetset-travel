@@ -42,7 +42,7 @@ export default function OfficeMap() {
   }
 
   return (
-    <div className="relative flex h-[400px] items-center justify-center overflow-hidden rounded-2xl border border-brand-navy/10 bg-white shadow-sm">
+    <div className="relative flex min-h-[400px] items-center justify-center overflow-hidden rounded-2xl border border-brand-navy/10 bg-white shadow-sm">
       {/* Decorative street-grid pattern drawn in CSS: no image request. */}
       <div
         aria-hidden="true"
@@ -57,7 +57,7 @@ export default function OfficeMap() {
         className="absolute inset-x-0 top-[58%] h-3 -skew-y-3 bg-brand-navy/[0.04]"
       />
 
-      <div className="relative mx-4 flex max-w-lg flex-col items-center rounded-2xl bg-white/95 px-6 py-7 text-center shadow-luxury">
+      <div className="relative mx-4 flex max-w-lg flex-col items-center rounded-2xl bg-white/95 px-6 py-7 max-[16rem]:mx-1 max-[16rem]:px-2 text-center shadow-luxury">
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-gold/15">
           <MapPin className="h-6 w-6 text-brand-gold-ink" aria-hidden="true" />
         </span>
@@ -71,7 +71,7 @@ export default function OfficeMap() {
           <button
             type="button"
             onClick={() => setShowMap(true)}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand-navy px-5 py-2.5 text-sm font-semibold text-white sm:whitespace-nowrap transition-colors hover:bg-brand-navy/90"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand-navy px-5 max-[16rem]:px-3 py-2.5 text-sm font-semibold text-white sm:whitespace-nowrap transition-colors hover:bg-brand-navy/90"
           >
             <MapIcon className="h-4 w-4" aria-hidden="true" />
             {t("showMap")}
@@ -80,7 +80,7 @@ export default function OfficeMap() {
             href={MAP_LINK_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-brand-navy/20 px-5 py-2.5 text-sm font-semibold text-brand-navy sm:whitespace-nowrap transition-colors hover:bg-brand-light"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-brand-navy/20 px-5 max-[16rem]:px-3 py-2.5 text-sm font-semibold text-brand-navy sm:whitespace-nowrap transition-colors hover:bg-brand-light"
           >
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
             {t("openInGoogleMaps")}

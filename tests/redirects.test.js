@@ -86,6 +86,40 @@ describe("redirects: every request shape reaches the destination in one 301", ()
   });
 });
 
+describe("redirects: short addresses people type", () => {
+  for (const [typed, page] of [
+    ["visa", "visa-services"],
+    ["visas", "visa-services"],
+    ["uk-visa", "visa-services"],
+    ["us-visa", "visa-services"],
+    ["usa-visa", "visa-services"],
+    ["esta", "visa-services"],
+    ["vizy", "visa-services"],
+    ["hotels", "hotel-reservations"],
+    ["corporate", "corporate-travel"],
+    ["about-us", "about"],
+    ["contact-us", "contact"],
+    ["cruise", "cruises"],
+    ["luxury-cruises", "luxury-cruises-from-cyprus"],
+    ["vip", "vip-services"],
+    ["st-moritz", "switzerland-luxury-ski-holidays"],
+    ["labour-fares", "labour-vfr-flights-cyprus"],
+  ]) {
+    it(`/${typed} → ${page}, in both languages`, () => {
+      assertOneHop(`${WWW}/${typed}`, `${WWW}/en/${page}`);
+      assertOneHop(`${WWW}/en/${typed}`, `${WWW}/en/${page}`);
+      assertOneHop(`${WWW}/ru/${typed}`, `${WWW}/ru/${page}`);
+    });
+  }
+
+  it("addresses that differ between the languages", () => {
+    assertOneHop(`${WWW}/flights`, `${WWW}/en/flight-tickets-cyprus`);
+    assertOneHop(`${WWW}/ru/flights`, `${WWW}/ru/aviabilety-kipr`);
+    assertOneHop(`${WWW}/privacy-policy`, `${WWW}/en/privacy`);
+    assertOneHop(`${WWW}/terms-and-conditions`, `${WWW}/en/terms`);
+  });
+});
+
 describe("redirects: Search Console audit (1 Nov 2026)", () => {
   it("/en/visa-services-cyprus → /en/visa-services", () => {
     assertOneHop(`${WWW}/en/visa-services-cyprus`, `${WWW}/en/visa-services`);

@@ -18,6 +18,7 @@ import {
   Phone,
   Mail,
 } from "lucide-react";
+import OfficeMap from "@/app/[locale]/contact/OfficeMap";
 import CTABanner from "@/components/sections/CTABanner";
 import GoogleReviews from "@/components/sections/GoogleReviews";
 import ServiceSchema from "@/components/seo/ServiceSchema";
@@ -241,18 +242,7 @@ export default async function TuristicheskoeAgentstvoPafosPage({
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Map */}
-            <div className="rounded-2xl overflow-hidden border border-brand-navy/10 shadow-card">
-              <iframe
-                title="Офис JetSet Travel в Пафосе"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d550.9363089741603!2d32.41889941969174!3d34.76763619960539!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14e706ec2d62587f%3A0x4161901d9b64e1b4!2sJetSet%20Travel%20Agency%20-%20Paphos!5e1!3m2!1sen!2s!4v1774692196854!5m2!1sen!2s"
-                width="100%"
-                height="400"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
+            <OfficeMap />
 
             {/* Contact Details */}
             <div className="flex flex-col justify-center space-y-8">

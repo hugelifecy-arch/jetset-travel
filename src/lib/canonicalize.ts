@@ -30,18 +30,6 @@ const APEX_BYPASS =
 
 const PUBLIC_FILE = /\.(.*)$/;
 
-// Special-case bare-path redirects that don't map 1:1 to /<locale>/<path>.
-// Values are the path WITHOUT the locale prefix — the /en prefix is added
-// below so the final URL is /en/<pathname> (no trailing slash).
-const BARE_PATH_SPECIALS: Record<
-  string,
-  { pathname: string; extraSearch?: Record<string, string> }
-> = {
-  "/luxury": { pathname: "/luxury-travel" },
-  "/luxury-travel": { pathname: "/luxury-travel" },
-  "/quote": { pathname: "/contact", extraSearch: { type: "quote" } },
-};
-
 /**
  * Collapse repeated locale segments: /en/en/foo → /en/foo, /ru/ru → /ru.
  * Runs until stable so /en/en/en/x also collapses in one pass.
@@ -159,29 +147,15 @@ export function canonicalize(
     }
   }
 
-  // 3. Special-case bare paths (e.g. /luxury → /en/luxury-travel).
-  const special = BARE_PATH_SPECIALS[pathname];
-  if (special) {
-    pathname = `/en${special.pathname}`;
-    if (special.extraSearch) {
-      for (const [k, v] of Object.entries(special.extraSearch)) {
-        if (searchParams.get(k) !== v) {
-          searchParams.set(k, v);
-          queryChanged = true;
-        }
-      }
-    }
-  }
-
-  // 4. Bare path (not root, not locale-prefixed) → default to /en.
+  // 3. Bare path (not root, not locale-prefixed) → default to /en.
   if (pathname !== "/" && !LOCALE_PREFIX_RE.test(pathname)) {
     pathname = `/en${pathname}`;
   }
 
-  // 5. Canonical form has NO trailing slash.
+  // 4. Canonical form has NO trailing slash.
   pathname = stripTrailingSlash(pathname);
 
-  // 5b. Retired, merged and wrong-locale URLs → their live page. Runs after
+  // 4b. Retired, merged and wrong-locale URLs → their live page. Runs after
   //     every normalisation above, so /en/visa-services-cyprus/,
   //     /EN/visa-services-cyprus and apex variants also land in one hop.
   pathname = resolvePathRedirect(pathname) ?? pathname;
@@ -189,7 +163,7 @@ export function canonicalize(
   const newSearch = searchParams.toString()
     ? `?${searchParams.toString()}`
     : "";
-  // 6. Apex root → locale home in the same hop (apex / → www/en, not
+  // 5. Apex root → locale home in the same hop (apex / → www/en, not
   //    apex / → www/ → www/en).
   if (hostChanged && pathname === "/") {
     pathname = `/${preferredLocale}`;

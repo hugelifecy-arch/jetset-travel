@@ -184,23 +184,19 @@ export default async function LocaleLayout({
       <head>
         {/* Before first paint: flag visitors who already chose cookie settings
             so the server-rendered consent banner stays hidden for them (see
-            CookieConsentBanner). Reads only whether the cookie exists. */}
+            CookieConsentBanner). Reads only whether the cookie exists.
+            The second half flags browsers that skip the site's styles
+            (globals.css, data-old-browser). */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{if(/(?:^|; )cookie_consent=/.test(document.cookie))document.documentElement.setAttribute("data-consent","")}catch(e){}',
+              'try{if(/(?:^|; )cookie_consent=/.test(document.cookie))document.documentElement.setAttribute("data-consent","")}catch(e){}if(!("CSSLayerBlockRule" in window))document.documentElement.setAttribute("data-old-browser","")',
           }}
         />
         {/* Analytics connection hints live inside the consent-gated analytics
             components (GoogleAnalytics, YandexMetrica, FacebookPixel,
             MicrosoftClarity) so we don't open connections to trackers before
             the visitor grants consent. */}
-        {/* Maps */}
-        <link rel="dns-prefetch" href="https://maps.google.com" />
-        <link rel="dns-prefetch" href="https://www.google.com" />
-        {/* Messaging */}
-        <link rel="preconnect" href="https://wa.me" />
-        <link rel="dns-prefetch" href="https://wa.me" />
         {/* AI search / LLM discovery — point crawlers at the
             machine-readable summary and AI usage policy from any page. */}
         <link

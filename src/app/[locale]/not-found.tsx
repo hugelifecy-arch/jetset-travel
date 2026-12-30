@@ -1,14 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import {
-  Home,
-  Briefcase,
-  Mail,
-  FileText,
-  BookOpen,
-  ArrowRight,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
+
+// Fixed text on purpose: reading the visitor's language for the title here
+// makes unknown blog addresses answer 500, because this file is also built
+// into the static pages. [...rest]/page.tsx sets the translated title.
+export const metadata: Metadata = {
+  title: "Page not found / Страница не найдена",
+  alternates: {},
+};
 
 export default async function NotFound() {
   // Resolve the locale via next-intl's request scope (seeded by the [locale]
@@ -18,113 +19,53 @@ export default async function NotFound() {
   // ENTIRE [locale] tree out of static generation.
   const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: "notFound" });
+  const nav = await getTranslations({ locale, namespace: "nav" });
 
   const whatsappText =
     locale === "ru"
       ? encodeURIComponent("Здравствуйте JetSet, мне нужна помощь с...")
       : encodeURIComponent("Hi JetSet, I'd like help with...");
 
+  // What people look for most comes first.
   const links = [
-    {
-      href: `/${locale}`,
-      icon: Home,
-      title: t("homepage"),
-      description: t("homepageDesc"),
-    },
-    {
-      href: `/${locale}/services`,
-      icon: Briefcase,
-      title: t("services"),
-      description: t("servicesDesc"),
-    },
-    {
-      href: `/${locale}/contact`,
-      icon: Mail,
-      title: t("contact"),
-      description: t("contactDesc"),
-    },
-    {
-      href: `/${locale}/quote`,
-      icon: FileText,
-      title: t("quote"),
-      description: t("quoteDesc"),
-    },
-    {
-      href: `/${locale}/blog`,
-      icon: BookOpen,
-      title: t("blog"),
-      description: t("blogDesc"),
-    },
+    { href: `/${locale}/visa-services`, title: nav("visas") },
+    { href: `/${locale}/corporate-travel`, title: nav("corporate") },
+    { href: `/${locale}/luxury-travel`, title: nav("luxury") },
+    { href: `/${locale}/labour-vfr-flights-cyprus`, title: nav("labourVfr") },
+    { href: `/${locale}/cruises`, title: nav("cruises") },
+    { href: `/${locale}/services`, title: nav("allServices") },
+    { href: `/${locale}/blog`, title: nav("blog") },
+    { href: `/${locale}/contact`, title: nav("contact") },
   ];
 
   return (
-    <>
-      {/* Hero */}
-      <section className="bg-brand-navy text-white py-20 lg:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <p aria-hidden="true" className="font-display text-8xl md:text-9xl font-bold text-brand-gold/20 select-none mb-4">
-            {t("errorCode")}
-          </p>
-          <h1 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mb-4">
-            {t("title")}
-          </h1>
-          <p className="text-xl md:text-2xl text-brand-gold font-semibold mb-6">
-            {t("subtitle")}
-          </p>
-          <p className="text-lg text-white/70 max-w-2xl mx-auto">
-            {t("description")}
-          </p>
-        </div>
-      </section>
-
-      {/* Helpful Links */}
-      <section className="py-20 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-brand-navy text-center mb-12">
-            {t("linksTitle")}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            {links.map((link) => (
+    <section className="bg-brand-navy py-10 text-white sm:py-16">
+      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <h1 className="font-display text-3xl font-bold leading-tight md:text-4xl">{t("title")}</h1>
+        <p className="mx-auto mt-3 max-w-2xl text-white/85">{t("description")}</p>
+        <a
+          href={`https://wa.me/35799478073?text=${whatsappText}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex min-h-[44px] items-center rounded-full bg-[#25D366] px-7 py-3 text-sm font-semibold text-brand-dark transition-colors hover:bg-[#20BD5A]"
+        >
+          <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" />
+          {t("whatsappButton")}
+        </a>
+        <ul className="mt-8 grid list-none grid-cols-1 gap-3 p-0 text-left sm:grid-cols-2">
+          {links.map((link) => (
+            <li key={link.href}>
               <Link
-                key={link.href}
                 href={link.href}
-                className="group flex items-start gap-4 p-6 rounded-2xl border border-brand-navy/10 hover:shadow-luxury hover:border-brand-gold/30 transition-all"
+                className="flex min-h-12 items-center justify-between rounded-xl border border-white/20 bg-white/5 px-4 py-3 font-semibold transition-colors hover:bg-white/10"
               >
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-gold/10 text-brand-gold flex-shrink-0 group-hover:bg-brand-gold group-hover:text-white transition-colors">
-                  <link.icon className="h-6 w-6" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-brand-navy group-hover:text-brand-gold transition-colors">
-                    {link.title}
-                  </h3>
-                  <p className="text-sm text-brand-navy/70 mt-1">
-                    {link.description}
-                  </p>
-                </div>
+                {link.title}
+                <ArrowRight className="h-4 w-4 flex-none text-brand-gold" aria-hidden="true" />
               </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WhatsApp CTA */}
-      <section className="py-16 bg-brand-light">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <MessageCircle className="h-10 w-10 text-[#25D366] mx-auto mb-4" />
-          <p className="text-lg md:text-xl font-semibold text-brand-navy mb-6">
-            {t("whatsappCta")}
-          </p>
-          <a
-            href={`https://wa.me/35799478073?text=${whatsappText}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center rounded-full bg-[#25D366] px-8 py-3.5 text-sm font-semibold text-brand-dark hover:bg-[#20BD5A] transition-colors"
-          >
-            {t("whatsappButton")}
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </a>
-        </div>
-      </section>
-    </>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

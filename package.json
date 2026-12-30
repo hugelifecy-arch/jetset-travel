@@ -55,6 +55,13 @@
     "typescript": "5.9.3"
   },
   "type": "module",
+  "browserslist": [
+    "chrome 94",
+    "edge 94",
+    "firefox 93",
+    "safari 15",
+    "ios_saf 15"
+  ],
   "overrides": {
     "@tailwindcss/typography": {
       "postcss-selector-parser": "6.1.6"
