@@ -361,7 +361,7 @@
       "q2": "Do you provide corporate invoicing?",
       "a2": "Yes. We provide detailed, finance-ready invoices aligned with corporate compliance requirements. Monthly statements and reporting are available for corporate accounts.",
       "q3": "What happens if there's a travel disruption?",
-      "a3": "Our 24/7 support team handles rebooking, rerouting, and real-time updates via WhatsApp. We manage the disruption so your team can focus on their work."
+      "a3": "We tell you first, suggest alternatives, and rebook or reroute once you agree. Our support team is available 24/7 on WhatsApp."
     },
     "payments": {
       "q1": "What payment methods do you accept?",
@@ -667,7 +667,7 @@
     "ratesTitle": "Rates Compared for You",
     "ratesDesc": "We compare rates across our booking systems and directly with hotels, and book the best available option for your dates, budget and travel policy.",
     "vettedTitle": "Hotels with Good Reviews",
-    "vettedDesc": "We try to recommend hotels that did well in our own reviews, in our booking systems and with past clients.",
+    "vettedDesc": "We try to recommend hotels with good reviews: our own, those in our booking systems and those of our past clients.",
     "supportTitle": "Full Support",
     "supportDesc": "Changes, cancellations, special requests, and complaints — we handle everything with the hotel on your behalf.",
     "destTitle": "Preferred Destinations",
@@ -726,7 +726,7 @@
     "corpProgramP1": "For your company's trips we book travel agent rates from our booking systems, at major chains and at independent hotels in your most-visited cities. When a trip needs it, we request corporate or consortium rates.",
     "corpProgramP2": "We manage room blocks, enforce travel policies, and provide consolidated reporting so your finance team has complete visibility of hotel spending.",
     "corpProgramCta": "Set Up Corporate Account",
-    "corpProgramFeature1Title": "Corporate Rates",
+    "corpProgramFeature1Title": "Hotel Rates",
     "corpProgramFeature1Desc": "Travel agent rates from our booking systems. We request corporate or consortium rates when needed.",
     "corpProgramFeature2Title": "Policy Compliance",
     "corpProgramFeature2Desc": "Bookings aligned with your company's hotel tier and budget policies.",
@@ -1117,7 +1117,7 @@
     "luxuryLink": "See full luxury services",
     "corporateTitle": "Corporate Travel",
     "corporateP1": "Managing travel for a business requires more than just bookings — it demands compliance, accountability, and cost control. Our corporate travel management service assigns a dedicated account manager to your organisation, sets up policy-compliant booking workflows, and delivers clean, VAT-ready invoicing that your finance team will appreciate.",
-    "corporateP2": "From executive travel and team trips to conference logistics and event travel, we handle everything through a single point of contact. As an IATA-accredited agent, we issue tickets directly for faster confirmations and instant rebooking with no third-party delays. Our Cyprus-based timezone provides convenient coverage for businesses operating across Europe, the Middle East, and Africa.",
+    "corporateP2": "From executive travel and team trips to conference logistics and event travel, we handle everything through a single point of contact. As an IATA-accredited agent, we issue tickets directly for faster confirmations and rebooking with no third-party delays. Our Cyprus-based timezone provides convenient coverage for businesses operating across Europe, the Middle East, and Africa.",
     "corporateCta": "Set Up Corporate Account",
     "corporateLink": "See full corporate services",
     "hotelsCyprusLink": "Hotel booking in Cyprus",

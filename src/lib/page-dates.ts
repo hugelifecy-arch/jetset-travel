@@ -38,8 +38,8 @@ export const PAGE_LAST_MODIFIED: Readonly<Record<string, LastModified>> = {
   "/schengen-cyprus-2026": "2026-12-17",
   "/labour-vfr-flights-cyprus": "2026-12-29",
   "/seasonal-staff-travel-cyprus": "2026-12-26",
-  "/paphos-travel-agency": "2026-12-29",
-  "/turisticheskoe-agentstvo-pafos": "2026-12-29",
+  "/paphos-travel-agency": "2026-12-30",
+  "/turisticheskoe-agentstvo-pafos": "2026-12-30",
   "/flight-tickets-cyprus": "2026-12-30",
   "/aviabilety-kipr": "2026-12-30",
   // Service landing pages (src/lib/landing-pages), added 12 Dec 2026.

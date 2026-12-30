@@ -140,7 +140,7 @@ describe("service promises, as confirmed by the owners in December 2026", () => 
   it("requests group rates for each trip instead of having them ready", () => {
     assert.deepEqual(
       places(
-        /(we|they|and) negotiate (group|directly)|negotiated (group |corporate )?rates|with special group fares|group rates and perks are often|групповых тарифах|согласованн\p{L}+ групповы|групповые скидки|позволяет получить специальные тарифы/giu,
+        /(we|they|and) negotiate (group|directly)|negotiated (group |corporate |hotel )?rates|negotiated on your behalf|preferred rates shared|преф\. тарифам|переговоры от вашего имени|включая корпоративные и групповые|без потери условий|with special group fares|group rates and perks are often|групповых тарифах|согласованн\p{L}+ групповы|групповые скидки|позволяет получить специальные тарифы/giu,
       ),
       [],
     );
@@ -163,6 +163,8 @@ describe("service promises, as confirmed by the owners in December 2026", () => 
         assert.match(text, /travel agent rates|агентски/iu);
         assert.match(text, /\brequest\b|запрос|запрашиваем/u);
       }
+      // The card about travel agent rates must not be headed "Corporate Rates".
+      assert.doesNotMatch(hotelPage.corpProgramFeature1Title, /corporate|корпоративн/iu);
     }
   });
 
@@ -178,11 +180,12 @@ describe("service promises, as confirmed by the owners in December 2026", () => 
   it("tells the client first and rebooks only with their agreement", () => {
     assert.deepEqual(
       places(
-        /before you(?:['’]re| are)? (even )?(know|aware)|before the queue forms|proactively rebook|begin rebooking immediately|до того, как вы узнаете|проактивно перебронир/giu,
+        /before you(?:['’]re| are)? (even )?(know|aware)|before the queue forms|proactively rebook|begin rebooking immediately|до того, как вы узнаете|проактивно перебронир|instant rebooking|мгновенного перебронирования|подтвердит новый маршрут до того|manage the disruption so your team|управляем ситуацией, чтобы/giu,
       ),
       [],
     );
     for (const text of [
+      EN.faq.corporate.a3,
       EN.corporatePage.faq3A,
       EN.servicesPage.flightsP2,
       EN.flightsCyprusPage.iata4Desc,
@@ -191,9 +194,11 @@ describe("service promises, as confirmed by the owners in December 2026", () => 
       assert.match(text, /tell you first[^.]*\byou agree/);
     }
     for (const text of [
+      RU.faq.corporate.a3,
       RU.corporatePage.faq3A,
       RU.servicesPage.flightsP2,
       RU.flightsCyprusPage.iata4Desc,
+      RU.flightsCyprusPage.faq5A,
     ]) {
       assert.match(text, /сначала сообщаем вам[^.]*с вашего согласия/u);
     }

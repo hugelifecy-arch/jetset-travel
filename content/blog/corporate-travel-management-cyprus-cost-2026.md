@@ -67,7 +67,6 @@ What you should expect at each level. The exact scope is agreed in the proposal.
 | 24/7 disruption support | Office hours | Included | Included with named contact |
 | VAT-ready invoicing | Standard | Consolidated monthly | Custom, by department |
 | Monthly reporting | On request | Standard | Custom dashboards |
-| Supplier negotiation (hotels, airlines) | No | Preferred rates shared | Negotiated on your behalf |
 | Expense integration | No | CSV export | Direct feed to your system |
 | SLA on response time | Best effort | 3 business hours | 30 minutes, 24/7 |
 

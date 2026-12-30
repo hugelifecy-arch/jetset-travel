@@ -506,7 +506,7 @@ PAGE: /en/hotel-reservations
   title: "Hotel Reservations Cyprus | Corporate & Leisure Rates — JetSet Travel"
   description: "Hotel reservations worldwide, with corporate rates on request. Luxury hotels, business hotels, resort bookings. Clean invoicing. JetSet Travel Paphos, Cyprus."
   og:title: "Hotel Reservations — JetSet Travel Cyprus"
-  og:description: "Negotiated hotel rates for corporate and leisure. Worldwide booking with compliant invoicing."
+  og:description: "Hotel bookings for corporate and leisure travel, with corporate rates on request. Compliant invoicing."
 
 PAGE: /en/visa-services
   title: "Visa Services Cyprus | Schengen, UK, US Visa Help — JetSet Travel Paphos"
