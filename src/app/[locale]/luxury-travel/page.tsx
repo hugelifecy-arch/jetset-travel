@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { buildPageMetadata, REVIEW_AGGREGATE } from "@/lib/seo";
+import { buildPageMetadata, reviewAggregateFor } from "@/lib/seo";
 import { pageLastModified } from "@/lib/page-dates";
 import Image from "next/image";
 import Link from "next/link";
@@ -440,10 +440,7 @@ export default async function LuxuryTravelPage({
             ))}
           </div>
           <p className="mt-4 font-display text-2xl md:text-3xl">
-            {tReviews("aggregateLine", {
-              rating: REVIEW_AGGREGATE.ratingValue,
-              count: REVIEW_AGGREGATE.reviewCount,
-            })}
+            {tReviews("aggregateLine", reviewAggregateFor(locale))}
           </p>
           <a
             href="https://www.google.com/search?q=JetSet+Travel+Agency+-+Paphos#lrd=0x14e706ec2d62587f:0x4161901d9b64e1b4,1"
@@ -453,6 +450,9 @@ export default async function LuxuryTravelPage({
           >
             {tReviews("viewAllReviews")}
           </a>
+          <p className="mx-auto mt-6 max-w-2xl text-sm text-white/70">
+            {tReviews("notice")}
+          </p>
         </div>
       </section>
 

@@ -24,7 +24,7 @@ export const corporateLimassol: LandingPageDef = {
       heroLabel: "For Limassol companies",
       heroTitle: "Corporate Travel Management for Limassol Companies",
       heroSubtitle:
-        "Shipping, fintech, technology and professional services firms in Limassol send people around the world every week. JetSet Travel books and manages those trips, with VAT-compliant invoices, monthly spend reports and 24/7 support.",
+        "JetSet Travel books and manages business trips for companies in Limassol: flights, hotels and visa help, with VAT-compliant invoices, monthly spend reports and 24/7 support.",
       summary:
         "JetSet Travel is an IATA-accredited travel agency in Cyprus that manages business travel for companies based in Limassol. Limassol has no airport of its own, so every trip starts at Larnaca or Paphos; we compare both for each journey, book flights and hotels under your travel policy, help with visas, and send VAT-compliant invoices and monthly spend reports. We work with Limassol clients by phone, email and WhatsApp from our office in Paphos.",
       servicesTitle: "What Limassol companies use us for",
@@ -105,7 +105,7 @@ export const corporateLimassol: LandingPageDef = {
       heroLabel: "Для компаний Лимассола",
       heroTitle: "Корпоративные поездки для компаний Лимассола",
       heroSubtitle:
-        "Судоходные, финтех- и ИТ-компании и консалтинговые фирмы Лимассола каждую неделю отправляют сотрудников по всему миру. JetSet Travel бронирует и ведёт эти поездки: корректные счета с НДС, ежемесячные отчёты о расходах и поддержка 24/7.",
+        "JetSet Travel организует командировки для компаний Лимассола: перелёты, отели и помощь с визами, корректные счета с НДС, ежемесячные отчёты о расходах и поддержка 24/7.",
       summary:
         "JetSet Travel — агентство с аккредитацией IATA на Кипре, которое ведёт командировки компаний из Лимассола. Своего аэропорта у Лимассола нет, поэтому каждая поездка начинается в Ларнаке или Пафосе: мы сравниваем оба варианта, бронируем перелёты и отели по вашей тревел-политике, помогаем с визами, выставляем корректные счета с НДС и готовим ежемесячные отчёты. С клиентами из Лимассола работаем по телефону, почте и WhatsApp из офиса в Пафосе.",
       servicesTitle: "С чем к нам обращаются компании Лимассола",

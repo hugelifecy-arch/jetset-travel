@@ -86,7 +86,7 @@ const STATIC_PAGE_METADATA = [
     page: "/en (homepage)",
     title: "Cyprus Travel Agency in Paphos | IATA-Accredited | JetSet",
     description:
-      "IATA-accredited Cyprus travel agency in Paphos since 2006 (Licence 7775): corporate travel, luxury holidays, flights and visas. Free quote, 24/7 WhatsApp.",
+      "Cyprus travel agency in Paphos, founded in 2006. IATA-accredited, Tourism Licence 7775. Corporate travel, luxury holidays, flights and visas. Free quote.",
   },
   {
     page: "/ru (homepage)",

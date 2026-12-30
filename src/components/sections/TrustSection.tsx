@@ -10,7 +10,7 @@ export default function TrustSection() {
     { valueKey: "statClientsValue", labelKey: "statClients" },
     { valueKey: "statExperienceValue", labelKey: "statExperience" },
     { valueKey: "statSupportValue", labelKey: "statSupport" },
-    { valueKey: "statSatisfactionValue", labelKey: "statSatisfaction", contextKey: "statSatisfactionContext" },
+    { valueKey: "statCompaniesValue", labelKey: "statCompanies" },
   ] as const;
 
   return (
@@ -45,10 +45,8 @@ export default function TrustSection() {
           <div
             className="reveal-right grid grid-cols-2 gap-4 sm:gap-6"
           >
-            {/* Below 360px: slimmer sides and a smaller label, so the Russian
-                "Удовлетворённость" stays inside its card. Up to 393px the word is
-                still wider than its column: flex justify-center keeps it centred,
-                text-center alone would let it stick out on the right only. */}
+            {/* Below 360px: slimmer sides and a smaller label, so the longest
+                Russian word, "Корпоративных", stays inside its card. */}
             {stats.map((stat) => (
               <div
                 key={stat.labelKey}
@@ -60,11 +58,6 @@ export default function TrustSection() {
                 <p className="mt-2 flex justify-center text-sm max-[360px]:text-xs font-medium text-brand-navy/70">
                   {t(stat.labelKey)}
                 </p>
-                {"contextKey" in stat && stat.contextKey && (
-                  <p className="mt-1 text-xs text-brand-navy/70">
-                    {t(stat.contextKey)}
-                  </p>
-                )}
               </div>
             ))}
           </div>

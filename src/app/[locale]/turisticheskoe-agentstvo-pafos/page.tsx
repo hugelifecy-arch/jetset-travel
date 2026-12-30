@@ -40,7 +40,7 @@ export async function generateMetadata({
       routePath: "/paphos-travel-agency",
       title: "Travel Agency in Paphos, Cyprus | JetSet Travel — IATA Accredited Agent",
       description:
-        "Looking for a trusted travel agency in Paphos? JetSet Travel is IATA accredited with 20+ years experience. Corporate travel, flights, hotels, visa services. Visit us at 26A Agapinoros.",
+        "Travel agency in Paphos, founded in 2006 and IATA-accredited. Corporate travel, flights, hotels and visa services. Visit us at 26A Agapinoros Street.",
       keywords: ["travel agent Paphos Cyprus", "best travel agency in Paphos", "IATA travel agent Paphos", "travel agency Paphos Cyprus", "corporate travel agency Paphos"],
       languagePaths: crossLocalePaths,
     });
@@ -335,7 +335,7 @@ export default async function TuristicheskoeAgentstvoPafosPage({
       <ServiceSchema
         locale={locale}
         name="Турагентство в Пафосе, Кипр — JetSet Travel"
-        description="Аккредитованное IATA турагентство в Пафосе, Кипр с более чем 20-летним опытом. Корпоративные поездки, авиабилеты, бронирование отелей, визовые услуги и круизы. Ул. Агапинорос, 26А, 8049 Пафос."
+        description="Турагентство в Пафосе, Кипр: основано в 2006 году, имеет аккредитацию IATA. Корпоративные поездки, авиабилеты, бронирование отелей, визовые услуги и круизы. Ул. Агапинорос, 26А, 8049 Пафос."
         url="https://www.jetset-travel.com/ru/turisticheskoe-agentstvo-pafos"
         serviceType="Travel Agency Services"
         dateModified={pageLastModified("/turisticheskoe-agentstvo-pafos", locale)}
