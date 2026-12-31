@@ -147,6 +147,41 @@ try {
   await check(server, "quote", payload("quote", { route: "LCA-DXB-BKK-SGN-HKG" }), 200);
   assert.deepEqual(officeMails().map((mail) => /possible spam|Spam check/.test(mail.subject + mail.html)), [false, false]);
   checks++;
+  // A long trip arrives whole, line by line, with the contact person and no mark.
+  writeFileSync(recordFile, "");
+  const itinerary = Array.from({ length: 24 }, (_, i) => `${i + 1}. LCA–LHR ${i + 1} Mar, A3 612 14:30, ночёвка в Лондоне`).join("\n");
+  const passports = "Two EU passports, one US passport. Business class. Budget €20,000 for all.\n".repeat(60).trim();
+  await check(server, "quote", payload("quote", {
+    type: "corporate", companyName: "Example Shipping Ltd", travellers: "3", travelDates: "1–24 March 2027",
+    destinations: itinerary, invoiceRequired: true, notes: passports,
+  }), 200);
+  const [trip] = officeMails();
+  assert.ok(trip?.html.includes(`>${itinerary}</td>`) && trip.html.includes(`>${passports}</td>`), "part of a long trip is missing");
+  assert.match(trip.html, /Contact Person<\/td><td [^>]*>Smoke Example</);
+  assert.doesNotMatch(trip.subject + trip.html, /possible spam|Spam check/);
+  checks++;
+  // The office reads whether a budget is for one person or for everybody.
+  for (const [route, action, extras, row] of [
+    ["quote", "quote", { type: "luxury", tripTypes: ["villa"], destinations: "Santorini", dates: "June 2027", groupSize: "8 adults", budget: "5k-10k" }, "Budget (whole group)"],
+    ["cruise-enquiry", "cruise_enquiry", { adults: "2-3", budget: "5k-10k" }, "Budget (per person)"],
+    ["contact", "contact", { budget: "5k-10k" }, "Budget (per traveller)"],
+  ]) {
+    writeFileSync(recordFile, "");
+    await check(server, route, payload(action, extras), 200);
+    assert.ok(officeMails()[0]?.html.includes(row), `${route}: ${row} missing`);
+    if (extras.adults) assert.match(officeMails()[0].html, /Adults<\/td><td [^>]*>2-3</);
+    checks++;
+  }
+  // A form that was sent before the page was ready.
+  for (const [lang, title] of [["en", "Your enquiry has not been sent"], ["ru", "Ваш запрос не отправлен"]]) {
+    const early = await fetch(`${server.origin}/api/form-not-sent?lang=${lang}`, {
+      method: "POST", body: new URLSearchParams({ name: "Smoke Example", message: "Paphos to Boston" }),
+    });
+    assert.equal(early.status, 503);
+    const page = await early.text();
+    assert.ok(page.includes(title) && !page.includes("Smoke Example"));
+    checks++;
+  }
   // A passing fault of the email service: three tries, one office email.
   writeFileSync(recordFile, "");
   await check(server, "contact", payload("contact", { name: "Passing Fault" }), 200);
@@ -161,10 +196,12 @@ try {
   assert.ok(await acknowledgement(slow.email), "automatic reply missing");
   checks++;
   // The automatic reply repeats a name, never a link or a company name.
+  const companyTrip = { type: "corporate", companyName: "Example Shipping Ltd", travellers: "4", travelDates: "March", destinations: "London", invoiceRequired: false };
   for (const [body, greeting] of [
     [payload("contact", { name: "Anna Example" }), ">Thank you, Anna Example!<"],
     [payload("contact", { name: "refund.example/claim" }), ">Thank you!<"],
-    [payload("quote", { type: "corporate", companyName: "Example Shipping Ltd", travellers: "4", travelDates: "March", destinations: "London", invoiceRequired: false }), ">Thank you!<"],
+    [payload("quote", { ...companyTrip, name: "Anna Example" }), ">Thank you, Anna Example!<"],
+    [payload("quote", { ...companyTrip, name: "" }), ">Thank you!<"],
   ]) {
     await check(server, body.type ? "quote" : "contact", body, 200);
     const mail = await acknowledgement(body.email);

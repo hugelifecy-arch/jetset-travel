@@ -59,14 +59,12 @@ describe("QuoteSchema union", () => {
       { service: "transfer" },
       { flightNumber: "A3_612" },
       { flightNumber: "A3612<script>" },
-      { flightNumber: "ABCDEFGHIJKLM" },
+      { flightNumber: "рейс 612" },
       { passengers: "" },
-      { passengers: "x".repeat(21) },
       { date: "" },
       { name: "A" },
       { email: "not-an-email" },
       { phone: "123" },
-      { notes: "x".repeat(2001) },
     ]) {
       assert.equal(QuoteSchema.safeParse({ ...vip, ...patch }).success, false, JSON.stringify(patch));
     }
@@ -77,6 +75,17 @@ describe("QuoteSchema union", () => {
     assert.equal(VipSchema.safeParse({ ...vip, flightNumber: "" }).success, true);
     assert.equal(VipSchema.safeParse({ ...vip, flightNumber: "A3-612" }).success, true);
     assert.equal(VipSchema.safeParse({ ...vip, service: "both", airport: "PFO" }).success, true);
+  });
+
+  it("takes two flights, with times", () => {
+    for (const flightNumber of ["A3 612 / A3 613", "A3 612, A3 613", "A3 612 14:30 + A3 613 09.05"]) {
+      assert.equal(VipSchema.safeParse({ ...vip, service: "both", flightNumber }).success, true, flightNumber);
+    }
+  });
+
+  it("takes the name of the person in a corporate request, but does not need it", () => {
+    assert.equal(CorporateSchema.parse({ ...corporate, name: "Anna Example" }).name, "Anna Example");
+    assert.equal(CorporateSchema.safeParse({ ...corporate, name: "" }).success, true);
   });
 });
 

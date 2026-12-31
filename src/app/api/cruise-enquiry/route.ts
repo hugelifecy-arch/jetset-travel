@@ -1,4 +1,5 @@
-import { z } from "zod";
+import type { z } from "zod";
+import { cruiseSchema } from "@/lib/cruise-schema";
 import { readJsonObject } from "@/lib/json-body";
 import { deliverEnquiry } from "@/lib/email/deliver-enquiry";
 import { emailRow, notificationEmail, emailLocale } from "@/lib/email/templates";
@@ -8,30 +9,7 @@ import { fail, rateLimitGuard, stripMetaFields } from "@/lib/api-response";
 
 export const runtime = "nodejs";
 
-/* ------------------------------------------------------------------ */
-/*  Schema                                                             */
-/* ------------------------------------------------------------------ */
-
-/* Max lengths mirror the quote route's caps so an oversized payload can't
-   be relayed into a multi-megabyte staff email. */
-const cruiseEnquirySchema = z.object({
-  name: z.string().min(2).max(80),
-  email: z.string().email().max(120),
-  phone: z.string().max(30).optional(),
-  country: z.string().max(80).optional(),
-  destination: z.string().max(120).optional(),
-  cruiseLine: z.string().max(120).optional(),
-  dates: z.string().max(200).optional(),
-  duration: z.string().max(50).optional(),
-  adults: z.string().max(20).optional(),
-  children: z.string().max(20).optional(),
-  cabin: z.string().max(80).optional(),
-  budget: z.string().max(50).optional(),
-  occasion: z.string().max(120).optional(),
-  requirements: z.string().max(2000).optional(),
-});
-
-function buildNotification(data: z.infer<typeof cruiseEnquirySchema>, attribution: unknown, doubts: SpamDoubt[]): string {
+function buildNotification(data: z.infer<typeof cruiseSchema>, attribution: unknown, doubts: SpamDoubt[]): string {
   const rows = [
     ["Name", data.name],
     ["Email", data.email],
@@ -44,7 +22,7 @@ function buildNotification(data: z.infer<typeof cruiseEnquirySchema>, attributio
     data.adults ? ["Adults", data.adults] : null,
     data.children ? ["Children", data.children] : null,
     data.cabin ? ["Cabin Preference", data.cabin] : null,
-    data.budget ? ["Budget", data.budget] : null,
+    data.budget ? ["Budget (per person)", data.budget] : null,
     data.occasion ? ["Special Occasion", data.occasion] : null,
     data.requirements ? ["Requirements", data.requirements] : null,
   ].filter(Boolean) as [string, string][];
@@ -80,7 +58,7 @@ export async function POST(request: Request) {
     return fail("Submission rejected.", 400);
   }
 
-  const result = cruiseEnquirySchema.safeParse(stripMetaFields(body));
+  const result = cruiseSchema.safeParse(stripMetaFields(body));
   if (!result.success) {
     return fail("Validation failed.", 400);
   }

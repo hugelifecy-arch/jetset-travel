@@ -342,6 +342,15 @@ html[data-old-browser] [aria-hidden="true"]:not(svg, svg *) {
   }
 }
 
+/* Safari on iPhone zooms into the page at a box with text under 16 px and stays there. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: max(1rem, 16px);
+  }
+}
+
 /* Only when a visitor has enlarged the text a lot on a phone (from about 140 %). */
 @media (max-width: 16rem) {
   body {
@@ -368,6 +377,10 @@ html[data-old-browser] [aria-hidden="true"]:not(svg, svg *) {
   main :is(a, button).rounded-full:not([role="switch"]) {
     padding-inline: 0.125rem;
     text-align: center;
+  }
+
+  [data-track-region="form_error"] {
+    padding-inline: 0.25rem;
   }
 
   main form .grid-cols-2 {

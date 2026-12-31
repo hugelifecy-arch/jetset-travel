@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslations } from "next-intl";
 import type { CTALeadFormValues } from "@/components/forms/schemas";
@@ -8,7 +8,9 @@ import { createLazyResolver } from "@/components/forms/lazyResolver";
 import { useFormMessages } from "@/components/forms/useFormMessages";
 import { Input, Textarea } from "@/components/ui/Input";
 import { cn } from "@/lib/utils/cn";
+import { FieldError, fieldAria } from "@/components/forms/FieldError";
 import HoneypotField from "@/components/forms/HoneypotField";
+import SubmitError from "@/components/forms/SubmitError";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import FormTrustElements from "@/components/forms/FormTrustElements";
 import {
@@ -17,6 +19,8 @@ import {
   trackFormSuccess,
 } from "@/lib/analytics/gtag";
 import { enquiryAttribution } from "@/lib/attribution";
+import { focusAndReveal, revealFirstInvalid } from "@/lib/focus-reveal";
+import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 
 export default function CTALeadForm() {
@@ -24,9 +28,14 @@ export default function CTALeadForm() {
   const t = useTranslations("cta");
   const tCommon = useTranslations("common");
   const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [failure, setFailure] = useState<SendFailure | null>(null);
   const formLoadedAt = useRef(Date.now());
   const honeypotRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const sentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (submitted) focusAndReveal(sentRef.current);
+  }, [submitted]);
 
   const formMessages = useFormMessages();
   // zod is fetched on first focus/submit, not with the page.
@@ -47,44 +56,44 @@ export default function CTALeadForm() {
     formState: { errors, isSubmitting },
   } = useForm<CTALeadFormValues>({
     resolver: validation.resolver,
+    shouldFocusError: false,
   });
 
   const onSubmit = async (data: CTALeadFormValues) => {
-    setSubmitError(null);
+    setFailure(null);
     trackFormSubmit("cta_lead_form");
-    try {
-      const recaptchaToken = await getRecaptchaToken("contact");
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...data,
-          website: honeypotRef.current?.value || "",
-          _formLoadedAt: formLoadedAt.current,
-          _formSentAt: Date.now(),
-          _recaptchaToken: recaptchaToken,
-          locale: document.documentElement.lang,
-          _attribution: enquiryAttribution(),
-        }),
-      });
-      if (!res.ok) throw new Error();
-      trackFormSuccess("cta_lead_form", {
-        travel_type: data.travelType,
-        travelers: data.travelers,
-        urgency: data.urgency,
-        budget: data.budget,
-      });
-      setSubmitted(true);
-      reset();
-    } catch {
-      trackFormError("cta_lead_form", "network_or_server");
-      setSubmitError(t("error"));
+    const recaptchaToken = await getRecaptchaToken("contact");
+    const problem = await postEnquiry("/api/contact", {
+      ...data,
+      website: honeypotRef.current?.value || "",
+      _formLoadedAt: formLoadedAt.current,
+      _recaptchaToken: recaptchaToken,
+      locale: document.documentElement.lang,
+      _attribution: enquiryAttribution(),
+    });
+    if (problem) {
+      trackFormError("cta_lead_form", problem);
+      setFailure(problem);
+      return;
     }
+    trackFormSuccess("cta_lead_form", {
+      travel_type: data.travelType,
+      travelers: data.travelers,
+      urgency: data.urgency,
+      budget: data.budget,
+    });
+    setSubmitted(true);
+    reset();
   };
 
   if (submitted) {
     return (
-      <div className="mx-auto max-w-3xl rounded-2xl bg-white/10 px-8 py-12 text-center backdrop-blur-sm">
+      <div
+        ref={sentRef}
+        role="status"
+        tabIndex={-1}
+        className="mx-auto max-w-3xl rounded-2xl bg-white/10 px-8 py-12 text-center outline-none backdrop-blur-sm"
+      >
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-500/20">
           <svg
             className="h-8 w-8 text-green-400"
@@ -110,13 +119,15 @@ export default function CTALeadForm() {
 
   // Visible labels for every field; placeholders are only hints.
   const labelClass = "block text-sm font-medium text-white/90";
+  const errorClass = "text-sm text-red-300";
 
   const selectClass =
     "w-full rounded-xl border border-white/20 bg-white px-4 py-3 text-sm text-brand-navy outline-none transition-colors focus:border-brand-gold focus:ring-1 focus:ring-brand-gold";
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      ref={formRef}
+      onSubmit={handleSubmit(onSubmit, (invalid) => revealFirstInvalid(formRef.current, invalid))}
       onFocus={() => {
         markEnquiryStart();
         validation.preload();
@@ -140,7 +151,7 @@ export default function CTALeadForm() {
             aria-describedby={errors.name ? "cta-name-error" : undefined}
           />
           {errors.name && (
-            <span id="cta-name-error" role="alert" className="text-sm text-red-400">{errors.name.message}</span>
+            <span id="cta-name-error" role="alert" className="text-sm text-red-300">{errors.name.message}</span>
           )}
         </div>
 
@@ -159,7 +170,7 @@ export default function CTALeadForm() {
             aria-describedby={errors.email ? "cta-email-error" : undefined}
           />
           {errors.email && (
-            <span id="cta-email-error" role="alert" className="text-sm text-red-400">
+            <span id="cta-email-error" role="alert" className="text-sm text-red-300">
               {errors.email.message}
             </span>
           )}
@@ -174,10 +185,12 @@ export default function CTALeadForm() {
             id="cta-phone"
             type="tel"
             {...register("phone")}
+            {...fieldAria("cta-phone", errors.phone)}
             autoComplete="tel"
             placeholder={t("phonePlaceholder")}
             className={inputClass}
           />
+          <FieldError id="cta-phone" error={errors.phone} className={errorClass} />
         </div>
 
         {/* Travel Type */}
@@ -265,9 +278,11 @@ export default function CTALeadForm() {
           <Input
             id="cta-dates"
             {...register("dates")}
+            {...fieldAria("cta-dates", errors.dates)}
             placeholder={t("datesPlaceholder")}
             className={inputClass}
           />
+          <FieldError id="cta-dates" error={errors.dates} className={errorClass} />
         </div>
 
         {/* Message */}
@@ -278,10 +293,12 @@ export default function CTALeadForm() {
           <Textarea
             id="cta-message"
             {...register("message")}
+            {...fieldAria("cta-message", errors.message)}
             rows={3}
             placeholder={t("messagePlaceholder")}
             className={inputClass}
           />
+          <FieldError id="cta-message" error={errors.message} className={errorClass} />
         </div>
       </div>
 
@@ -292,9 +309,9 @@ export default function CTALeadForm() {
         <span className="text-white/60">{t("slaDetail")}</span>
       </p>
 
-      {submitError && (
-        <p className="mt-4 text-left text-sm text-red-400">{submitError}</p>
-      )}
+      <div className="mt-4 empty:hidden">
+        <SubmitError failure={failure} form={formRef} onDark />
+      </div>
 
       <button
         type="submit"

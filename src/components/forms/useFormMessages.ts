@@ -11,6 +11,7 @@ export function useFormMessages(): FormMessages {
     () => ({
       required: t("required"),
       invalidEmail: t("invalidEmail"),
+      tooLong: (max) => t("tooLong", { max }),
     }),
     [t],
   );

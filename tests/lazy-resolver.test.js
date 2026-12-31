@@ -2,7 +2,7 @@
  * createLazyResolver keeps zod out of the first page load: the validation
  * module is fetched on first focus (preload) or first validation, once.
  */
-import { describe, it } from "node:test";
+import { describe, it, mock } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -63,6 +63,16 @@ describe("createLazyResolver", () => {
     const second = await resolver({ name: "" }, undefined, {});
     assert.deepEqual(second.errors, { name: { type: "too_small" } });
     assert.equal(attempts, 2);
+  });
+
+  // Otherwise the form would say "Submitting..." for ever.
+  it("lets the submission through if the code never arrives", async () => {
+    mock.timers.enable({ apis: ["setTimeout"] });
+    const { resolver } = createLazyResolver(() => new Promise(() => {}));
+    const result = resolver({ name: "Maria" }, undefined, {});
+    mock.timers.tick(8_000);
+    assert.deepEqual(await result, { values: { name: "Maria" }, errors: {} });
+    mock.timers.reset();
   });
 
   it("a failed preload is swallowed and the next use retries", async () => {

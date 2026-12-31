@@ -1,11 +1,18 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import { useLocale } from "next-intl";
+import { FieldError, fieldAria } from "@/components/forms/FieldError";
 import HoneypotField from "@/components/forms/HoneypotField";
+import SubmitError from "@/components/forms/SubmitError";
+import { useFormMessages } from "@/components/forms/useFormMessages";
+import { useKeepTicked } from "@/components/forms/useKeepTicked";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { trackFormError, trackFormSuccess } from "@/lib/analytics/gtag";
 import { enquiryAttribution } from "@/lib/attribution";
+import { focusAndReveal, revealFirstInvalid } from "@/lib/focus-reveal";
+import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 import { createLazyResolver } from "@/components/forms/lazyResolver";
 import type { PrivateFormData } from "./validation";
@@ -16,7 +23,7 @@ import type { PrivateFormData } from "./validation";
  * preferred contact method, message (optional). Per the page spec there is
  * no budget field, no travel-date field and no trip-type dropdown.
  *
- * All strings arrive as props from the server page so this client
+ * The page's own texts arrive as props from the server so this client
  * component ships no extra message namespace in the RSC payload.
  */
 
@@ -34,14 +41,12 @@ export interface PrivateFormLabels {
   submit: string;
   submitting: string;
   success: string;
-  error: string;
-  required: string;
-  invalidEmail: string;
   invalidPhone: string;
 }
 
 const inputClass =
   "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white outline-none transition-colors focus:border-brand-gold focus:ring-1 focus:ring-brand-gold";
+const errorClass = "mt-1.5 text-sm text-red-400";
 
 export default function PrivateIntroductionForm({
   labels,
@@ -49,63 +54,73 @@ export default function PrivateIntroductionForm({
   labels: PrivateFormLabels;
 }) {
   const markEnquiryStart = useEnquiryStart("private_enquiry");
+  const locale = useLocale();
   const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [failure, setFailure] = useState<SendFailure | null>(null);
   const formLoadedAt = useRef(Date.now());
   const honeypotRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const sentRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (submitted) focusAndReveal(sentRef.current);
+  }, [submitted]);
 
+  const formMessages = useFormMessages();
   // zod (in ./validation) is fetched on first focus/submit, not with the page.
   const validation = useMemo(
     () =>
       createLazyResolver<PrivateFormData>(() =>
-        import("./validation").then((m) => m.privateEnquiryResolver(labels)),
+        import("./validation").then((m) =>
+          m.privateEnquiryResolver({ ...formMessages, invalidPhone: labels.invalidPhone }),
+        ),
       ),
-    [labels],
+    [formMessages, labels.invalidPhone],
   );
 
   const {
     register,
     handleSubmit,
+    setValue,
+    trigger,
     control,
     formState: { errors, isSubmitting },
   } = useForm<PrivateFormData>({
     resolver: validation.resolver,
+    shouldFocusError: false,
   });
+  const formId = useId();
+  useKeepTicked(formId, ["contactMethod"], setValue as (name: "contactMethod", value: string) => void);
 
   const method = useWatch({ control, name: "contactMethod" });
   const needsPhone = method === "phone" || method === "whatsapp";
 
   const onSubmit = async (data: PrivateFormData) => {
-    setSubmitError(null);
-    try {
-      const recaptchaToken = await getRecaptchaToken("private_enquiry");
-      const res = await fetch("/api/private-enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...data,
-          website: honeypotRef.current?.value || "",
-          _formLoadedAt: formLoadedAt.current,
-          _formSentAt: Date.now(),
-          _recaptchaToken: recaptchaToken,
-          locale: document.documentElement.lang,
-          _attribution: enquiryAttribution(),
-        }),
-      });
-      if (!res.ok) throw new Error("Failed to send enquiry");
-      trackFormSuccess("private_enquiry");
-      setSubmitted(true);
-    } catch {
-      trackFormError("private_enquiry", "network_or_server");
-      setSubmitError(labels.error);
+    setFailure(null);
+    const recaptchaToken = await getRecaptchaToken("private_enquiry");
+    const problem = await postEnquiry("/api/private-enquiry", {
+      ...data,
+      website: honeypotRef.current?.value || "",
+      _formLoadedAt: formLoadedAt.current,
+      _recaptchaToken: recaptchaToken,
+      locale: document.documentElement.lang,
+      _attribution: enquiryAttribution(),
+    });
+    if (problem) {
+      trackFormError("private_enquiry", problem);
+      setFailure(problem);
+      return;
     }
+    trackFormSuccess("private_enquiry");
+    setSubmitted(true);
   };
 
   if (submitted) {
     return (
       <p
+        ref={sentRef}
         role="status"
-        className="max-w-xl text-lg leading-relaxed text-white/80"
+        tabIndex={-1}
+        className="max-w-xl text-lg leading-relaxed text-white/80 outline-none"
       >
         {labels.success}
       </p>
@@ -120,11 +135,16 @@ export default function PrivateIntroductionForm({
 
   return (
     <form
+      ref={formRef}
+      id={formId}
+      // Used only until the page's scripts have loaded.
+      method="post"
+      action={`/api/form-not-sent?lang=${locale}`}
       onFocus={() => {
         markEnquiryStart();
         validation.preload();
       }}
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit(onSubmit, (invalid) => revealFirstInvalid(formRef.current, invalid))}
       className="space-y-6"
       noValidate
     >
@@ -172,8 +192,10 @@ export default function PrivateIntroductionForm({
           type="text"
           autoComplete="organization"
           {...register("organisation")}
+          {...fieldAria("private-organisation", errors.organisation)}
           className={inputClass}
         />
+        <FieldError id="private-organisation" error={errors.organisation} className={errorClass} />
       </div>
 
       <div>
@@ -240,7 +262,12 @@ export default function PrivateIntroductionForm({
                 aria-describedby={
                   errors.contactMethod ? "private-method-error" : undefined
                 }
-                {...register("contactMethod")}
+                {...register("contactMethod", {
+                  // With another choice the phone may no longer be needed.
+                  onChange: () => {
+                    if (errors.phone) void trigger("phone");
+                  },
+                })}
                 className="h-4 w-4 accent-brand-gold focus:ring-brand-gold"
               />
               <span className="text-sm text-white/80">{method.label}</span>
@@ -272,15 +299,13 @@ export default function PrivateIntroductionForm({
           id="private-message"
           rows={4}
           {...register("message")}
-          className={`${inputClass} resize-none`}
+          {...fieldAria("private-message", errors.message)}
+          className={inputClass}
         />
+        <FieldError id="private-message" error={errors.message} className={errorClass} />
       </div>
 
-      {submitError && (
-        <p role="alert" className="text-sm text-red-400">
-          {submitError}
-        </p>
-      )}
+      <SubmitError failure={failure} form={formRef} onDark />
 
       <button
         type="submit"

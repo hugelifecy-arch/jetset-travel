@@ -10,6 +10,7 @@ import { resolveAlternateUrls } from "@/lib/i18n-route-resolver";
 import { useCookieBannerOffset } from "@/hooks/useCookieBannerOffset";
 import { MOBILE_MENU_EVENT } from "@/hooks/useMobileMenuOpen";
 import { trackLanguageSwitch } from "@/lib/analytics/gtag";
+import { QUOTE_BUTTON } from "@/lib/quote-constants";
 
 /** Service sub-links for the "Services" dropdown. Flights has a different
     slug per locale (see LOCALE_ALTERNATES in lib/canonical.ts). FAQ stays
@@ -88,6 +89,15 @@ export default function HeaderClient() {
   // becomes the page's own primary action instead of "Get a Quote".
   const onPrivatePage = pathname.endsWith("/private");
   const ctaHref = onPrivatePage ? "#introduction" : `/${locale}/quote`;
+  // On the quote page itself the button only leads to the top: a new address
+  // (without ?type=) would empty a form that is being filled in. After sending
+  // the page starts a new enquiry (see QuoteContent).
+  const stayOnQuotePage = (event: { preventDefault: () => void }) => {
+    if (pathname !== ctaHref) return;
+    event.preventDefault();
+    window.scrollTo({ top: 0 });
+    window.dispatchEvent(new Event(QUOTE_BUTTON));
+  };
   const ctaLabel = onPrivatePage ? t("requestIntroduction") : t("getQuote");
 
   // Close mobile menu on route change (adjust state during render)
@@ -368,6 +378,7 @@ export default function HeaderClient() {
 
             <Link
               href={ctaHref}
+              onNavigate={stayOnQuotePage}
               className="rounded-full bg-brand-gold px-5 py-2 text-sm font-semibold text-brand-navy hover:bg-brand-gold/90 transition-colors"
               onClick={() => setMobileOpen(false)}
             >
@@ -518,6 +529,7 @@ export default function HeaderClient() {
 
               <Link
                 href={ctaHref}
+                onNavigate={stayOnQuotePage}
                 className="rounded-full bg-brand-gold px-5 py-2.5 text-sm font-semibold text-brand-navy min-h-[44px] flex items-center"
                 onClick={() => setMobileOpen(false)}
               >

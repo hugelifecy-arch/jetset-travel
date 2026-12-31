@@ -1,7 +1,8 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, type Ref } from "react";
+import { useEffect, useMemo, useRef, useState, type Ref } from "react";
+import { flushSync } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import {
   Building2,
@@ -14,17 +15,22 @@ import {
 } from "lucide-react";
 import CorporateForm from "./CorporateForm";
 import LuxuryForm from "./LuxuryForm";
+import NoScriptContact from "@/components/forms/NoScriptContact";
 import VipAirportForm from "@/components/forms/VipAirportForm";
 import FormTrustElements from "@/components/forms/FormTrustElements";
 import type { QuoteTFunction } from "./shared";
-import { focusAndReveal } from "@/lib/focus-reveal";
+import { createViewHistory, type QuoteBranch, type QuoteView, type ViewHistory } from "./view-history";
+import { focusAndReveal, revealView } from "@/lib/focus-reveal";
+import { QUOTE_BUTTON } from "@/lib/quote-constants";
 
 function SuccessScreen({
   t,
   headingRef,
+  onAnother,
 }: {
   t: QuoteTFunction;
   headingRef: Ref<HTMLHeadingElement>;
+  onAnother?: () => void;
 }) {
   const locale = useLocale();
   const whatsAppText =
@@ -51,11 +57,16 @@ function SuccessScreen({
         <MessageCircle className="h-5 w-5" />
         {t("successWhatsApp")}
       </a>
+      <button
+        type="button"
+        onClick={onAnother}
+        className="mt-6 min-h-[44px] text-sm font-semibold text-brand-navy underline underline-offset-4 hover:text-brand-gold-ink transition-colors"
+      >
+        {t("sendAnother")}
+      </button>
     </div>
   );
 }
-
-type QuoteBranch = "corporate" | "luxury" | "vip" | null;
 
 const BRANCHES: ReadonlyArray<{
   id: Exclude<QuoteBranch, null>;
@@ -69,39 +80,110 @@ const BRANCHES: ReadonlyArray<{
   { id: "vip", Icon: PlaneLanding, title: "vipTitle", desc: "vipDesc", enquiry: "vipEnquiry" },
 ];
 
+/** The three trip types to choose from. */
+const CHOICE: QuoteView = { branch: null, step: 0 };
+
 export default function QuoteContent() {
   const type = useSearchParams().get("type");
   const initialBranch = type === "corporate" || type === "luxury" || type === "vip" ? type : null;
-  return <QuoteFlow key={initialBranch ?? "selection"} initialBranch={initialBranch} />;
+  /** Rises with every further enquiry; each one starts with empty forms. */
+  const [round, setRound] = useState(0);
+  return (
+    <QuoteFlow
+      key={`${initialBranch}-${round}`}
+      initialBranch={round > 0 ? null : initialBranch}
+      isAnother={round > 0}
+      onAnother={() => setRound(round + 1)}
+    />
+  );
 }
 
-export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
+export function QuoteFlow({
+  initialBranch,
+  isAnother = false,
+  onAnother,
+}: {
+  initialBranch: QuoteBranch;
+  /** Opened with "Send another enquiry". */
+  isAnother?: boolean;
+  onAnother?: () => void;
+}) {
   const t = useTranslations("quotePage");
   const tCommon = useTranslations("common");
   const [branch, setBranch] = useState<QuoteBranch>(initialBranch);
+  /** Step of the luxury form (0-2). */
+  const [step, setStep] = useState(0);
+  // Every form that was opened stays on the page, hidden while the visitor
+  // looks at something else, so that nothing typed is lost.
+  const [opened, setOpened] = useState<QuoteBranch[]>([initialBranch]);
   const [success, setSuccess] = useState(false);
-  const active = BRANCHES.find((option) => option.id === branch);
+  /** The form being sent. Only one at a time, or its answer would hide the other. */
+  const [sending, setSending] = useState<QuoteBranch>(null);
 
-  // The option cards, the form and the success message replace each other in
+  // The option cards, the forms and the success message replace each other in
   // place; move focus to the new view's heading (instead of letting it fall
   // back to the page body) and scroll the view's top into sight.
   const viewRef = useRef<HTMLDivElement>(null);
   const formHeadingRef = useRef<HTMLHeadingElement>(null);
   const selectionHeadingRef = useRef<HTMLHeadingElement>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
-  const branchChanged = useRef(false);
+  // After "Send another enquiry" the trip types are a new view as well.
+  const shownBranch = useRef<QuoteBranch | undefined>(isAnother ? undefined : initialBranch);
   useEffect(() => {
-    if (!branchChanged.current) return;
+    if (shownBranch.current === branch) return;
+    shownBranch.current = branch;
     const heading = (branch ? formHeadingRef : selectionHeadingRef).current;
-    focusAndReveal(heading, { scrollTarget: viewRef.current, block: "start" });
+    return revealView(heading, viewRef.current);
   }, [branch]);
   useEffect(() => {
     if (success) focusAndReveal(successHeadingRef.current, { scrollTarget: viewRef.current, block: "start" });
   }, [success]);
-  const chooseBranch = (next: QuoteBranch) => {
-    branchChanged.current = true;
-    setBranch(next);
+
+  useEffect(() => {
+    if (!success || !onAnother) return;
+    // Not at once: a press meant for the form must not remove the thank-you text.
+    const timer = setTimeout(() => window.addEventListener(QUOTE_BUTTON, onAnother), 1_000);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener(QUOTE_BUTTON, onAnother);
+    };
+  }, [success, onAnother]);
+
+  const views = useRef<ViewHistory | null>(null);
+  const sent = useRef(false);
+  useEffect(() => {
+    const history = createViewHistory(window, { branch: initialBranch, step: 0 }, (view) => {
+      if (sent.current) return;
+      setBranch(view.branch);
+      setOpened((before) => (before.includes(view.branch) ? before : [...before, view.branch]));
+      if (view.branch === "luxury") setStep(view.step);
+    });
+    views.current = history;
+    return () => {
+      history.close();
+      views.current = null;
+    };
+  }, [initialBranch]);
+
+  const reportSending = useMemo(() => {
+    const report = (id: QuoteBranch) => (isSending: boolean) =>
+      setSending((before) => (isSending ? id : before === id ? null : before));
+    return { corporate: report("corporate"), luxury: report("luxury"), vip: report("vip") };
+  }, []);
+
+  /** After sending, one press of Back leaves the page. Nothing happens if the visitor has left it already. */
+  const finish = async () => {
+    if (!views.current || sent.current) return;
+    sent.current = true;
+    await views.current.toStart();
+    setSuccess(true);
   };
+  /**
+   * An enquiry that was not sent comes back into view, with its message. At
+   * once, so that on a slow phone the focus goes to the heading first and then
+   * to the message or the box to correct.
+   */
+  const failed = (view: QuoteView) => flushSync(() => views.current?.bring(view));
 
   return (
     <>
@@ -130,97 +212,113 @@ export function QuoteFlow({ initialBranch }: { initialBranch: QuoteBranch }) {
           }`}
         >
           {success ? (
-            <SuccessScreen t={t} headingRef={successHeadingRef} />
-          ) : !active ? (
-            /* Step 1: Choose Branch */
-            <div>
-              <div className="text-center mb-8 sm:mb-12">
-                <h2
-                  ref={selectionHeadingRef}
-                  tabIndex={-1}
-                  className="text-2xl md:text-3xl font-bold text-brand-navy mb-3"
-                >
-                  {t("typeTitle")}
-                </h2>
-                <p className="text-brand-navy/70">
-                  {t("typeSubtitle")}
-                </p>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-                {BRANCHES.map(({ id, Icon, title, desc }) => (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => chooseBranch(id)}
-                    className="group flex items-start gap-4 text-left p-5 sm:flex-col sm:items-center sm:text-center sm:p-8 rounded-2xl border-2 border-brand-navy/10 hover:border-brand-gold hover:shadow-luxury transition-all"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex shrink-0 items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-brand-gold/10 text-brand-gold-ink sm:mb-2 group-hover:bg-brand-gold group-hover:text-brand-navy transition-colors"
-                    >
-                      <Icon className="h-6 w-6 sm:h-8 sm:w-8" />
-                    </span>
-                    <span>
-                      <span className="block font-display text-lg sm:text-xl font-bold text-brand-navy mb-1 sm:mb-2">
-                        {t(title)}
-                      </span>
-                      <span className="block text-brand-navy/70 text-sm leading-relaxed">
-                        {t(desc)}
-                      </span>
-                    </span>
-                  </button>
-                ))}
-              </div>
-            </div>
+            <SuccessScreen t={t} headingRef={successHeadingRef} onAnother={onAnother} />
           ) : (
-            /* Step 2: Form */
-            <div>
-              <button
-                type="button"
-                onClick={() => chooseBranch(null)}
-                className="inline-flex min-h-[44px] items-center gap-2 text-sm text-brand-navy/70 hover:text-brand-gold-ink transition-colors mb-6"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                {t("backToSelection")}
-              </button>
-
-              <div className="mb-8">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-gold-ink mb-3">
-                  <active.Icon className="h-4 w-4" aria-hidden="true" />
-                  {t(active.title)}
+            <>
+              <p role="status" className="text-center font-semibold text-brand-navy not-empty:mb-6">
+                {sending !== null && sending !== branch && t("sendingWait")}
+              </p>
+              {/* Step 1: Choose Branch */}
+              <div hidden={branch !== null}>
+                <div className="text-center mb-8 sm:mb-12">
+                  <h2
+                    ref={selectionHeadingRef}
+                    tabIndex={-1}
+                    className="text-2xl md:text-3xl font-bold text-brand-navy mb-3"
+                  >
+                    {t("typeTitle")}
+                  </h2>
+                  <p className="text-brand-navy/70">
+                    {t("typeSubtitle")}
+                  </p>
+                  <NoScriptContact className="mt-6 rounded-2xl border border-brand-navy/20 p-6 text-brand-navy" />
                 </div>
-                <h2
-                  ref={formHeadingRef}
-                  tabIndex={-1}
-                  className="text-2xl md:text-3xl font-bold text-brand-navy mb-2"
-                >
-                  {t(active.enquiry)}
-                </h2>
-                <p className="text-brand-navy/70 text-sm">
-                  {active.id === "vip" ? t("vipFormSubtitle") : t("formSubtitle")}
-                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+                  {BRANCHES.map(({ id, Icon, title, desc }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      disabled={sending !== null}
+                      onClick={() => views.current?.open({ branch: id, step: 0 }, CHOICE)}
+                      className="group flex items-start gap-4 text-left p-5 sm:flex-col sm:items-center sm:text-center sm:p-8 rounded-2xl border-2 border-brand-navy/10 hover:border-brand-gold hover:shadow-luxury transition-all disabled:pointer-events-none disabled:opacity-60"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex shrink-0 items-center justify-center w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-brand-gold/10 text-brand-gold-ink sm:mb-2 group-hover:bg-brand-gold group-hover:text-brand-navy transition-colors"
+                      >
+                        <Icon className="h-6 w-6 sm:h-8 sm:w-8" />
+                      </span>
+                      <span>
+                        <span className="block font-display text-lg sm:text-xl font-bold text-brand-navy mb-1 sm:mb-2">
+                          {t(title)}
+                        </span>
+                        <span className="block text-brand-navy/70 text-sm leading-relaxed">
+                          {t(desc)}
+                        </span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
               </div>
+              {/* Step 2: Form */}
+              {BRANCHES.filter(({ id }) => opened.includes(id)).map(({ id, Icon, title, enquiry }) => (
+                <div key={id} hidden={branch !== id} inert={sending !== null && sending !== id}>
+                  <button
+                    type="button"
+                    onClick={() => views.current?.returnTo(CHOICE)}
+                    className="inline-flex min-h-[44px] items-center gap-2 text-sm text-brand-navy/70 hover:text-brand-gold-ink transition-colors mb-6"
+                  >
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    {t("backToSelection")}
+                  </button>
 
-              {active.id === "corporate" ? (
-                <CorporateForm onSuccess={() => setSuccess(true)} t={t} />
-              ) : active.id === "luxury" ? (
-                <LuxuryForm onSuccess={() => setSuccess(true)} t={t} />
-              ) : (
-                <>
-                  <VipAirportForm onSuccess={() => setSuccess(true)} />
-                  <div className="mt-6">
-                    <FormTrustElements
-                      responseTime={t("responseTime")}
-                      freeConsultation={t("freeConsultation")}
-                      trustLicence={t("trustLicence")}
-                      trustClients={t("trustClients")}
-                      iataImageAlt={tCommon("iataAlt")}
-                      variant="dark"
-                    />
+                  <div className="mb-8">
+                    <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-gold-ink mb-3">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                      {t(title)}
+                    </div>
+                    <h2
+                      ref={branch === id ? formHeadingRef : undefined}
+                      tabIndex={-1}
+                      className="text-2xl md:text-3xl font-bold text-brand-navy mb-2"
+                    >
+                      {t(enquiry)}
+                    </h2>
+                    <p className="text-brand-navy/70 text-sm">
+                      {id === "vip" ? t("vipFormSubtitle") : t("formSubtitle")}
+                    </p>
                   </div>
-                </>
-              )}
-            </div>
+
+                  {id === "corporate" ? (
+                    <CorporateForm onSending={reportSending.corporate} onSuccess={finish} onFailure={() => failed({ branch: id, step: 0 })} t={t} />
+                  ) : id === "luxury" ? (
+                    <LuxuryForm
+                      step={step}
+                      onNextStep={(from) => views.current?.open({ branch: id, step: from + 1 }, { branch: id, step: from })}
+                      onBackTo={(to) => views.current?.returnTo({ branch: id, step: to })}
+                      onSending={reportSending.luxury}
+                      onSuccess={finish}
+                      onFailure={(at) => failed({ branch: id, step: at })}
+                      t={t}
+                    />
+                  ) : (
+                    <>
+                      <VipAirportForm onSending={reportSending.vip} onSuccess={finish} onFailure={() => failed({ branch: id, step: 0 })} />
+                      <div className="mt-6">
+                        <FormTrustElements
+                          responseTime={t("responseTime")}
+                          freeConsultation={t("freeConsultation")}
+                          trustLicence={t("trustLicence")}
+                          trustClients={t("trustClients")}
+                          iataImageAlt={tCommon("iataAlt")}
+                          variant="dark"
+                        />
+                      </div>
+                    </>
+                  )}
+                </div>
+              ))}
+            </>
           )}
         </div>
       </section>

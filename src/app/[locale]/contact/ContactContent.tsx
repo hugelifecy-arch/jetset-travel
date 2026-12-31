@@ -1,10 +1,14 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
+import { FieldError, fieldAria } from "@/components/forms/FieldError";
 import HoneypotField from "@/components/forms/HoneypotField";
+import SubmitError from "@/components/forms/SubmitError";
+import { useFormMessages } from "@/components/forms/useFormMessages";
+import { useKeepTicked } from "@/components/forms/useKeepTicked";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { trackContact, trackLead } from "@/lib/analytics/fbpixel";
 import { trackFormError, trackFormSuccess } from "@/lib/analytics/gtag";
@@ -20,6 +24,8 @@ import {
 } from "lucide-react";
 import FormTrustElements from "@/components/forms/FormTrustElements";
 import { enquiryAttribution } from "@/lib/attribution";
+import { focusAndReveal, revealFirstInvalid } from "@/lib/focus-reveal";
+import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 import { createLazyResolver } from "@/components/forms/lazyResolver";
 import OfficeMap, { MAP_LINK_URL } from "./OfficeMap";
@@ -38,56 +44,58 @@ export default function ContactContent() {
   const t = useTranslations("contactPage");
   const tCommon = useTranslations("common");
   const [submitted, setSubmitted] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [failure, setFailure] = useState<SendFailure | null>(null);
   const formLoadedAt = useRef(Date.now());
   const honeypotRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const sentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (submitted) focusAndReveal(sentRef.current);
+  }, [submitted]);
 
+  const { tooLong } = useFormMessages();
   // zod (in ./validation) is fetched on first focus/submit, not with the page.
   const validation = useMemo(
     () =>
       createLazyResolver<ContactFormData>(() =>
-        import("./validation").then((m) => m.contactResolver(t)),
+        import("./validation").then((m) => m.contactResolver(t, tooLong)),
       ),
-    [t],
+    [t, tooLong],
   );
 
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<ContactFormData>({
+    // No default values: they would replace what was typed before the page was ready.
     resolver: validation.resolver,
-    defaultValues: {
-      phone: "+357 ",
-    },
+    shouldFocusError: false,
   });
+  const formId = useId();
+  useKeepTicked(formId, ["contactMethod"], setValue as (name: "contactMethod", value: string) => void);
 
   const onSubmit = async (data: ContactFormData) => {
-    setSubmitError(null);
-    try {
-      const recaptchaToken = await getRecaptchaToken("contact");
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...data,
-          website: honeypotRef.current?.value || "",
-          _formLoadedAt: formLoadedAt.current,
-          _formSentAt: Date.now(),
-          _recaptchaToken: recaptchaToken,
-          locale: document.documentElement.lang,
-          _attribution: enquiryAttribution(),
-        }),
-      });
-      if (!res.ok) throw new Error("Failed to send message");
-      trackFormSuccess("contact_form", { travel_type: data.travelType });
-      trackContact();
-      trackLead({ content_name: "Contact Form", content_category: "contact" });
-      setSubmitted(true);
-    } catch {
-      trackFormError("contact_form", "network_or_server");
-      setSubmitError(t("submitError"));
+    setFailure(null);
+    const recaptchaToken = await getRecaptchaToken("contact");
+    const problem = await postEnquiry("/api/contact", {
+      ...data,
+      website: honeypotRef.current?.value || "",
+      _formLoadedAt: formLoadedAt.current,
+      _recaptchaToken: recaptchaToken,
+      locale: document.documentElement.lang,
+      _attribution: enquiryAttribution(),
+    });
+    if (problem) {
+      trackFormError("contact_form", problem);
+      setFailure(problem);
+      return;
     }
+    trackFormSuccess("contact_form", { travel_type: data.travelType });
+    trackContact();
+    trackLead({ content_name: "Contact Form", content_category: "contact" });
+    setSubmitted(true);
   };
 
   return (
@@ -188,7 +196,12 @@ export default function ContactContent() {
             {/* Right: Contact Form */}
             <div>
               {submitted ? (
-                <div className="flex flex-col items-center justify-center h-full text-center py-16">
+                <div
+                  ref={sentRef}
+                  role="status"
+                  tabIndex={-1}
+                  className="flex flex-col items-center justify-center h-full text-center py-16 outline-none"
+                >
                   <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-gold/10 text-brand-gold mb-6">
                     <CheckCircle className="h-8 w-8" />
                   </div>
@@ -201,11 +214,17 @@ export default function ContactContent() {
                 </div>
               ) : (
                 <form
+                  ref={formRef}
+                  id={formId}
+                  // Used only until the page's scripts have loaded.
+                  method="post"
+                  action={`/api/form-not-sent?lang=${locale}`}
                   onFocus={() => {
                     markEnquiryStart();
                     validation.preload();
                   }}
-                  onSubmit={handleSubmit(onSubmit)}
+                  onSubmit={handleSubmit(onSubmit, (invalid) => revealFirstInvalid(formRef.current, invalid))}
+                  noValidate
                   className="space-y-5"
                 >
                   <HoneypotField ref={honeypotRef} />
@@ -230,15 +249,14 @@ export default function ContactContent() {
                     <input
                       id="name"
                       type="text"
+                      autoComplete="name"
+                      aria-required="true"
                       {...register("name")}
+                      {...fieldAria("name", errors.name)}
                       className={inputClass}
                       placeholder={t("namePlaceholder")}
                     />
-                    {errors.name && (
-                      <p className="mt-1.5 text-sm text-red-700">
-                        {errors.name.message}
-                      </p>
-                    )}
+                    <FieldError id="name" error={errors.name} />
                   </div>
 
                   {/* Email */}
@@ -252,15 +270,14 @@ export default function ContactContent() {
                     <input
                       id="email"
                       type="email"
+                      autoComplete="email"
+                      aria-required="true"
                       {...register("email")}
+                      {...fieldAria("email", errors.email)}
                       className={inputClass}
                       placeholder={t("emailPlaceholder")}
                     />
-                    {errors.email && (
-                      <p className="mt-1.5 text-sm text-red-700">
-                        {errors.email.message}
-                      </p>
-                    )}
+                    <FieldError id="email" error={errors.email} />
                   </div>
 
                   {/* Phone Number */}
@@ -274,15 +291,14 @@ export default function ContactContent() {
                     <input
                       id="phone"
                       type="tel"
+                      autoComplete="tel"
+                      aria-required="true"
                       {...register("phone")}
+                      {...fieldAria("phone", errors.phone)}
                       className={inputClass}
                       placeholder={t("phonePlaceholder")}
                     />
-                    {errors.phone && (
-                      <p className="mt-1.5 text-sm text-red-700">
-                        {errors.phone.message}
-                      </p>
-                    )}
+                    <FieldError id="phone" error={errors.phone} />
                   </div>
 
                   {/* Company Name */}
@@ -296,10 +312,13 @@ export default function ContactContent() {
                     <input
                       id="companyName"
                       type="text"
+                      autoComplete="organization"
                       {...register("companyName")}
+                      {...fieldAria("companyName", errors.companyName)}
                       className={inputClass}
                       placeholder={t("companyPlaceholder")}
                     />
+                    <FieldError id="companyName" error={errors.companyName} />
                   </div>
 
                   {/* Travel Type */}
@@ -372,14 +391,14 @@ export default function ContactContent() {
                       id="message"
                       rows={4}
                       {...register("message")}
-                      className={`${inputClass} resize-none`}
+                      {...fieldAria("message", errors.message)}
+                      className={inputClass}
                       placeholder={t("tripDetailsPlaceholder")}
                     />
+                    <FieldError id="message" error={errors.message} />
                   </div>
 
-                  {submitError && (
-                    <p className="text-sm text-red-700">{submitError}</p>
-                  )}
+                  <SubmitError failure={failure} form={formRef} />
 
                   <button
                     type="submit"

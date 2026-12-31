@@ -15,6 +15,7 @@ import {
   type VipAirport,
   type VipService,
 } from "./quote-constants.ts";
+import { LIMITS } from "./enquiry-limits.ts";
 
 export {
   TRIP_TYPES,
@@ -28,47 +29,48 @@ export {
 
 export const CorporateSchema = z.object({
   type: z.literal("corporate"),
-  companyName: z.string().min(2).max(120),
-  email: z.string().email().max(120),
-  phone: z.string().min(5).max(30),
-  travellers: z.string().min(1).max(50),
-  travelDates: z.string().min(1).max(200),
-  destinations: z.string().min(2).max(200),
+  companyName: z.string().min(2).max(LIMITS.company),
+  name: z.string().max(LIMITS.name).optional(),
+  email: z.string().email().max(LIMITS.email),
+  phone: z.string().min(5).max(LIMITS.phone),
+  travellers: z.string().min(1).max(LIMITS.people),
+  travelDates: z.string().min(1).max(LIMITS.dates),
+  destinations: z.string().min(2).max(LIMITS.route),
   invoiceRequired: z.boolean(),
-  notes: z.string().max(2000).optional().or(z.literal("")),
+  notes: z.string().max(LIMITS.text).optional(),
 });
 
 export const LuxurySchema = z.object({
   type: z.literal("luxury"),
-  name: z.string().min(2).max(80),
-  email: z.string().email().max(120),
-  phone: z.string().min(5).max(30),
-  destinations: z.string().min(2).max(200),
-  dates: z.string().min(1).max(80),
-  groupSize: z.string().min(1).max(50),
+  name: z.string().min(2).max(LIMITS.name),
+  email: z.string().email().max(LIMITS.email),
+  phone: z.string().min(5).max(LIMITS.phone),
+  destinations: z.string().min(2).max(LIMITS.route),
+  dates: z.string().min(1).max(LIMITS.dates),
+  groupSize: z.string().min(1).max(LIMITS.people),
   budget: z.string().min(1).max(50),
-  specialRequirements: z.string().max(2000).optional().or(z.literal("")),
+  specialRequirements: z.string().max(LIMITS.text).optional(),
   // Optional so luxury payloads sent before the 3-step wizard still validate.
   tripTypes: z.array(z.enum(TRIP_TYPES)).max(TRIP_TYPES.length).optional(),
 });
 
 export const VipSchema = z.object({
   type: z.literal("vip"),
-  name: z.string().min(2).max(80),
-  email: z.string().email().max(120),
-  phone: z.string().min(5).max(30),
+  name: z.string().min(2).max(LIMITS.name),
+  email: z.string().email().max(LIMITS.email),
+  phone: z.string().min(5).max(LIMITS.phone),
   airport: z.enum(VIP_AIRPORTS),
   service: z.enum(VIP_SERVICES),
-  date: z.string().min(1).max(80),
-  flightNumber: z.string().max(12).regex(FLIGHT_NUMBER_PATTERN).optional(),
-  passengers: z.string().min(1).max(20),
-  notes: z.string().max(2000).optional().or(z.literal("")),
+  date: z.string().min(1).max(LIMITS.dates),
+  flightNumber: z.string().max(LIMITS.flights).regex(FLIGHT_NUMBER_PATTERN).optional(),
+  passengers: z.string().min(1).max(LIMITS.people),
+  notes: z.string().max(LIMITS.text).optional(),
 });
 
 export const LeadSchema = z.object({
-  name: z.string().min(2).max(80),
-  phone: z.string().min(5).max(30),
-  route: z.string().min(3).max(200),
+  name: z.string().min(2).max(LIMITS.name),
+  phone: z.string().min(5).max(LIMITS.phone),
+  route: z.string().min(3).max(LIMITS.route),
 });
 
 /**

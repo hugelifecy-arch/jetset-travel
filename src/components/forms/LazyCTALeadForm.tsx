@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import NoScriptContact from "@/components/forms/NoScriptContact";
 
 /* The homepage enquiry form sits at the bottom of the page. Its code
    (react-hook-form, zod, the schema) is fetched only when the visitor scrolls
@@ -31,6 +32,7 @@ export default function LazyCTALeadForm() {
 
   return (
     <div ref={ref} className={near ? undefined : "min-h-[1100px] sm:min-h-[810px]"}>
+      <NoScriptContact className="mx-auto max-w-2xl rounded-2xl bg-white/10 p-6 text-white" />
       {near && <CTALeadForm />}
     </div>
   );

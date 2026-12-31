@@ -23,5 +23,8 @@ export type VipAirport = (typeof VIP_AIRPORTS)[number];
 export const VIP_SERVICES = ["arrival", "departure", "both"] as const;
 export type VipService = (typeof VIP_SERVICES)[number];
 
-/** Letters, digits, spaces and hyphens (e.g. "A3 612", "A3-612"). */
-export const FLIGHT_NUMBER_PATTERN = /^[A-Za-z0-9 -]*$/;
+/** One or more flights, with times if known (e.g. "A3 612", "A3 612 / A3 613", "A3 612 14:30"). */
+export const FLIGHT_NUMBER_PATTERN = /^[A-Za-z0-9 ,;:./+-]*$/;
+
+/** Sent by the header's quote buttons when they are pressed on the quote page. */
+export const QUOTE_BUTTON = "jetset:quote-button";

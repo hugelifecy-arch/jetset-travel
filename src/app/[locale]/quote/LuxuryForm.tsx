@@ -17,6 +17,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import HoneypotField from "@/components/forms/HoneypotField";
+import SubmitError from "@/components/forms/SubmitError";
 import { getRecaptchaToken } from "@/lib/recaptcha";
 import { useFormMessages } from "@/components/forms/useFormMessages";
 import { trackLead } from "@/lib/analytics/fbpixel";
@@ -26,6 +27,7 @@ import {
   inputClasses,
   labelClasses,
   errorClasses,
+  helpClasses,
   type QuoteTFunction,
 } from "./shared";
 import { enquiryAttribution } from "@/lib/attribution";
@@ -33,7 +35,8 @@ import { useEnquiryStart } from "@/lib/analytics/useEnquiryStart";
 import { TRIP_TYPES, type TripType } from "@/lib/quote-constants";
 import { createLazyResolver } from "@/components/forms/lazyResolver";
 import type { LuxuryFormData } from "./validation";
-import { focusAndReveal } from "@/lib/focus-reveal";
+import { focusAndReveal, revealInvalid, revealView } from "@/lib/focus-reveal";
+import { postEnquiry, type SendFailure } from "@/lib/send-enquiry";
 
 /*
  * Luxury trip request as a 3-step wizard (audit item 18):
@@ -54,6 +57,12 @@ const TRIP_OPTIONS: ReadonlyArray<{ value: TripType; labelKey: string; Icon: Luc
   { value: "other", labelKey: "tripOther", Icon: Sparkles },
 ];
 
+const BUDGETS = [
+  { value: "under-2k", labelKey: "budgetUnder2k" },
+  { value: "2k-5k", labelKey: "budget2k5k" },
+  { value: "5k-10k", labelKey: "budget5k10k" },
+  { value: "10k-plus", labelKey: "budget10kPlus" },
+] as const;
 
 const STEP_FIELDS: ReadonlyArray<ReadonlyArray<keyof LuxuryFormData>> = [
   ["tripTypes"],
@@ -70,22 +79,33 @@ const secondaryButton =
   "inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-brand-navy/20 px-5 py-3 text-sm font-semibold text-brand-navy hover:border-brand-gold transition-colors";
 
 export default function LuxuryForm({
+  step,
+  onNextStep,
+  onBackTo,
+  onSending,
   onSuccess,
+  onFailure,
   t,
 }: {
-  onSuccess: () => void;
+  /** Shown step (0-2). It belongs to the browser history, see QuoteContent. */
+  step: number;
+  onNextStep: (from: number) => void;
+  onBackTo: (step: number) => void;
+  onSending?: (sending: boolean) => void;
+  onSuccess: () => Promise<void>;
+  /** The enquiry was not sent; `step` holds the message. */
+  onFailure: (step: number) => void;
   t: QuoteTFunction;
 }) {
   const markEnquiryStart = useEnquiryStart("luxury_quote");
   const tCommon = useTranslations("common");
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [step, setStep] = useState(0);
+  const [failure, setFailure] = useState<SendFailure | null>(null);
   const formLoadedAt = useRef(Date.now());
   const honeypotRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const stepTopRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const stepChanged = useRef(false);
+  const shownStep = useRef(step);
 
   const formMessages = useFormMessages();
   // zod (in ./validation) is fetched on first focus/submit, not with the page.
@@ -103,6 +123,7 @@ export default function LuxuryForm({
     control,
     trigger,
     getFieldState,
+    getValues,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<LuxuryFormData>({
@@ -122,17 +143,15 @@ export default function LuxuryForm({
     },
   });
 
+  useEffect(() => onSending?.(isSubmitting), [isSubmitting, onSending]);
+
   // Move focus to the new step's heading (it announces "Step 2 of 3 …") so
   // keyboard and screen-reader users land at the top of the new content.
   useEffect(() => {
-    if (!stepChanged.current) return;
-    focusAndReveal(headingRef.current, { scrollTarget: stepTopRef.current, block: "start" });
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    return revealView(headingRef.current, stepTopRef.current);
   }, [step]);
-
-  const goToStep = (next: number) => {
-    stepChanged.current = true;
-    setStep(next);
-  };
 
   /** Focus the first invalid field of the given names (in step order). */
   const revealFirstError = (names: ReadonlyArray<keyof LuxuryFormData>) => {
@@ -141,12 +160,12 @@ export default function LuxuryForm({
     const control = formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`);
     // The trip-type error sits under the step heading: show the step from its top.
     if (first === "tripTypes") focusAndReveal(control, { scrollTarget: stepTopRef.current, block: "start" });
-    else focusAndReveal(control);
+    else revealInvalid(control);
   };
 
   const goNext = async () => {
     const fields = STEP_FIELDS[step];
-    if (await trigger([...fields])) goToStep(Math.min(step + 1, LAST_STEP));
+    if (await trigger([...fields])) onNextStep(step);
     else revealFirstError(fields);
   };
 
@@ -159,9 +178,9 @@ export default function LuxuryForm({
     });
 
   /** aria wiring so an error is announced with its field. */
-  const a11y = (name: keyof LuxuryFormData, id: string) => ({
+  const a11y = (name: keyof LuxuryFormData, id: string, helpId?: string) => ({
     "aria-invalid": errors[name] ? true : undefined,
-    "aria-describedby": errors[name] ? `${id}-error` : undefined,
+    "aria-describedby": [helpId, errors[name] && `${id}-error`].filter(Boolean).join(" ") || undefined,
   });
   const fieldError = (name: keyof LuxuryFormData, id: string) =>
     errors[name] ? (
@@ -171,38 +190,47 @@ export default function LuxuryForm({
     ) : null;
 
   const onSubmit = async (data: LuxuryFormData) => {
-    setSubmitError(null);
-    try {
-      const recaptchaToken = await getRecaptchaToken("quote");
-      const res = await fetch("/api/quote", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "luxury",
-          ...data,
-          website: honeypotRef.current?.value || "",
-          _formLoadedAt: formLoadedAt.current,
-          _formSentAt: Date.now(),
-          _recaptchaToken: recaptchaToken,
-          locale: document.documentElement.lang,
-          _attribution: enquiryAttribution(),
-        }),
-      });
-      if (!res.ok) throw new Error("Failed to submit");
-      trackFormSuccess("luxury_quote");
-      trackLead({ content_name: "Luxury Quote", content_category: "luxury" });
-      onSuccess();
-    } catch {
-      trackFormError("luxury_quote", "network_or_server");
-      setSubmitError(t("submitError"));
+    setFailure(null);
+    const recaptchaToken = await getRecaptchaToken("quote");
+    const problem = await postEnquiry("/api/quote", {
+      type: "luxury",
+      ...data,
+      website: honeypotRef.current?.value || "",
+      _formLoadedAt: formLoadedAt.current,
+      _recaptchaToken: recaptchaToken,
+      locale: document.documentElement.lang,
+      _attribution: enquiryAttribution(),
+    });
+    if (problem) {
+      trackFormError("luxury_quote", problem);
+      onFailure(LAST_STEP);
+      setFailure(problem);
+      return;
     }
+    trackFormSuccess("luxury_quote");
+    trackLead({ content_name: "Luxury Quote", content_category: "luxury" });
+    await onSuccess();
+  };
+
+  /** Steps 1 and 2 as text; their boxes are gone when the enquiry is sent. */
+  const earlierAnswers = () => {
+    const { tripTypes, destinations, dates, groupSize, budget } = getValues();
+    const trips = TRIP_OPTIONS.filter(({ value }) => tripTypes.includes(value)).map(({ labelKey }) => t(labelKey));
+    const amount = BUDGETS.find(({ value }) => value === budget);
+    return [
+      `${t("step1Title")}: ${trips.join(", ")}`,
+      `${t("luxuryDest")}: ${destinations}`,
+      `${t("luxuryDates")}: ${dates}`,
+      `${t("groupSize")}: ${groupSize}`,
+      `${t("budgetRange")}: ${amount ? t(amount.labelKey) : ""}`,
+    ];
   };
 
   // A field from an earlier step can only fail here if it was edited after
   // that step was passed; take the visitor back to it.
   const onInvalid = (invalid: FieldErrors<LuxuryFormData>) => {
     const target = STEP_FIELDS.findIndex((fields) => fields.some((name) => invalid[name]));
-    if (target !== -1 && target !== step) goToStep(target);
+    if (target !== -1 && target !== step) onBackTo(target);
     else revealFirstError(STEP_FIELDS[step]);
   };
 
@@ -261,6 +289,9 @@ export default function LuxuryForm({
             {stepHint}
           </p>
         )}
+        <p role="status" className="text-sm font-semibold text-brand-navy not-empty:mt-2">
+          {isSubmitting && step < LAST_STEP && t("sendingWait")}
+        </p>
       </div>
 
       {step === 0 && (
@@ -337,22 +368,23 @@ export default function LuxuryForm({
 
       {step === 1 && (
         <div className="space-y-5">
+          <div>
+            <label htmlFor="lux-destinations" className={labelClasses}>
+              {t("luxuryDest")} *
+            </label>
+            <textarea
+              id="lux-destinations"
+              rows={3}
+              {...field("destinations")}
+              {...a11y("destinations", "lux-destinations", "lux-destinations-help")}
+              className={fieldClasses}
+              placeholder={t("luxuryDestPlaceholder")}
+            />
+            <p id="lux-destinations-help" className={helpClasses}>{t("itineraryHelp")}</p>
+            {fieldError("destinations", "lux-destinations")}
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label htmlFor="lux-destinations" className={labelClasses}>
-                {t("luxuryDest")} *
-              </label>
-              <input
-                id="lux-destinations"
-                type="text"
-                maxLength={200}
-                {...field("destinations")}
-                {...a11y("destinations", "lux-destinations")}
-                className={fieldClasses}
-                placeholder={t("luxuryDestPlaceholder")}
-              />
-              {fieldError("destinations", "lux-destinations")}
-            </div>
             <div>
               <label htmlFor="lux-dates" className={labelClasses}>
                 {t("luxuryDates")} *
@@ -360,7 +392,6 @@ export default function LuxuryForm({
               <input
                 id="lux-dates"
                 type="text"
-                maxLength={80}
                 {...field("dates")}
                 {...a11y("dates", "lux-dates")}
                 className={fieldClasses}
@@ -368,9 +399,6 @@ export default function LuxuryForm({
               />
               {fieldError("dates", "lux-dates")}
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label htmlFor="groupSize" className={labelClasses}>
                 {t("groupSize")} *
@@ -378,7 +406,6 @@ export default function LuxuryForm({
               <input
                 id="groupSize"
                 type="text"
-                maxLength={50}
                 {...field("groupSize")}
                 {...a11y("groupSize", "groupSize")}
                 className={fieldClasses}
@@ -386,26 +413,26 @@ export default function LuxuryForm({
               />
               {fieldError("groupSize", "groupSize")}
             </div>
-            <div>
-              <label htmlFor="budget" className={labelClasses}>
-                {t("budgetRange")} *
-              </label>
-              <select
-                id="budget"
-                {...field("budget")}
-                {...a11y("budget", "budget")}
-                className={fieldClasses}
-              >
-                <option value="" disabled>
-                  {t("selectBudget")}
-                </option>
-                <option value="under-2k">{t("budgetUnder2k")}</option>
-                <option value="2k-5k">{t("budget2k5k")}</option>
-                <option value="5k-10k">{t("budget5k10k")}</option>
-                <option value="10k-plus">{t("budget10kPlus")}</option>
-              </select>
-              {fieldError("budget", "budget")}
-            </div>
+          </div>
+
+          <div>
+            <label htmlFor="budget" className={labelClasses}>
+              {t("budgetRange")} *
+            </label>
+            <select
+              id="budget"
+              {...field("budget")}
+              {...a11y("budget", "budget")}
+              className={fieldClasses}
+            >
+              <option value="" disabled>
+                {t("selectBudget")}
+              </option>
+              {BUDGETS.map(({ value, labelKey }) => (
+                <option key={value} value={value}>{t(labelKey)}</option>
+              ))}
+            </select>
+            {fieldError("budget", "budget")}
           </div>
         </div>
       )}
@@ -420,7 +447,6 @@ export default function LuxuryForm({
               id="lux-name"
               type="text"
               autoComplete="name"
-              maxLength={80}
               {...field("name")}
               {...a11y("name", "lux-name")}
               className={fieldClasses}
@@ -438,7 +464,6 @@ export default function LuxuryForm({
                 id="lux-email"
                 type="email"
                 autoComplete="email"
-                maxLength={120}
                 {...field("email")}
                 {...a11y("email", "lux-email")}
                 className={fieldClasses}
@@ -454,7 +479,6 @@ export default function LuxuryForm({
                 id="lux-phone"
                 type="tel"
                 autoComplete="tel"
-                maxLength={30}
                 {...field("phone")}
                 {...a11y("phone", "lux-phone")}
                 className={fieldClasses}
@@ -471,20 +495,22 @@ export default function LuxuryForm({
             <textarea
               id="specialRequirements"
               rows={4}
-              maxLength={2000}
               {...field("specialRequirements")}
-              className={`${fieldClasses} resize-none`}
+              {...a11y("specialRequirements", "specialRequirements")}
+              className={fieldClasses}
               placeholder={t("specialReqPlaceholder")}
             />
+            {fieldError("specialRequirements", "specialRequirements")}
           </div>
         </div>
       )}
 
-      {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
+      {/* Always there: a new message gets the focus, one that is seen again does not. */}
+      <SubmitError failure={failure} form={formRef} earlierAnswers={earlierAnswers} hidden={step < LAST_STEP} />
 
       <div className="flex items-center gap-3 sm:justify-between">
         {step > 0 && (
-          <button type="button" onClick={() => goToStep(step - 1)} className={secondaryButton}>
+          <button type="button" onClick={() => onBackTo(step - 1)} className={secondaryButton}>
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             {t("back")}
           </button>

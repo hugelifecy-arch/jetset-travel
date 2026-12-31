@@ -1,4 +1,4 @@
-import { z } from "zod";
+import type { z } from "zod";
 import { createPrivateEnquirySchema } from "@/lib/private-enquiry-schema";
 import { readJsonObject } from "@/lib/json-body";
 import { deliverEnquiry } from "@/lib/email/deliver-enquiry";
@@ -15,10 +15,9 @@ export const runtime = "nodejs";
 
 /* Deliberately minimal — the Private & Family Office page asks only who is
    enquiring and how they prefer to be contacted. No budget, dates or trip
-   type. Max lengths mirror the other lead routes' caps so an oversized
-   payload can't be relayed into a multi-megabyte staff email. */
+   type. */
 const privateEnquirySchema = createPrivateEnquirySchema({
-  required: "Required", invalidEmail: "Invalid email", invalidPhone: "Invalid phone",
+  required: "Required", invalidEmail: "Invalid email", invalidPhone: "Invalid phone", tooLong: () => "Too long",
 });
 
 function buildNotification(data: z.infer<typeof privateEnquirySchema>, attribution: unknown, doubts: SpamDoubt[]): string {

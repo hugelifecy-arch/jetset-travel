@@ -15,7 +15,7 @@ import assert from "node:assert/strict";
 import { contactResolver } from "../src/app/[locale]/contact/validation.ts";
 
 // Messages stand in for their own keys, so a failure names the rule.
-const resolve = contactResolver((key) => key);
+const resolve = contactResolver((key) => key, (max) => `at most ${max}`);
 const options = { fields: {}, shouldUseNativeValidation: false };
 
 /** What react-hook-form hands over when only the required fields are filled in. */

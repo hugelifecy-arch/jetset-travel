@@ -337,9 +337,6 @@ export default async function PrivateClientsPage({
                   submit: t("formSubmit"),
                   submitting: t("formSubmitting"),
                   success: t("formSuccess"),
-                  error: t("formError"),
-                  required: tForms("required"),
-                  invalidEmail: tForms("invalidEmail"),
                   invalidPhone: tForms("invalidPhone"),
                 }}
               />

@@ -46,6 +46,11 @@ describe("rows of the office email", () => {
     assert.ok(emailRow("Name", '<a href="x">').includes("&lt;a href="));
     assert.ok(!emailRow("Name", '<a href="x">').includes("<a "));
   });
+
+  it("keeps the lines of a pasted itinerary", () => {
+    const row = emailRow("Destinations", "LCA–LHR 3 Mar\nLHR–IAH 5 Mar");
+    assert.match(row, /<td style="[^"]*white-space:pre-line[^"]*">LCA–LHR 3 Mar\nLHR–IAH 5 Mar<\/td>/);
+  });
 });
 
 describe("mark on a doubtful enquiry (office email only)", () => {

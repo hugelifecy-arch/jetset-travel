@@ -2,6 +2,8 @@
 /*  Server-side anti-spam utilities                                    */
 /* ------------------------------------------------------------------ */
 
+import { MIN_FILL_MS } from "./enquiry-limits.ts";
+
 const HASHTAG_OR_LINK = /^\W*#|https?:\/\/|www\.|@|\.[a-z]{2,}\//i;
 
 /**
@@ -71,7 +73,7 @@ export function isSubmittedTooFast(formLoadedAt: unknown, formSentAt?: unknown):
   if (typeof formLoadedAt !== "number" || formLoadedAt <= 0) return false;
   const sentAt = typeof formSentAt === "number" && formSentAt > 0 ? formSentAt : Date.now();
   const elapsed = sentAt - formLoadedAt;
-  return elapsed >= 0 && elapsed < 3000;
+  return elapsed >= 0 && elapsed < MIN_FILL_MS;
 }
 
 /** Hosts that serve our forms; previews can be added through the environment. */
